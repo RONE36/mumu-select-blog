@@ -32,7 +32,7 @@ a:hover { text-decoration: underline; }
 .site-header .site-title { color: #f4efeb; }
 .site-header .site-tagline { color: #f4efeb; opacity: 0.75; }
 .site-header nav.main-nav a { color: #f4efeb; }
-.profile-btn { margin-left: 16px; padding: 0; background: none; border: none; cursor: pointer; align-self: center; }
+.profile-btn { margin-left: auto; padding: 0; background: none; border: none; cursor: pointer; align-self: center; }
 .profile-btn img { width: 42px; height: 42px; object-fit: cover; display: block; border: 2px solid #f4efeb; border-radius: 6px; }
 .drawer-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 70; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
 .drawer-overlay.open { opacity: 1; pointer-events: auto; }
@@ -65,7 +65,7 @@ a:hover { text-decoration: underline; }
 #to-top.show { opacity: 1; pointer-events: auto; }
 .with-sidebar { display: flex; gap: 32px; align-items: stretch; }
 .sidebar { flex: 0 0 180px; }
-.side-nav { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 6px; }
+.side-nav { position: sticky; top: 148px; display: flex; flex-direction: column; gap: 6px; }
 .side-nav a {
   padding: 8px 12px;
   border-radius: 8px;
@@ -75,7 +75,7 @@ a:hover { text-decoration: underline; }
 }
 .side-nav a:hover { background: var(--accent-soft); text-decoration: none; }
 .content-column { flex: 1; min-width: 0; }
-h2.section { scroll-margin-top: 96px; }
+h2.section { scroll-margin-top: 148px; }
 @media (max-width: 760px) {
   .site-header .inner { gap: 6px 12px; padding-top: 12px; padding-bottom: 12px; align-items: center; }
   .site-title { font-size: 1.25rem; }
@@ -103,7 +103,7 @@ h2.section { scroll-margin-top: 96px; }
 }
 .site-title { font-size: 1.5rem; font-weight: 700; color: var(--text); }
 .site-tagline { color: var(--muted); font-size: 0.9rem; }
-nav.main-nav { display: flex; gap: 18px; margin-left: auto; font-size: 0.95rem; }
+nav.main-nav { display: flex; gap: 18px; font-size: 0.95rem; order: 3; width: 100%; margin-left: 0; padding-top: 4px; }
 nav.main-nav a { color: var(--text); white-space: nowrap; }
 
 main { padding-top: 32px; padding-bottom: 48px; }
