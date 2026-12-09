@@ -18,7 +18,10 @@ export function formatDate(value) {
   return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
 }
 
+const EXTRA_CATEGORY_NAMES = { info: 'お知らせ' };
+
 export function categoryName(slug) {
   const c = CATEGORIES.find((x) => x.slug === slug);
-  return c ? c.name : slug;
+  if (c) return c.name;
+  return EXTRA_CATEGORY_NAMES[slug] ?? slug;
 }

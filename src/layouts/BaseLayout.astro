@@ -31,7 +31,7 @@ const pageDescription = description ?? SITE.description;
     <main>
       <slot />
     </main>
-    <button id="to-top" type="button" aria-label="一番上に戻る">↑ 一番上へ</button>
+    <button id="to-top" type="button" aria-label="一番上に戻る">Topに戻る</button>
     <script>
       const toTopBtn = document.getElementById('to-top');
       const onScroll = () => { toTopBtn.classList.toggle('show', window.scrollY > 400); };

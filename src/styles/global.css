@@ -46,7 +46,7 @@ a:hover { text-decoration: underline; }
   transition: opacity 0.2s;
 }
 #to-top.show { opacity: 1; pointer-events: auto; }
-.with-sidebar { display: flex; gap: 32px; align-items: flex-start; }
+.with-sidebar { display: flex; gap: 32px; align-items: stretch; }
 .sidebar { flex: 0 0 180px; }
 .side-nav { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 6px; }
 .side-nav a {
