@@ -105,3 +105,6 @@ h2.section { font-size: 1.25rem; border-left: 5px solid var(--accent); padding-l
 .hl-strong { color: #8a4413; font-weight: 700; }
 .hl-warn { color: #cc4a1b; font-weight: 700; }
 .hl-point { color: #96700a; font-weight: 700; }
+
+/* 画像は記事の幅に収める（横はみ出し防止） */
+img { max-width: 100%; height: auto; }
