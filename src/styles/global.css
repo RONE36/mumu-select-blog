@@ -99,3 +99,9 @@ h2.section { font-size: 1.25rem; border-left: 5px solid var(--accent); padding-l
 }
 .site-footer .inner { padding-top: 20px; padding-bottom: 28px; }
 .site-footer nav { display: flex; gap: 16px; margin-bottom: 8px; }
+
+/* 記事内の色強調（暖色系で統一。意味は全記事共通）
+   hl-strong = 強調 / hl-warn = 注意・警告 / hl-point = ポイント・結論 */
+.hl-strong { color: #8a4413; font-weight: 700; }
+.hl-warn { color: #cc4a1b; font-weight: 700; }
+.hl-point { color: #96700a; font-weight: 700; }
