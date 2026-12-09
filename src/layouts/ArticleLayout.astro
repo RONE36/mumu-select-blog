@@ -1,6 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import { categoryName } from '../site.mjs';
+import { categoryName, formatDate } from '../site.mjs';
 
 const { frontmatter } = Astro.props;
 ---
@@ -9,7 +9,7 @@ const { frontmatter } = Astro.props;
   <article>
     <p>
       <span class="badge">{categoryName(frontmatter.category)}</span>
-      <time>{frontmatter.date}</time>
+      <time>{formatDate(frontmatter.date)}</time>
     </p>
     <h1>{frontmatter.title}</h1>
     <div class="article-body">

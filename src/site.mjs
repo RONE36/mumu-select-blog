@@ -12,6 +12,12 @@ export const CATEGORIES = [
   { slug: 'stocks-assets', name: '株・資産管理', description: '株のチェックや資産管理を、ルールを決めて続ける実践メモ。' },
 ];
 
+export function formatDate(value) {
+  const d = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(d.getTime())) return String(value);
+  return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+}
+
 export function categoryName(slug) {
   const c = CATEGORIES.find((x) => x.slug === slug);
   return c ? c.name : slug;

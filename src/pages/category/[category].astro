@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { CATEGORIES, categoryName } from '../../site.mjs';
+import { CATEGORIES, categoryName, formatDate } from '../../site.mjs';
 
 export function getStaticPaths() {
   return CATEGORIES.map((c) => ({ params: { category: c.slug } }));
@@ -23,7 +23,7 @@ const cat = CATEGORIES.find((c) => c.slug === category);
     <div class="card-list">
       {posts.map((p) => (
         <article class="card">
-          <div class="meta"><time>{p.date}</time></div>
+          <div class="meta"><time>{formatDate(p.date)}</time></div>
           <h3><a href={p.url}>{p.title}</a></h3>
           <p>{p.description}</p>
         </article>
