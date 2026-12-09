@@ -26,11 +26,40 @@ const pageDescription = description ?? SITE.description;
           <a href="/about/">プロフィール</a>
           <a href={SITE.noteUrl} target="_blank" rel="noopener">note</a>
         </nav>
+        <button class="profile-btn" id="drawer-open" type="button" aria-label="プロフィールメニューを開く">
+          <img src={SITE.icon} alt="ムームーセレクトのアイコン" />
+        </button>
       </div>
     </header>
     <main>
       <slot />
     </main>
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="閉じる">×</button>
+      <img class="drawer-icon" src={SITE.icon} alt="ムームーセレクトのアイコン" />
+      <p class="drawer-name">{SITE.name}</p>
+      <p class="drawer-desc">{SITE.description}</p>
+      <nav class="drawer-links">
+        <a href={SITE.noteUrl} target="_blank" rel="noopener">note トップ</a>
+        <a href={SITE.membershipUrl} target="_blank" rel="noopener">note メンバーシップ</a>
+        <a href={SITE.lineStampsUrl} target="_blank" rel="noopener">LINEスタンプ販売ページ</a>
+        <a href="/about/">プロフィール</a>
+      </nav>
+    </aside>
+    <script>
+      const drawer = document.getElementById('drawer');
+      const overlay = document.getElementById('drawer-overlay');
+      const setDrawer = (open) => {
+        drawer.classList.toggle('open', open);
+        overlay.classList.toggle('open', open);
+        drawer.setAttribute('aria-hidden', String(!open));
+      };
+      document.getElementById('drawer-open').addEventListener('click', () => setDrawer(true));
+      document.getElementById('drawer-close').addEventListener('click', () => setDrawer(false));
+      overlay.addEventListener('click', () => setDrawer(false));
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDrawer(false); });
+    </script>
     <button id="to-top" type="button" aria-label="一番上に戻る">Topに戻る</button>
     <script>
       const toTopBtn = document.getElementById('to-top');

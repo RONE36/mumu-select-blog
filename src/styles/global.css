@@ -32,6 +32,19 @@ a:hover { text-decoration: underline; }
 .site-header .site-title { color: #f4efeb; }
 .site-header .site-tagline { color: #f4efeb; opacity: 0.75; }
 .site-header nav.main-nav a { color: #f4efeb; }
+.profile-btn { margin-left: 16px; padding: 0; background: none; border: none; cursor: pointer; align-self: center; }
+.profile-btn img { width: 42px; height: 42px; object-fit: cover; display: block; border: 2px solid #f4efeb; border-radius: 6px; }
+.drawer-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 70; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
+.drawer-overlay.open { opacity: 1; pointer-events: auto; }
+.drawer { position: fixed; top: 0; right: 0; height: 100dvh; width: min(320px, 85vw); background: var(--surface); z-index: 80; transform: translateX(100%); transition: transform 0.25s; padding: 28px 24px; box-shadow: -4px 0 16px rgba(0, 0, 0, 0.15); overflow-y: auto; }
+.drawer.open { transform: none; }
+.drawer-close { position: absolute; top: 10px; right: 12px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); line-height: 1; }
+.drawer-icon { width: 84px; height: 84px; object-fit: cover; border-radius: 8px; border: 2px solid var(--border); }
+.drawer-name { font-weight: 700; font-size: 1.15rem; margin: 12px 0 2px; }
+.drawer-desc { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.drawer-links { display: flex; flex-direction: column; gap: 8px; margin-top: 18px; }
+.drawer-links a { padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; color: var(--text); background: var(--bg); }
+.drawer-links a:hover { background: var(--accent-soft); text-decoration: none; }
 #to-top {
   position: fixed;
   right: 20px;

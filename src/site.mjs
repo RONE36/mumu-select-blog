@@ -3,6 +3,8 @@ export const SITE = {
   description: 'AI活用・セキュリティ・株と資産管理の実践メモ',
   noteUrl: 'https://note.com/moomoo_select',
   membershipUrl: 'https://note.com/moomoo_select/membership',
+  icon: '/images/profile-icon.png',
+  lineStampsUrl: 'https://store.line.me/stickershop/product/49502996/ja',
   disclaimer: '当ブログは個人が運営するもので、特定の企業・団体とは関係ありません',
 };
 
