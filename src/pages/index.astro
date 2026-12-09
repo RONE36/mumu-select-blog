@@ -2,9 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, CATEGORIES, categoryName, formatDate } from '../site.mjs';
 
-const posts = Object.values(import.meta.glob('./articles/*.md', { eager: true }))
+const allPosts = Object.values(import.meta.glob('./articles/*.md', { eager: true }))
   .map((p) => ({ url: p.url, ...p.frontmatter }))
   .sort((a, b) => (a.date < b.date ? 1 : -1));
+const posts = allPosts.filter((p) => p.category !== 'info');
+const infoPosts = allPosts.filter((p) => p.category === 'info');
 const pickup = posts.slice(0, 3);
 ---
 
@@ -13,6 +15,7 @@ const pickup = posts.slice(0, 3);
     <aside class="sidebar">
       <nav class="side-nav">
         <a href="#pickup">🐾 ピックアップ</a>
+        <a href="#info">🐾 お知らせ</a>
         <a href="#latest">🐾 新着記事</a>
         <a href="#categories">🐾 カテゴリ</a>
       </nav>
@@ -28,6 +31,24 @@ const pickup = posts.slice(0, 3);
       <h2 class="section" id="pickup">ピックアップ</h2>
       <div class="card-list">
         {pickup.map((p) => (
+          <article class={p.cover ? 'card has-cover' : 'card'}>
+            {p.cover && <a class="card-thumb" href={p.url}><img src={p.cover} alt="" loading="lazy" /></a>}
+            <div class="card-body">
+              <div class="meta"><span class="badge">{categoryName(p.category)}</span><time>{formatDate(p.date)}</time></div>
+              <h3><a href={p.url}>{p.title}</a></h3>
+              <p>{p.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </>
+  )}
+
+  {infoPosts.length > 0 && (
+    <>
+      <h2 class="section" id="info">お知らせ</h2>
+      <div class="card-list">
+        {infoPosts.map((p) => (
           <article class={p.cover ? 'card has-cover' : 'card'}>
             {p.cover && <a class="card-thumb" href={p.url}><img src={p.cover} alt="" loading="lazy" /></a>}
             <div class="card-body">
