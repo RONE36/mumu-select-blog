@@ -63,14 +63,13 @@ h2.section { font-size: 1.25rem; border-left: 5px solid var(--accent); padding-l
   border-radius: 12px;
   padding: 18px 20px;
 }
-.card.has-cover { display: flex; gap: 16px; }
-.card-thumb { flex: 0 0 190px; display: block; }
-.card-thumb img { width: 100%; height: 100%; min-height: 110px; object-fit: cover; border-radius: 8px; display: block; }
+.card.has-cover { display: flex; gap: 16px; align-items: flex-start; }
+.card-thumb { flex: 0 0 240px; display: block; }
+.card-thumb img { width: 100%; height: auto; aspect-ratio: 1280 / 670; object-fit: cover; border-radius: 8px; display: block; }
 .card-body { flex: 1; min-width: 0; }
 @media (max-width: 560px) {
   .card.has-cover { flex-direction: column; }
-  .card-thumb { flex: none; }
-  .card-thumb img { height: auto; min-height: 0; }
+  .card-thumb { flex: none; width: 100%; }
 }
 .card .meta { color: var(--muted); font-size: 0.85rem; }
 .card h3 { margin: 4px 0 6px; font-size: 1.1rem; }
