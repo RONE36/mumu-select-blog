@@ -77,10 +77,16 @@ a:hover { text-decoration: underline; }
 .content-column { flex: 1; min-width: 0; }
 h2.section { scroll-margin-top: 96px; }
 @media (max-width: 760px) {
+  .site-header .inner { gap: 6px 12px; padding-top: 12px; padding-bottom: 12px; align-items: center; }
+  .site-title { font-size: 1.25rem; }
+  .site-tagline { font-size: 0.8rem; }
+  nav.main-nav { order: 3; width: 100%; margin-left: 0; flex-wrap: wrap; gap: 8px 14px; font-size: 0.9rem; }
+  .profile-btn { margin-left: auto; }
   .with-sidebar { flex-direction: column; }
   .sidebar { flex: none; width: 100%; }
-  .side-nav { flex-direction: row; top: 84px; z-index: 40; }
-  .side-nav a { flex: 1; text-align: center; }
+  .side-nav { display: grid; grid-template-columns: 1fr 1fr; position: static; }
+  .side-nav a { text-align: center; white-space: nowrap; }
+  h2.section { scroll-margin-top: 170px; }
 }
 .site-header .inner, main, .site-footer .inner {
   max-width: 1200px;
@@ -98,7 +104,7 @@ h2.section { scroll-margin-top: 96px; }
 .site-title { font-size: 1.5rem; font-weight: 700; color: var(--text); }
 .site-tagline { color: var(--muted); font-size: 0.9rem; }
 nav.main-nav { display: flex; gap: 18px; margin-left: auto; font-size: 0.95rem; }
-nav.main-nav a { color: var(--text); }
+nav.main-nav a { color: var(--text); white-space: nowrap; }
 
 main { padding-top: 32px; padding-bottom: 48px; }
 
