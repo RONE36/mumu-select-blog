@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site.mjs';
+---
+
+<BaseLayout title="プロフィール">
+  <h1>プロフィール</h1>
+  <p>文系出身のインフラエンジニアと、愛犬のジャックラッセルテリア「むぎ」の実践メモです。</p>
+  <p>AI秘書「Muse」との分担で進める副業の仕組みづくり、情報セキュリティの解説、株と資産管理の記録を中心に書いています。</p>
+  <p>詳しい自己紹介とメンバー限定記事は <a href={SITE.noteUrl} target="_blank" rel="noopener">note</a> で公開しています。</p>
+  <p>{SITE.disclaimer}</p>
+</BaseLayout>

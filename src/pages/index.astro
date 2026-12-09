@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, CATEGORIES, categoryName } from '../site.mjs';
+
+const posts = Object.values(import.meta.glob('./articles/*.md', { eager: true }))
+  .map((p) => ({ url: p.url, ...p.frontmatter }))
+  .sort((a, b) => (a.date < b.date ? 1 : -1));
+const pickup = posts.slice(0, 3);
+---
+
+<BaseLayout>
+  <section class="hero">
+    <h1>{SITE.name}</h1>
+    <p>{SITE.description}。noteで連載している内容の「正本」置き場として、少しずつ育てていきます。</p>
+  </section>
+
+  {pickup.length > 0 && (
+    <>
+      <h2 class="section">ピックアップ</h2>
+      <div class="card-list">
+        {pickup.map((p) => (
+          <article class="card">
+            <div class="meta"><span class="badge">{categoryName(p.category)}</span><time>{p.date}</time></div>
+            <h3><a href={p.url}>{p.title}</a></h3>
+            <p>{p.description}</p>
+          </article>
+        ))}
+      </div>
+    </>
+  )}
+
+  <h2 class="section">新着記事</h2>
+  {posts.length === 0 ? (
+    <p>記事は準備中です。</p>
+  ) : (
+    <div class="card-list">
+      {posts.map((p) => (
+        <article class="card">
+          <div class="meta"><span class="badge">{categoryName(p.category)}</span><time>{p.date}</time></div>
+          <h3><a href={p.url}>{p.title}</a></h3>
+          <p>{p.description}</p>
+        </article>
+      ))}
+    </div>
+  )}
+
+  <h2 class="section">カテゴリ</h2>
+  <div class="category-grid">
+    {CATEGORIES.map((c) => (
+      <article class="card">
+        <h3><a href={`/category/${c.slug}/`}>{c.name}</a></h3>
+        <p>{c.description}</p>
+      </article>
+    ))}
+  </div>
+
+  <div class="note-box">
+    <p><strong>メンバー限定記事はnoteで公開中です。</strong></p>
+    <p>ブログでは全文記事を、noteでは要約版とメンバー限定記事を公開しています。</p>
+    <p><a href={SITE.membershipUrl} target="_blank" rel="noopener">noteメンバーシップを見る</a> ／ <a href={SITE.noteUrl} target="_blank" rel="noopener">noteトップへ</a></p>
+  </div>
+</BaseLayout>

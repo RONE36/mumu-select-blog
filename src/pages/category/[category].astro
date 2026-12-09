@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CATEGORIES, categoryName } from '../../site.mjs';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { category: c.slug } }));
+}
+
+const { category } = Astro.params;
+const posts = Object.values(import.meta.glob('../articles/*.md', { eager: true }))
+  .map((p) => ({ url: p.url, ...p.frontmatter }))
+  .filter((p) => p.category === category)
+  .sort((a, b) => (a.date < b.date ? 1 : -1));
+const cat = CATEGORIES.find((c) => c.slug === category);
+---
+
+<BaseLayout title={categoryName(category)} description={cat?.description}>
+  <h1>{categoryName(category)}</h1>
+  <p>{cat?.description}</p>
+  {posts.length === 0 ? (
+    <p>このカテゴリの記事は準備中です。</p>
+  ) : (
+    <div class="card-list">
+      {posts.map((p) => (
+        <article class="card">
+          <div class="meta"><time>{p.date}</time></div>
+          <h3><a href={p.url}>{p.title}</a></h3>
+          <p>{p.description}</p>
+        </article>
+      ))}
+    </div>
+  )}
+</BaseLayout>

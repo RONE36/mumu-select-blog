@@ -1,0 +1,24 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { categoryName } from '../site.mjs';
+
+const { frontmatter } = Astro.props;
+---
+
+<BaseLayout title={frontmatter.title} description={frontmatter.description}>
+  <article>
+    <p>
+      <span class="badge">{categoryName(frontmatter.category)}</span>
+      <time>{frontmatter.date}</time>
+    </p>
+    <h1>{frontmatter.title}</h1>
+    <div class="article-body">
+      <slot />
+    </div>
+    {frontmatter.note_url && (
+      <div class="note-box">
+        <p>この記事のnote版はこちら：<a href={frontmatter.note_url} target="_blank" rel="noopener">{frontmatter.note_url}</a></p>
+      </div>
+    )}
+  </article>
+</BaseLayout>

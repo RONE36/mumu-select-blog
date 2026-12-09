@@ -1,0 +1,101 @@
+:root {
+  --bg: #fdfaf3;
+  --surface: #ffffff;
+  --text: #2b2620;
+  --muted: #7a6f5f;
+  --accent: #b06a2c;
+  --accent-soft: #f3e4cf;
+  --border: #e7dcc8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  line-height: 1.8;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.site-header .inner, main, .site-footer .inner {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.site-header .inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+.site-title { font-size: 1.5rem; font-weight: 700; color: var(--text); }
+.site-tagline { color: var(--muted); font-size: 0.9rem; }
+nav.main-nav { display: flex; gap: 18px; margin-left: auto; font-size: 0.95rem; }
+nav.main-nav a { color: var(--text); }
+
+main { padding-top: 32px; padding-bottom: 48px; }
+
+.hero {
+  background: var(--accent-soft);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 36px;
+}
+.hero h1 { margin: 0 0 8px; font-size: 1.6rem; }
+.hero p { margin: 0; color: var(--muted); }
+
+h2.section { font-size: 1.25rem; border-left: 5px solid var(--accent); padding-left: 10px; margin: 40px 0 16px; }
+
+.card-list { display: grid; gap: 16px; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+.card .meta { color: var(--muted); font-size: 0.85rem; }
+.card h3 { margin: 4px 0 6px; font-size: 1.1rem; }
+.card h3 a { color: var(--text); }
+.card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 1px 10px;
+  font-size: 0.8rem;
+  margin-right: 8px;
+}
+
+.category-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+
+.note-box {
+  background: var(--surface);
+  border: 1px dashed var(--accent);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+.article-body h2 { font-size: 1.3rem; margin-top: 36px; }
+.article-body h3 { font-size: 1.1rem; margin-top: 28px; }
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.site-footer .inner { padding-top: 20px; padding-bottom: 28px; }
+.site-footer nav { display: flex; gap: 16px; margin-bottom: 8px; }

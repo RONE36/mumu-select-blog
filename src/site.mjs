@@ -1,0 +1,18 @@
+export const SITE = {
+  name: 'ムームーセレクト',
+  description: 'AI活用・セキュリティ・株と資産管理の実践メモ',
+  noteUrl: 'https://note.com/moomoo_select',
+  membershipUrl: 'https://note.com/moomoo_select/membership',
+  disclaimer: '当ブログは個人が運営するもので、特定の企業・団体とは関係ありません',
+};
+
+export const CATEGORIES = [
+  { slug: 'muse-tips', name: 'Muse活用術', description: 'AI秘書Museと分担して進める、副業と日常の仕組みづくり。' },
+  { slug: 'security', name: '情報セキュリティ解説', description: 'ニュースで見かけるセキュリティの話題を、仕組みから分かりやすく。' },
+  { slug: 'stocks-assets', name: '株・資産管理', description: '株のチェックや資産管理を、ルールを決めて続ける実践メモ。' },
+];
+
+export function categoryName(slug) {
+  const c = CATEGORIES.find((x) => x.slug === slug);
+  return c ? c.name : slug;
+}
