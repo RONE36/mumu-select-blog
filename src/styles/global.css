@@ -79,6 +79,7 @@ a:hover { text-decoration: underline; }
   border: 1px solid var(--border);
 }
 .side-nav a:hover { background: var(--accent-soft); text-decoration: none; }
+.side-nav-heading { margin: 14px 4px 2px; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
 .content-column { flex: 1; min-width: 0; }
 h2.section { scroll-margin-top: 104px; }
 main, .site-footer .inner {
