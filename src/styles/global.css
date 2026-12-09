@@ -32,6 +32,11 @@ a:hover { text-decoration: underline; }
 .site-header .site-title { color: #f4efeb; }
 .site-header .site-tagline { color: #f4efeb; opacity: 0.75; }
 .site-header nav.main-nav a { color: #f4efeb; }
+.menu-btn { display: none; }
+.drawer-left { position: fixed; top: 0; left: 0; height: 100dvh; width: min(300px, 85vw); background: var(--surface); z-index: 80; transform: translateX(-100%); transition: transform 0.25s; padding: 28px 24px; box-shadow: 4px 0 16px rgba(0, 0, 0, 0.15); overflow-y: auto; }
+.drawer-left.open { transform: none; }
+.drawer-left .drawer-name { margin-top: 20px; }
+.drawer-left .drawer-name:first-of-type { margin-top: 0; }
 .profile-btn { margin-left: auto; padding: 0; background: none; border: none; cursor: pointer; align-self: center; }
 .profile-btn img { width: 42px; height: 42px; object-fit: cover; display: block; border: 2px solid #f4efeb; border-radius: 6px; }
 .drawer-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 70; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
@@ -77,16 +82,16 @@ a:hover { text-decoration: underline; }
 .content-column { flex: 1; min-width: 0; }
 h2.section { scroll-margin-top: 148px; }
 @media (max-width: 760px) {
-  .site-header .inner { gap: 6px 12px; padding-top: 12px; padding-bottom: 12px; align-items: center; }
-  .site-title { font-size: 1.25rem; }
-  .site-tagline { font-size: 0.8rem; }
-  nav.main-nav { order: 3; width: 100%; margin-left: 0; flex-wrap: wrap; gap: 8px 14px; font-size: 0.9rem; }
+  .site-header .inner { flex-wrap: nowrap; gap: 6px 10px; padding-top: 10px; padding-bottom: 10px; align-items: center; }
+  .menu-btn { display: block; background: none; border: none; color: #f4efeb; font-size: 1.35rem; line-height: 1; cursor: pointer; padding: 6px 8px; }
+  .site-title { font-size: 1.2rem; white-space: nowrap; }
+  .site-tagline { display: none; }
+  nav.main-nav { display: none; }
   .profile-btn { margin-left: auto; }
+  .profile-btn img { width: 36px; height: 36px; }
   .with-sidebar { flex-direction: column; }
-  .sidebar { flex: none; width: 100%; }
-  .side-nav { display: grid; grid-template-columns: 1fr 1fr; position: static; }
-  .side-nav a { text-align: center; white-space: nowrap; }
-  h2.section { scroll-margin-top: 170px; }
+  .sidebar { display: none; }
+  h2.section { scroll-margin-top: 84px; }
 }
 .site-header .inner, main, .site-footer .inner {
   max-width: 1200px;

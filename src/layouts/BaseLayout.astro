@@ -18,6 +18,7 @@ const pageDescription = description ?? SITE.description;
   <body>
     <header class="site-header">
       <div class="inner">
+        <button class="menu-btn" id="menu-open" type="button" aria-label="メニューを開く">☰</button>
         <a class="site-title" href="/">{SITE.name}</a>
         <span class="site-tagline">{SITE.description}</span>
         <nav class="main-nav">
@@ -34,6 +35,38 @@ const pageDescription = description ?? SITE.description;
     <main>
       <slot />
     </main>
+    <div class="drawer-overlay" id="menu-overlay"></div>
+    <aside class="drawer-left" id="menu-drawer" aria-hidden="true">
+      <button class="drawer-close" id="menu-close" type="button" aria-label="閉じる">×</button>
+      <p class="drawer-name">メニュー</p>
+      <nav class="drawer-links">
+        <a href="/">ホーム</a>
+        {CATEGORIES.map((c) => <a href={`/category/${c.slug}/`}>{c.name}</a>)}
+        <a href="/about/">プロフィール</a>
+        <a href={SITE.noteUrl} target="_blank" rel="noopener">note</a>
+      </nav>
+      <p class="drawer-name">トップページ内</p>
+      <nav class="drawer-links">
+        <a href="/#pickup">🐾 ピックアップ</a>
+        <a href="/#info">🐾 お知らせ</a>
+        <a href="/#latest">🐾 新着記事</a>
+        <a href="/#categories">🐾 カテゴリ</a>
+      </nav>
+    </aside>
+    <script>
+      const menuDrawer = document.getElementById('menu-drawer');
+      const menuOverlay = document.getElementById('menu-overlay');
+      const setMenu = (open) => {
+        menuDrawer.classList.toggle('open', open);
+        menuOverlay.classList.toggle('open', open);
+        menuDrawer.setAttribute('aria-hidden', String(!open));
+      };
+      document.getElementById('menu-open').addEventListener('click', () => setMenu(true));
+      document.getElementById('menu-close').addEventListener('click', () => setMenu(false));
+      menuOverlay.addEventListener('click', () => setMenu(false));
+      menuDrawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+    </script>
     <div class="drawer-overlay" id="drawer-overlay"></div>
     <aside class="drawer" id="drawer" aria-hidden="true">
       <button class="drawer-close" id="drawer-close" type="button" aria-label="閉じる">×</button>
