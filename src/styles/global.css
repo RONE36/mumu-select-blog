@@ -111,7 +111,7 @@ main { padding-top: 32px; padding-bottom: 48px; }
 .hero h1 { margin: 0 0 8px; font-size: 1.6rem; }
 .hero p { margin: 0; color: var(--muted); }
 
-h2.section { font-size: 1.25rem; border-left: 5px solid var(--accent); padding: 10px 14px; margin: 40px 0 16px; background: var(--accent-soft); border-radius: 0 8px 8px 0; box-shadow: 0 1px 3px rgba(43, 38, 32, 0.08); }
+h2.section { font-size: 1.25rem; border-left: 5px solid var(--accent); padding: 10px 14px; margin: 40px 0 16px; background: #f9efe0; border-radius: 0 8px 8px 0; box-shadow: 0 1px 3px rgba(43, 38, 32, 0.08); }
 
 .card-list { display: grid; gap: 16px; }
 .card {
