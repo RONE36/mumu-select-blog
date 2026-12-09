@@ -19,10 +19,13 @@ const pickup = posts.slice(0, 3);
       <h2 class="section">ピックアップ</h2>
       <div class="card-list">
         {pickup.map((p) => (
-          <article class="card">
-            <div class="meta"><span class="badge">{categoryName(p.category)}</span><time>{formatDate(p.date)}</time></div>
-            <h3><a href={p.url}>{p.title}</a></h3>
-            <p>{p.description}</p>
+          <article class={p.cover ? 'card has-cover' : 'card'}>
+            {p.cover && <a class="card-thumb" href={p.url}><img src={p.cover} alt="" loading="lazy" /></a>}
+            <div class="card-body">
+              <div class="meta"><span class="badge">{categoryName(p.category)}</span><time>{formatDate(p.date)}</time></div>
+              <h3><a href={p.url}>{p.title}</a></h3>
+              <p>{p.description}</p>
+            </div>
           </article>
         ))}
       </div>
@@ -35,10 +38,13 @@ const pickup = posts.slice(0, 3);
   ) : (
     <div class="card-list">
       {posts.map((p) => (
-        <article class="card">
-          <div class="meta"><span class="badge">{categoryName(p.category)}</span><time>{formatDate(p.date)}</time></div>
-          <h3><a href={p.url}>{p.title}</a></h3>
-          <p>{p.description}</p>
+        <article class={p.cover ? 'card has-cover' : 'card'}>
+          {p.cover && <a class="card-thumb" href={p.url}><img src={p.cover} alt="" loading="lazy" /></a>}
+          <div class="card-body">
+            <div class="meta"><span class="badge">{categoryName(p.category)}</span><time>{formatDate(p.date)}</time></div>
+            <h3><a href={p.url}>{p.title}</a></h3>
+            <p>{p.description}</p>
+          </div>
         </article>
       ))}
     </div>
