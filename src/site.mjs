@@ -12,6 +12,7 @@ export const CATEGORIES = [
   { slug: 'muse-tips', name: 'Muse活用術', description: 'AI秘書Museと分担して進める、副業と日常の仕組みづくり。' },
   { slug: 'security', name: '情報セキュリティ解説', description: 'ニュースで見かけるセキュリティの話題を、仕組みから分かりやすく。' },
   { slug: 'stocks-assets', name: '株・資産管理', description: '株のチェックや資産管理を、ルールを決めて続ける実践メモ。' },
+  { slug: 'others', name: 'その他', description: '買ってよかったものなど、暮らしの記録をまとめます。' },
 ];
 
 export function formatDate(value) {

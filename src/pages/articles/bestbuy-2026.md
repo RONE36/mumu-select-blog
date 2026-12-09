@@ -2,7 +2,7 @@
 layout: ../../layouts/ArticleLayout.astro
 title: 2026年買ってよかったもの6選｜デスクワークの小さな不満を潰した1年
 date: 2026-12-09
-category: muse-tips
+category: others
 description: 2026年に買ってよかったものを6点紹介します。マウスやキーボード、iPadとスタンド、ヘアケアまで、毎日使うものの小さな不満を潰した買い物をまとめます。
 cover: /images/bestbuy-2026/cover.jpg
 ---
