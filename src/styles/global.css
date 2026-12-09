@@ -26,7 +26,7 @@ a:hover { text-decoration: underline; }
   border-bottom: 1px solid var(--border);
 }
 .site-header .inner, main, .site-footer .inner {
-  max-width: 1080px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -64,7 +64,8 @@ h2.section { font-size: 1.25rem; border-left: 5px solid var(--accent); padding-l
   padding: 18px 20px;
 }
 .card.has-cover { display: flex; gap: 16px; align-items: flex-start; }
-.card-thumb { flex: 0 0 260px; display: block; }
+.card-thumb { flex: 0 0 300px; display: block; }
+main > article { max-width: 840px; margin: 0 auto; }
 .card-thumb img { width: 100%; height: auto; aspect-ratio: 1280 / 670; object-fit: cover; border-radius: 8px; display: block; }
 .card-body { flex: 1; min-width: 0; }
 @media (max-width: 560px) {
