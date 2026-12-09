@@ -31,6 +31,14 @@ const pageDescription = description ?? SITE.description;
     <main>
       <slot />
     </main>
+    <button id="to-top" type="button" aria-label="一番上に戻る">↑ 一番上へ</button>
+    <script>
+      const toTopBtn = document.getElementById('to-top');
+      const onScroll = () => { toTopBtn.classList.toggle('show', window.scrollY > 400); };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      toTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
     <footer class="site-footer">
       <div class="inner">
         <nav>
