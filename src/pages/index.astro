@@ -1,13 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE, CATEGORIES, categoryName, formatDate } from '../site.mjs';
+import { SITE, CATEGORIES, PICKUP_SLUGS, categoryName, formatDate } from '../site.mjs';
 
 const allPosts = Object.values(import.meta.glob('./articles/*.md', { eager: true }))
   .map((p) => ({ url: p.url, ...p.frontmatter }))
   .sort((a, b) => (a.date < b.date ? 1 : -1));
 const posts = allPosts.filter((p) => p.category !== 'info');
 const infoPosts = allPosts.filter((p) => p.category === 'info');
-const pickup = posts.slice(0, 3);
+const pickup = PICKUP_SLUGS.map((slug) => posts.find((a) => a.url === `/articles/${slug}`)).filter(Boolean);
 ---
 
 <BaseLayout>

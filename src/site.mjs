@@ -15,6 +15,9 @@ export const CATEGORIES = [
   { slug: 'others', name: 'その他', description: '買ってよかったものなど、暮らしの記録をまとめます。' },
 ];
 
+// ピックアップ: noteのスキ数Top3（2026-12-09 23:58時点の集計で選定。同数4件が2つあり、新しい方を採用）
+export const PICKUP_SLUGS = ['self-intro', 'bestbuy-2026', 'stock-management-ai'];
+
 export function formatDate(value) {
   const d = value instanceof Date ? value : new Date(value);
   if (Number.isNaN(d.getTime())) return String(value);
