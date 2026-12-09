@@ -33,6 +33,7 @@ cover: /images/bestbuy-2026/cover.jpg
 
 まずは、今年の買い物をする前のデスクがこちらです。
 
+![今年の買い物をする前のデスク](/images/bestbuy-2026/photo_desk_overview.jpg)
 
 ここから、少しずつ変わっていきました。
 
@@ -40,6 +41,7 @@ cover: /images/bestbuy-2026/cover.jpg
 
 ### 1. Logicool M575S トラックボールマウス
 
+![Logicool M575S トラックボールマウス](/images/bestbuy-2026/fig_m575_square.jpg)
 
 **腕を動かさないって、こんなに楽だったのか**
 
@@ -68,6 +70,7 @@ cover: /images/bestbuy-2026/cover.jpg
 
 ### 2. Lofree Flow Lite 84 キーボード
 
+![Lofree Flow Lite 84 キーボード](/images/bestbuy-2026/fig_flowlite.jpg)
 
 **軽くて静かで、打っていて気持ちいい**
 
@@ -96,7 +99,9 @@ cover: /images/bestbuy-2026/cover.jpg
 
 ### 3. Keychron K2 Max スペシャルエディション
 
+![Keychron K2 Max（上面）](/images/bestbuy-2026/fig_k2max_top.jpg)
 
+![Keychron K2 Max（側面）](/images/bestbuy-2026/fig_k2max_angle_clean.jpg)
 
 **木目調のサイドと、コトコトという打鍵感**
 
@@ -142,6 +147,7 @@ Keychronは洗練されたキーボードを多く出しているメーカーで
 
 ### 4. Apple iPad 11インチ (A16)
 
+![iPadをスタンドで使っている様子のイラスト](/images/bestbuy-2026/fig_stand_bed_illust.png)
 
 **動画・メモ・調べものに、ちょうどいい1台**
 
