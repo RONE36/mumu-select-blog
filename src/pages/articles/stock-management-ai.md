@@ -3,7 +3,7 @@ layout: ../../layouts/ArticleLayout.astro
 title: 株の管理をAI秘書と分担してみた｜毎日のチェックとルール検証の仕組み
 date: 2026-12-09
 category: stocks-assets
-description: 株のチェック作業をAI秘書Museと分担する仕組みの紹介。保有枠と出口ルールの決め方、市場の時間に合わせたチェック分担、デモ検証、単元未満株の実体験まで。
+description: 株のチェック作業をAI秘書Museと分担する仕組みを紹介します。保有枠と出口ルールの決め方、市場の時間に合わせたチェック分担、デモ検証、単元未満株の実体験までをまとめます。
 cover: /images/stock-management-ai/cover.jpg
 ---
 
