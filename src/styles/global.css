@@ -108,3 +108,6 @@ h2.section { font-size: 1.25rem; border-left: 5px solid var(--accent); padding-l
 
 /* 画像は記事の幅に収める（横はみ出し防止） */
 img { max-width: 100%; height: auto; }
+
+/* 記事のカバー画像（タイトルの下） */
+.article-cover { width: 100%; border-radius: 12px; margin: 0.5rem 0 1.5rem; display: block; }

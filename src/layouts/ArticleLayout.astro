@@ -12,6 +12,9 @@ const { frontmatter } = Astro.props;
       <time>{formatDate(frontmatter.date)}</time>
     </p>
     <h1>{frontmatter.title}</h1>
+    {frontmatter.cover && (
+      <img class="article-cover" src={frontmatter.cover} alt="" />
+    )}
     <div class="article-body">
       <slot />
     </div>
