@@ -4,7 +4,7 @@ export const SITE = {
   noteUrl: 'https://note.com/moomoo_select',
   membershipUrl: 'https://note.com/moomoo_select/membership',
   icon: '/images/profile-icon.png',
-  lineStampsUrl: 'https://store.line.me/stickershop/product/49502996/ja',
+  lineStampsUrl: 'https://store.line.me/stickershop/author/6860372/ja',
   disclaimer: '当ブログは個人が運営するもので、特定の企業・団体とは関係ありません',
 };
 
