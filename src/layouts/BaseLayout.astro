@@ -49,6 +49,7 @@ const ogKind = ogType ?? 'website';
         <div class="site-search">
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 L21 21" /></svg>
           <input id="site-search-input" type="search" placeholder="記事を検索" autocomplete="off" aria-label="記事を検索" />
+          <button class="search-close" id="search-close" type="button">閉じる</button>
           <div class="search-results" id="search-results" hidden></div>
         </div>
         <nav class="main-nav">
@@ -191,12 +192,21 @@ const ogKind = ogType ?? 'website';
       });
       const sToggle = document.getElementById('search-toggle');
       const sBox = document.querySelector('.site-search');
+      const closeSearch = () => {
+        sBox.classList.remove('open');
+        sToggle?.setAttribute('aria-expanded', 'false');
+        sPanel.hidden = true;
+        sPanel.innerHTML = '';
+        sInput.value = '';
+        sInput.blur();
+      };
       sToggle?.addEventListener('click', () => {
-        const open = sBox.classList.toggle('open');
-        sToggle.setAttribute('aria-expanded', String(open));
-        if (open) sInput.focus();
-        else sPanel.hidden = true;
+        if (sBox.classList.contains('open')) { closeSearch(); return; }
+        sBox.classList.add('open');
+        sToggle.setAttribute('aria-expanded', 'true');
+        sInput.focus();
       });
+      document.getElementById('search-close')?.addEventListener('click', closeSearch);
       document.querySelectorAll('.sort-select').forEach((sel) => {
         const wrap = sel.closest('.sort-wrap');
         const list = wrap?.querySelector('.card-list');
