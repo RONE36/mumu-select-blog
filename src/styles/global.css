@@ -354,3 +354,7 @@ img { max-width: 100%; height: auto; }
 .pinned-hub-title { font-size: 1.08rem; margin: 0 0 12px; }
 .card-hub { border: 2px solid #c98a4b; background: #fdf6ea; }
 .badge-hub { background: #8a4413; color: #fff7ec; margin-right: 8px; }
+
+/* フッターのリンクは言葉の途中で折らず、リンク単位で次の行へ回す */
+.site-footer nav { flex-wrap: wrap; gap: 8px 18px; margin-bottom: 12px; }
+.site-footer nav a { white-space: nowrap; }
