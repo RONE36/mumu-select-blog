@@ -32,6 +32,12 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
         <a href="#categories">🐾 カテゴリ</a>
         <a href="/articles/">🐾 すべての記事</a>
         <a href="/tags/">🐾 タグ一覧</a>
+        <p class="side-nav-heading">記事</p>
+        <div class="side-categories">
+          {CATEGORIES.map((c) => (
+            <a class="side-category-btn" href={`/category/${c.slug}/`}>{c.name}<span class="side-category-count">{categoryCounts[c.slug] ?? 0}</span></a>
+          ))}
+        </div>
         <p class="side-nav-heading">リンク集</p>
         <a href={SITE.noteUrl} target="_blank" rel="noopener">note トップ</a>
         <a href={SITE.membershipUrl} target="_blank" rel="noopener">note メンバーシップ</a>

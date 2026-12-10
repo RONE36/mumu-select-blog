@@ -490,3 +490,9 @@ img { max-width: 100%; height: auto; }
 .contact-form-wrap { margin: 20px 0 10px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #fff; }
 .contact-form-wrap iframe { display: block; width: 100%; height: 900px; border: 0; }
 .contact-fallback { color: var(--muted); font-size: 0.92rem; }
+
+/* 左サイドバーの「記事」カテゴリボタン */
+.side-categories { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 6px; }
+.side-category-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; font-weight: 700; font-size: 0.92rem; color: var(--text); }
+.side-category-btn:hover { background: #f9efe0; border-color: #c98a4b; text-decoration: none; }
+.side-category-count { flex: none; background: #f9efe0; color: #8a4413; font-size: 0.78rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; }
