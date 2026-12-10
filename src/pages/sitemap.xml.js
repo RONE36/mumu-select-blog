@@ -1,7 +1,7 @@
 import { CATEGORIES, TAGS } from '../site.mjs';
 
 export async function GET({ site }) {
-  const base = (site?.href ?? 'https://mumu-select-blog.pages.dev/').replace(/\/$/, '');
+  const base = (site?.href ?? 'https://mumu-select.com/').replace(/\/$/, '');
   const modules = import.meta.glob('./articles/*.md', { eager: true });
   const posts = Object.values(modules);
   const urls = [

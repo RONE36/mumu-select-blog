@@ -8,7 +8,7 @@ const escapeXml = (s) => String(s ?? '')
   .replace(/'/g, '&apos;');
 
 export async function GET({ site }) {
-  const base = (site?.href ?? 'https://mumu-select-blog.pages.dev/').replace(/\/$/, '');
+  const base = (site?.href ?? 'https://mumu-select.com/').replace(/\/$/, '');
   const modules = import.meta.glob('./articles/*.md', { eager: true });
   const posts = Object.values(modules).sort((a, b) => {
     const d = new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime();

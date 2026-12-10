@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mumu-select-blog.pages.dev/sitemap.xml
+Sitemap: https://mumu-select.com/sitemap.xml
