@@ -498,3 +498,9 @@ img { max-width: 100%; height: auto; }
 .side-category-count { flex: none; background: #f9efe0; color: #8a4413; font-size: 0.78rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; }
 
 .side-category-btn { white-space: nowrap; font-size: 0.88rem; padding: 9px 10px; }
+
+/* 検索キーワードチップ */
+.search-chips-label { margin: 0; padding: 10px 14px 4px; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+.search-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 14px 14px; }
+.search-chip { padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; background: #f9efe0; font-size: 0.88rem; font-weight: 700; color: #8a4413; }
+.search-chip:hover { background: #f3e2c8; text-decoration: none; }

@@ -146,9 +146,31 @@ const ogKind = ogType ?? 'website';
         const d = new Date(s);
         return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
       };
+      const SEARCH_KEYWORDS = ['フィッシング', 'パスワード', 'CCNA', '定期実行', 'チャート', '損切り', '画像生成', '転職'];
+      const showSearchChips = () => {
+        sPanel.innerHTML = '';
+        const label = document.createElement('p');
+        label.className = 'search-chips-label';
+        label.textContent = 'よくあるキーワード';
+        sPanel.appendChild(label);
+        const wrap = document.createElement('div');
+        wrap.className = 'search-chips';
+        SEARCH_KEYWORDS.forEach((kw) => {
+          const a = document.createElement('a');
+          a.className = 'search-chip';
+          a.href = `/search/?q=${encodeURIComponent(kw)}`;
+          a.textContent = kw;
+          wrap.appendChild(a);
+        });
+        sPanel.appendChild(wrap);
+        sPanel.hidden = false;
+      };
+      sInput?.addEventListener('focus', () => {
+        if (!sInput.value.trim()) showSearchChips();
+      });
       sInput?.addEventListener('input', async () => {
         const q = sInput.value.trim().toLowerCase();
-        if (!q) { sPanel.hidden = true; sPanel.innerHTML = ''; return; }
+        if (!q) { showSearchChips(); return; }
         const data = await loadSearchIndex();
         const words = q.split(/\s+/);
         const hits = data.filter((it) => {
