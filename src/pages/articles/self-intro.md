@@ -2,7 +2,7 @@
 layout: ../../layouts/ArticleLayout.astro
 title: はじめまして、ムームーセレクトです｜文系出身エンジニアと愛犬むぎの自己紹介
 date: 2026-12-05
-category: muse-tips
+category: others
 description: 文系出身のITインフラエンジニアと、愛犬のジャックラッセルテリア「むぎ」の自己紹介です。Muse活用術・セキュリティ解説・ITニュース解説という発信の3つの柱を紹介します。
 cover: /images/self-intro/cover.jpg
 ---
