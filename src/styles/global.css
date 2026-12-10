@@ -463,3 +463,21 @@ img { max-width: 100%; height: auto; }
   .profile-facts dl { grid-template-columns: 1fr; gap: 2px; }
   .profile-facts dd { margin-bottom: 10px; }
 }
+
+/* note版リンクのボックス（淡いオレンジ） */
+.note-link-box { background: #fdf0e2; border: 1px solid #f0d3ae; border-left: 5px solid #e08a3c; border-radius: 12px; padding: 16px 20px; margin: 26px 0; }
+.note-link-title { font-weight: 700; margin: 0 0 5px; color: #9a5410; }
+.note-link-desc { margin: 0 0 12px; color: var(--muted); font-size: 0.94rem; }
+.note-link-btns { margin: 0; }
+.article-body a.note-link-btn { display: inline-block; white-space: normal; padding: 8px 18px; border-radius: 999px; background: #e08a3c; color: #fff; font-weight: 700; font-size: 0.92rem; }
+.article-body a.note-link-btn:hover { background: #c9742a; text-decoration: none; }
+
+/* 強調ボックス（ブログ専用記事で適度に使う。1記事2〜3か所まで） */
+.point-box { background: #f9efe0; border: 1px solid var(--border); border-left: 5px solid #c98a4b; border-radius: 12px; padding: 16px 22px; margin: 22px 0; }
+.point-box-title { font-weight: 700; margin: 0 0 8px; color: #8a4413; }
+.point-box ul, .point-box ol { margin: 0; padding-left: 22px; }
+.point-box li { margin: 5px 0; line-height: 1.7; }
+.point-box p:last-child { margin-bottom: 0; }
+.warn-box { background: #fdf0e2; border: 1px solid #f0d3ae; border-left: 5px solid #cc4a1b; border-radius: 12px; padding: 16px 22px; margin: 22px 0; }
+.warn-box-title { font-weight: 700; margin: 0 0 8px; color: #a53a12; }
+.warn-box p:last-child { margin-bottom: 0; }

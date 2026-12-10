@@ -57,6 +57,20 @@ function rehypeLazyImages() {
         if (child.type === 'element' && (child.properties?.className ?? []).includes('link-card') && child.properties?.dataSlug) {
           return buildLinkCard(child.properties.dataSlug) ?? child;
         }
+        // 「note版はこちら: URL」の段落を、淡いオレンジのボックスに置き換える
+        if (child.type === 'element' && child.tagName === 'p') {
+          const flat = (child.children ?? []).map((c) => c.type === 'text' ? c.value : '').join('');
+          const link = (child.children ?? []).find((c) => c.type === 'element' && c.tagName === 'a' && String(c.properties?.href ?? '').includes('note.com/'));
+          if (flat.includes('note版はこちら') && link) {
+            return el('aside', { className: ['note-link-box'] }, [
+              el('p', { className: ['note-link-title'] }, [text('📝 note版もあります')]),
+              el('p', { className: ['note-link-desc'] }, [text('この記事のnote版です。要約版とメンバー限定記事はnoteで公開しています。')]),
+              el('p', { className: ['note-link-btns'] }, [
+                el('a', { className: ['note-link-btn'], href: link.properties.href, target: '_blank', rel: 'noopener' }, [text('noteでこの記事を読む ↗')]),
+              ]),
+            ]);
+          }
+        }
         // Markdown内の生HTMLは raw ノードで届く
         if (child.type === 'raw') {
           const slug = child.value.match(/class="link-card" data-slug="([a-z0-9-]+)"/)?.[1];
