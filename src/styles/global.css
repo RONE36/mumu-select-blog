@@ -294,3 +294,12 @@ img { max-width: 100%; height: auto; }
   .prev-next .pn-next { text-align: left; }
   .prev-next .pn-empty { display: none; }
 }
+
+/* 画像タップ拡大（ライトボックス） */
+.zoomable { cursor: zoom-in; }
+.lightbox { position: fixed; inset: 0; z-index: 120; background: rgba(24, 18, 13, 0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; overflow: hidden; }
+.lightbox[hidden] { display: none; }
+.lightbox-img { max-width: 96vw; max-height: 86dvh; object-fit: contain; border-radius: 8px; background: #fff; touch-action: none; user-select: none; -webkit-user-select: none; }
+.lightbox-close { position: absolute; top: 14px; right: 16px; width: 44px; height: 44px; border: none; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; z-index: 2; }
+.lightbox-close:hover { background: rgba(255, 255, 255, 0.28); }
+.lightbox-caption { color: #f4efeb; font-size: 0.9rem; margin: 0; text-align: center; max-width: 92vw; }

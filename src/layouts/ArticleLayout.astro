@@ -174,6 +174,93 @@ const shareUrl = encodeURIComponent(pageUrl);
         heads[0].before(nav);
       })();
     </script>
+    <script>
+      // 画像タップ拡大（本文の図とカバー。ピンチ／ドラッグ／ダブルクリック対応）
+      (() => {
+        const targets = document.querySelectorAll('.article-body img, .article-cover');
+        if (targets.length === 0) return;
+        const overlay = document.createElement('div');
+        overlay.className = 'lightbox';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-label', '画像の拡大表示');
+        overlay.hidden = true;
+        const closeBtn = document.createElement('button');
+        closeBtn.className = 'lightbox-close';
+        closeBtn.type = 'button';
+        closeBtn.textContent = '×';
+        closeBtn.setAttribute('aria-label', '拡大表示を閉じる');
+        const img = document.createElement('img');
+        img.className = 'lightbox-img';
+        img.alt = '';
+        img.draggable = false;
+        const caption = document.createElement('p');
+        caption.className = 'lightbox-caption';
+        overlay.appendChild(closeBtn);
+        overlay.appendChild(img);
+        overlay.appendChild(caption);
+        document.body.appendChild(overlay);
+
+        let scale = 1, tx = 0, ty = 0;
+        const clampScale = () => { scale = Math.min(4, Math.max(1, scale)); if (scale === 1) { tx = 0; ty = 0; } };
+        const apply = () => { clampScale(); img.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`; img.style.cursor = scale > 1 ? 'grab' : 'zoom-in'; };
+        const open = (src, alt) => {
+          img.src = src;
+          img.alt = alt || '';
+          caption.textContent = alt || '';
+          caption.hidden = !alt;
+          scale = 1; tx = 0; ty = 0; apply();
+          overlay.hidden = false;
+          document.body.style.overflow = 'hidden';
+          closeBtn.focus();
+        };
+        const close = () => {
+          overlay.hidden = true;
+          document.body.style.overflow = '';
+          img.removeAttribute('src');
+        };
+        targets.forEach((t) => {
+          t.classList.add('zoomable');
+          t.addEventListener('click', () => open(t.currentSrc || t.src, t.alt));
+        });
+        closeBtn.addEventListener('click', close);
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !overlay.hidden) close(); });
+        img.addEventListener('dblclick', () => { scale = scale > 1 ? 1 : 2; apply(); });
+        overlay.addEventListener('wheel', (e) => {
+          if (overlay.hidden) return;
+          e.preventDefault();
+          scale *= e.deltaY < 0 ? 1.12 : 0.89;
+          apply();
+        }, { passive: false });
+
+        const pointers = new Map();
+        let lastDist = 0;
+        img.addEventListener('pointerdown', (e) => {
+          img.setPointerCapture(e.pointerId);
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          lastDist = 0;
+        });
+        img.addEventListener('pointermove', (e) => {
+          if (!pointers.has(e.pointerId)) return;
+          const prev = pointers.get(e.pointerId);
+          pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (pointers.size === 1 && scale > 1) {
+            tx += e.clientX - prev.x;
+            ty += e.clientY - prev.y;
+            apply();
+          } else if (pointers.size === 2) {
+            const [a, b] = [...pointers.values()];
+            const dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (lastDist > 0) { scale *= dist / lastDist; apply(); }
+            lastDist = dist;
+          }
+        });
+        const release = (e) => { pointers.delete(e.pointerId); lastDist = 0; };
+        img.addEventListener('pointerup', release);
+        img.addEventListener('pointercancel', release);
+      })();
+    </script>
     {frontmatter.note_url && (
       <div class="note-box">
         <p>この記事のnote版はこちら：<a href={frontmatter.note_url} target="_blank" rel="noopener">{frontmatter.note_url}</a></p>
