@@ -57,6 +57,9 @@ const ogKind = ogType ?? 'website';
           <a href="/about/">プロフィール</a>
           <a href={SITE.noteUrl} target="_blank" rel="noopener">note</a>
         </nav>
+        <button class="search-toggle" id="search-toggle" type="button" aria-label="記事を検索" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 L21 21" /></svg>
+        </button>
         <button class="profile-btn" id="drawer-open" type="button" aria-label="プロフィールメニューを開く">
           <img src={SITE.icon} alt="ムームーセレクトのアイコン" />
         </button>
@@ -185,6 +188,14 @@ const ogKind = ogType ?? 'website';
       });
       document.addEventListener('click', (e) => {
         if (!e.target.closest('.site-search')) sPanel.hidden = true;
+      });
+      const sToggle = document.getElementById('search-toggle');
+      const sBox = document.querySelector('.site-search');
+      sToggle?.addEventListener('click', () => {
+        const open = sBox.classList.toggle('open');
+        sToggle.setAttribute('aria-expanded', String(open));
+        if (open) sInput.focus();
+        else sPanel.hidden = true;
       });
       document.querySelectorAll('.sort-select').forEach((sel) => {
         const wrap = sel.closest('.sort-wrap');
