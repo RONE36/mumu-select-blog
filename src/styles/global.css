@@ -348,3 +348,9 @@ img { max-width: 100%; height: auto; }
   .article-body th, .article-body td { padding: 8px 9px; }
   .article-body th { white-space: normal; }
 }
+
+/* カテゴリ先頭に固定するまとめ記事 */
+.pinned-hub { margin: 6px 0 30px; }
+.pinned-hub-title { font-size: 1.08rem; margin: 0 0 12px; }
+.card-hub { border: 2px solid #c98a4b; background: #fdf6ea; }
+.badge-hub { background: #8a4413; color: #fff7ec; margin-right: 8px; }

@@ -11,6 +11,9 @@ const posts = Object.values(import.meta.glob('../articles/*.md', { eager: true }
   .map((p) => ({ url: p.url, ...p.frontmatter }))
   .filter((p) => p.category === category)
   .sort((a, b) => (a.date < b.date ? 1 : -1));
+// まとめ記事（frontmatterに hub: true）は並び替えの対象から外し、カテゴリの先頭に固定する
+const hubs = posts.filter((p) => p.hub);
+const regular = posts.filter((p) => !p.hub);
 const cat = CATEGORIES.find((c) => c.slug === category);
 const breadcrumbLd = {
   '@context': 'https://schema.org',
@@ -32,6 +35,23 @@ const breadcrumbLd = {
   <h1>{categoryName(category)}</h1>
   <p>{cat?.description}</p>
   <p class="page-count">全{posts.length}記事</p>
+  {hubs.length > 0 && (
+    <section class="pinned-hub">
+      <h2 class="pinned-hub-title">🐾 まずはこちら（まとめ）</h2>
+      <div class="card-list">
+        {hubs.map((p) => (
+          <article class={p.cover ? 'card has-cover card-hub' : 'card card-hub'}>
+            {p.cover && <a class="card-thumb" href={p.url}><img src={p.cover} alt="" loading="lazy" /></a>}
+            <div class="card-body">
+              <div class="meta"><span class="badge badge-hub">まとめ</span><time>{formatDate(p.date)}</time></div>
+              <h3><a href={p.url}>{p.title}</a></h3>
+              <p>{p.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
   {posts.length === 0 ? (
     <p>このカテゴリの記事は準備中です。</p>
   ) : (
@@ -49,7 +69,7 @@ const breadcrumbLd = {
         </label>
       </div>
       <div class="card-list">
-        {posts.map((p) => (
+        {regular.map((p) => (
           <article class={p.cover ? 'card has-cover' : 'card'} data-title={p.title} data-date={p.date} data-updated={p.updated ?? p.date}>
           {p.cover && <a class="card-thumb" href={p.url}><img src={p.cover} alt="" loading="lazy" /></a>}
           <div class="card-body">

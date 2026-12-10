@@ -6,6 +6,7 @@ category: security
 description: フィッシング、偽通販、アカウント乗っ取り、ニセ警察詐欺など全8回のセキュリティ解説を、状況別の逆引きと読む順番、「基本のキ」5つでまとめます。
 cover: /images/security-guide/cover.jpg
 tags: [scam, account-security, checklist, beginner]
+hub: true
 ---
 
 この記事は、noteで連載した『暮らしを守る情報セキュリティ解説』全8回を、ブログ用にまとめた入口ページです。
