@@ -6,7 +6,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <h1>検索結果</h1>
   <p id="search-summary" class="search-summary"></p>
   <div id="search-categories"></div>
-  <div id="search-list" class="card-list"></div>
+  <div class="sort-wrap">
+    <div id="search-sort" hidden>
+      <div class="sort-bar">
+        <label class="sort-label">並び替え
+          <select class="sort-select" aria-label="記事の並び替え">
+            <option value="date-desc">掲載日が新しい順</option>
+            <option value="date-asc">掲載日が古い順</option>
+            <option value="updated-desc">最終更新日が新しい順</option>
+            <option value="updated-asc">最終更新日が古い順</option>
+            <option value="title-asc">あいうえお順</option>
+            <option value="title-desc">あいうえお順（逆順）</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div id="search-list" class="card-list"></div>
+  </div>
   <div id="search-none" hidden>
     <p class="search-none-text">該当する記事が見つかりませんでした。言葉を変えて、もう一度試してみてください。</p>
     <p class="search-suggest-label">こんなキーワードはいかがですか？</p>
@@ -71,9 +87,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         });
         return;
       }
+      if (arts.length > 0) document.getElementById('search-sort').hidden = false;
+      arts.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
       arts.forEach((h) => {
         const article = document.createElement('article');
         article.className = h.cover ? 'card has-cover' : 'card';
+        article.dataset.title = h.title;
+        article.dataset.date = h.date;
+        article.dataset.updated = h.updated || h.date;
         if (h.cover) {
           const thumb = document.createElement('a');
           thumb.className = 'card-thumb';

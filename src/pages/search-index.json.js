@@ -22,6 +22,7 @@ export async function GET() {
       description: m.frontmatter.description,
       category: categoryName(m.frontmatter.category),
       date: m.frontmatter.date,
+      updated: m.frontmatter.updated ?? m.frontmatter.date,
       cover: m.frontmatter.cover ?? null,
       body,
     };
@@ -33,6 +34,7 @@ export async function GET() {
     description: c.description,
     category: 'カテゴリ',
     date: '',
+    updated: '',
     cover: null,
     body: c.description,
   }));
