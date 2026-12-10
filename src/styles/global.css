@@ -303,3 +303,29 @@ img { max-width: 100%; height: auto; }
 .lightbox-close { position: absolute; top: 14px; right: 16px; width: 44px; height: 44px; border: none; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; z-index: 2; }
 .lightbox-close:hover { background: rgba(255, 255, 255, 0.28); }
 .lightbox-caption { color: #f4efeb; font-size: 0.9rem; margin: 0; text-align: center; max-width: 92vw; }
+
+/* すべての記事・記事数・読了時間 */
+.more-articles { text-align: center; margin: 22px 0 8px; }
+.more-btn { display: inline-block; padding: 11px 26px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 700; background: var(--surface); }
+.more-btn:hover { text-decoration: none; background: var(--accent-soft); }
+.category-count { font-size: 0.8rem; color: var(--muted); font-weight: 600; white-space: nowrap; }
+.page-count { color: var(--muted); font-size: 0.92rem; margin: -6px 0 18px; }
+.reading-time { color: var(--muted); font-size: 0.9rem; margin-left: 10px; white-space: nowrap; }
+
+/* 記事内の表（スマホでは横スクロール） */
+.article-body .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 20px 0; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.article-body table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 0.94rem; line-height: 1.6; }
+.article-body th, .article-body td { padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.article-body th { background: #f9efe0; font-weight: 700; white-space: nowrap; }
+.article-body tr:last-child td { border-bottom: none; }
+.article-body tbody tr:nth-child(even) { background: #fdf8ef; }
+
+/* むぎの吹き出し（使い方: <div class="mugi-note"><p>ここだけ覚えて…</p></div>） */
+.mugi-note { display: flex; align-items: flex-start; gap: 14px; margin: 24px 0; }
+.mugi-note::before { content: ''; flex: 0 0 auto; width: 58px; height: 58px; border-radius: 50%; background: url('/images/profile-icon.png') center / cover no-repeat; border: 2px solid var(--accent-soft); }
+.mugi-note > * { position: relative; flex: 1; min-width: 0; margin: 0; background: #f9efe0; border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; }
+.mugi-note > *::before { content: ''; position: absolute; left: -7px; top: 20px; width: 12px; height: 12px; background: #f9efe0; border-left: 1px solid var(--border); border-bottom: 1px solid var(--border); transform: rotate(45deg); }
+@media (max-width: 640px) {
+  .mugi-note { gap: 10px; }
+  .mugi-note::before { width: 46px; height: 46px; }
+}

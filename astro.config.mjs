@@ -9,7 +9,16 @@ function rehypeLazyImages() {
       if (!node.properties.loading) node.properties.loading = 'lazy';
       if (!node.properties.decoding) node.properties.decoding = 'async';
     }
-    (node.children ?? []).forEach(walk);
+    if (node.children) {
+      // 表はスマホで横スクロールできるよう、枠で包む（包み済みの枠の中は再び包まない）
+      const alreadyWrapped = node.type === 'element' && (node.properties?.className ?? []).includes('table-wrap');
+      if (!alreadyWrapped) node.children = node.children.map((child) =>
+        child.type === 'element' && child.tagName === 'table'
+          ? { type: 'element', tagName: 'div', properties: { className: ['table-wrap'] }, children: [child] }
+          : child
+      );
+      node.children.forEach(walk);
+    }
   };
   return (tree) => walk(tree);
 }

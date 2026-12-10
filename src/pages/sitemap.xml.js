@@ -6,6 +6,7 @@ export async function GET({ site }) {
   const posts = Object.values(modules);
   const urls = [
     { loc: `${base}/` },
+    { loc: `${base}/articles/` },
     { loc: `${base}/about/` },
     { loc: `${base}/privacy/` },
     ...CATEGORIES.map((c) => ({ loc: `${base}/category/${c.slug}/` })),

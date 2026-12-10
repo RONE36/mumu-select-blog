@@ -31,6 +31,7 @@ const breadcrumbLd = {
   </nav>
   <h1>{categoryName(category)}</h1>
   <p>{cat?.description}</p>
+  <p class="page-count">全{posts.length}記事</p>
   {posts.length === 0 ? (
     <p>このカテゴリの記事は準備中です。</p>
   ) : (

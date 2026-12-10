@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { categoryName, formatDate } from '../../site.mjs';
+
+const posts = Object.values(import.meta.glob('./*.md', { eager: true }))
+  .map((p) => ({ url: p.url, ...p.frontmatter }))
+  .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : (a.url < b.url ? -1 : 1)));
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ホーム', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: 'すべての記事', item: new URL('/articles/', Astro.site).href },
+  ],
+};
+---
+
+<BaseLayout title="すべての記事" description="ムームーセレクトの全記事一覧です。AI活用・情報セキュリティ・株と資産管理の記事を、掲載日やカテゴリをまたいでまとめて見られます。" jsonLd={breadcrumbLd}>
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="/">ホーム</a></li>
+      <li aria-current="page"><span>すべての記事</span></li>
+    </ol>
+  </nav>
+  <h1>すべての記事</h1>
+  <p class="page-count">全{posts.length}記事</p>
+  <div class="sort-wrap">
+    <div class="sort-bar">
+      <label class="sort-label">並び替え
+        <select class="sort-select" aria-label="記事の並び替え">
+          <option value="date-desc">掲載日が新しい順</option>
+          <option value="date-asc">掲載日が古い順</option>
+          <option value="updated-desc">最終更新日が新しい順</option>
+          <option value="updated-asc">最終更新日が古い順</option>
+          <option value="title-asc">あいうえお順</option>
+          <option value="title-desc">あいうえお順（逆順）</option>
+        </select>
+      </label>
+    </div>
+    <div class="card-list">
+      {posts.map((p) => (
+        <article class={p.cover ? 'card has-cover' : 'card'} data-title={p.title} data-date={p.date} data-updated={p.updated ?? p.date}>
+          {p.cover && <a class="card-thumb" href={p.url}><img src={p.cover} alt="" loading="lazy" /></a>}
+          <div class="card-body">
+            <div class="meta"><span class="badge">{categoryName(p.category)}</span><time>{formatDate(p.date)}</time></div>
+            <h3><a href={p.url}>{p.title}</a></h3>
+            <p>{p.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

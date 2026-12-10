@@ -25,6 +25,17 @@ const nextArticle = currentIndex >= 0 && currentIndex < sameCategory.length - 1 
 const updatedDate = frontmatter.updated ? new Date(frontmatter.updated) : null;
 const showUpdated = updatedDate && !Number.isNaN(updatedDate.getTime())
   && updatedDate.toISOString().slice(0, 10) !== new Date(frontmatter.date).toISOString().slice(0, 10);
+// 読了時間（本文の文字数から概算。日本語は1分あたり約500字で計算）
+const currentArticle = allArticles.find((a) => a.url === currentPath);
+let rawText = '';
+try { rawText = typeof currentArticle?.rawContent === 'function' ? currentArticle.rawContent() : ''; } catch {}
+const plainText = rawText
+  .replace(/^---[\s\S]*?---/, ' ')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+  .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+  .replace(/[\s#>*`_~|]/g, '');
+const readingMinutes = Math.max(1, Math.ceil(plainText.length / 500));
 const breadcrumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -63,6 +74,7 @@ const shareUrl = encodeURIComponent(pageUrl);
       <span class="badge">{categoryName(frontmatter.category)}</span>
       <time>{formatDate(frontmatter.date)}掲載</time>
       {showUpdated && <span class="article-updated">（{formatDate(updatedDate)}更新）</span>}
+      <span class="reading-time">約{readingMinutes}分で読めます</span>
     </p>
     <h1>{frontmatter.title}</h1>
     {frontmatter.cover && (
