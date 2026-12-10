@@ -163,18 +163,23 @@ const ogKind = ogType ?? 'website';
             tt.textContent = h.title;
             const mm = document.createElement('span');
             mm.className = 'search-item-meta';
-            mm.textContent = `${h.category}・${fmtSearchDate(h.date)}掲載`;
+            mm.textContent = h.kind === 'category' ? 'カテゴリ' : `${h.category}・${fmtSearchDate(h.date)}掲載`;
             a.appendChild(tt);
             a.appendChild(mm);
             sPanel.appendChild(a);
           });
         }
+        const all = document.createElement('a');
+        all.className = 'search-all';
+        all.href = `/search/?q=${encodeURIComponent(sInput.value.trim())}`;
+        all.textContent = `「${sInput.value.trim()}」の検索結果をすべて見る`;
+        sPanel.appendChild(all);
         sPanel.hidden = false;
       });
       sInput?.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
-          const first = sPanel.querySelector('.search-item');
-          if (first && !sPanel.hidden) { e.preventDefault(); location.href = first.getAttribute('href'); }
+          const v = sInput.value.trim();
+          if (v) { e.preventDefault(); location.href = `/search/?q=${encodeURIComponent(v)}`; }
         }
         if (e.key === 'Escape') { sPanel.hidden = true; }
       });

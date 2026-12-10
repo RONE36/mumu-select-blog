@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="検索結果" description="ブログ内の記事を検索した結果です。">
+  <h1>検索結果</h1>
+  <p id="search-summary" class="search-summary"></p>
+  <div id="search-categories"></div>
+  <div id="search-list" class="card-list"></div>
+  <div id="search-none" hidden>
+    <p class="search-none-text">該当する記事が見つかりませんでした。言葉を変えて、もう一度試してみてください。</p>
+    <p class="search-suggest-label">こんなキーワードはいかがですか？</p>
+    <div id="search-suggestions" class="search-suggestions"></div>
+  </div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const q = (params.get('q') || '').trim();
+    const summary = document.getElementById('search-summary');
+    const list = document.getElementById('search-list');
+    const catBox = document.getElementById('search-categories');
+    const noneBox = document.getElementById('search-none');
+    const fmtDate = (s) => {
+      const d = new Date(s);
+      return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+    };
+    const KEYWORDS = ['パスキー', 'フィッシング', 'ランサムウェア', 'CCNA', 'AI秘書', '転職', '株の管理', '画像生成', 'ベストバイ', '偽通販', 'アカウント乗っ取り', 'サポート詐欺', 'Muse', 'タスク整理', 'セキュリティ'];
+    const match = (data, query) => {
+      const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+      return data.filter((it) => {
+        const hay = (it.title + ' ' + it.description + ' ' + it.category + ' ' + it.body).toLowerCase();
+        return words.every((w) => hay.includes(w));
+      });
+    };
+    (async () => {
+      if (!q) {
+        summary.textContent = '上の検索窓にキーワードを入れてください。';
+        return;
+      }
+      const data = await (await fetch('/search-index.json')).json();
+      const hits = match(data, q);
+      const cats = hits.filter((h) => h.kind === 'category');
+      const arts = hits.filter((h) => h.kind === 'article');
+      summary.textContent = `「${q}」の検索結果：記事 ${arts.length} 件`;
+      if (cats.length > 0) {
+        const label = document.createElement('p');
+        label.className = 'search-suggest-label';
+        label.textContent = 'カテゴリ';
+        catBox.appendChild(label);
+        const row = document.createElement('div');
+        row.className = 'search-suggestions';
+        cats.forEach((c) => {
+          const a = document.createElement('a');
+          a.className = 'search-chip';
+          a.href = c.url;
+          a.textContent = c.title;
+          row.appendChild(a);
+        });
+        catBox.appendChild(row);
+      }
+      if (arts.length === 0 && cats.length === 0) {
+        noneBox.hidden = false;
+        const pool = KEYWORDS.filter((k) => !q.includes(k) && match(data, k).some((h) => h.kind === 'article'));
+        const picks = pool.sort(() => Math.random() - 0.5).slice(0, 3);
+        const box = document.getElementById('search-suggestions');
+        picks.forEach((k) => {
+          const a = document.createElement('a');
+          a.className = 'search-chip';
+          a.href = `/search/?q=${encodeURIComponent(k)}`;
+          a.textContent = k;
+          box.appendChild(a);
+        });
+        return;
+      }
+      arts.forEach((h) => {
+        const article = document.createElement('article');
+        article.className = h.cover ? 'card has-cover' : 'card';
+        if (h.cover) {
+          const thumb = document.createElement('a');
+          thumb.className = 'card-thumb';
+          thumb.href = h.url;
+          const img = document.createElement('img');
+          img.src = h.cover;
+          img.alt = '';
+          img.loading = 'lazy';
+          thumb.appendChild(img);
+          article.appendChild(thumb);
+        }
+        const body = document.createElement('div');
+        body.className = 'card-body';
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        const badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.textContent = h.category;
+        const time = document.createElement('time');
+        time.textContent = fmtDate(h.date);
+        meta.appendChild(badge);
+        meta.appendChild(time);
+        const h3 = document.createElement('h3');
+        const link = document.createElement('a');
+        link.href = h.url;
+        link.textContent = h.title;
+        h3.appendChild(link);
+        const desc = document.createElement('p');
+        desc.textContent = h.description;
+        body.appendChild(meta);
+        body.appendChild(h3);
+        body.appendChild(desc);
+        article.appendChild(body);
+        list.appendChild(article);
+      });
+    })();
+  </script>
+</BaseLayout>
