@@ -4,7 +4,7 @@ title: 資格勉強をAI秘書と仕組み化してみた｜毎朝7時に確認�
 date: 2026-11-30
 category: muse-tips
 description: 働きながらのCCNA勉強で、毎朝7時に確認問題が届く仕組みや弱点リスト、進捗ダッシュボードなど、勉強の段取りをAI秘書に任せる方法を紹介します。
-cover: /images/ccna-study/cover.png
+cover: /images/ccna-study/cover.jpg
 ---
 
 この記事は、noteで連載している『Muse活用術』のブログ正本版です。

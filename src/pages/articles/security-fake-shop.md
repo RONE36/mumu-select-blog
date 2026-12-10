@@ -4,7 +4,7 @@ title: 安さに飛びつく前に｜偽通販サイトの見分け方チェッ�
 date: 2026-12-02
 category: security
 description: 代金を払っても商品が届かない偽通販サイトの見分け方を、注文前に確認できる5つのチェックポイントと、買ってしまったときの支払い方法別の対処に分けて整理します。
-cover: /images/security-fake-shop/cover.png
+cover: /images/security-fake-shop/cover.jpg
 ---
 
 この記事は、noteで連載している『暮らしを守る情報セキュリティ解説』のブログ正本版です。

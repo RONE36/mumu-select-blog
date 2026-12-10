@@ -4,7 +4,7 @@ title: はじめまして、ムームーセレクトです｜文系出身エン�
 date: 2026-12-05
 category: muse-tips
 description: 文系出身のITインフラエンジニアと、愛犬のジャックラッセルテリア「むぎ」の自己紹介です。Muse活用術・セキュリティ解説・ITニュース解説という発信の3つの柱を紹介します。
-cover: /images/self-intro/cover.png
+cover: /images/self-intro/cover.jpg
 ---
 
 この記事は、noteで公開した自己紹介記事のブログ正本版です。

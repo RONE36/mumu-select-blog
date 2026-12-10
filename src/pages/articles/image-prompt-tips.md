@@ -4,7 +4,7 @@ title: AIに画像を頼んでも思った通りにならない人へ｜Museで�
 date: 2026-12-07
 category: muse-tips
 description: 生成AIに画像を頼んでもイメージと違う、そんな悩みへのコツをまとめます。Muse単体での使い分けと、どのAIでも効く指示のコツ5つを紹介します。
-cover: /images/image-prompt-tips/cover.png
+cover: /images/image-prompt-tips/cover.jpg
 ---
 
 この記事は、noteで連載している『Muse活用術』のブログ正本版です。

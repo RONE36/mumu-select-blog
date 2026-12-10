@@ -4,7 +4,7 @@ title: 'AIエージェント"Muse"初心者ガイド｜最初に覚える5つの
 date: 2026-12-04
 category: muse-tips
 description: AIエージェント「Muse」を初めて使う方向けに、頼み方のコツや記憶・定期実行の活かし方など、最初に覚える5つのことを、場面別のサンプルと頼み方テンプレつきで整理します。
-cover: /images/muse-beginner-guide/cover.png
+cover: /images/muse-beginner-guide/cover.jpg
 ---
 
 この記事は、noteで連載している『Muse活用術』のブログ正本版です。
