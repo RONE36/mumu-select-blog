@@ -496,3 +496,5 @@ img { max-width: 100%; height: auto; }
 .side-category-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: #fff; font-weight: 700; font-size: 0.92rem; color: var(--text); }
 .side-category-btn:hover { background: #f9efe0; border-color: #c98a4b; text-decoration: none; }
 .side-category-count { flex: none; background: #f9efe0; color: #8a4413; font-size: 0.78rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; }
+
+.side-category-btn { white-space: nowrap; font-size: 0.88rem; padding: 9px 10px; }
