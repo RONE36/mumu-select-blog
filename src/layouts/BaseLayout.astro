@@ -2,7 +2,14 @@
 import { SITE, CATEGORIES } from '../site.mjs';
 import '../styles/global.css';
 
-const { title, description, image, ogType } = Astro.props;
+const { title, description, image, ogType, jsonLd } = Astro.props;
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: new URL('/', Astro.site).href,
+  description: SITE.description,
+};
 const pageTitle = title ? `${title} | ${SITE.name}` : SITE.name;
 const pageDescription = description ?? SITE.description;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
@@ -16,6 +23,9 @@ const ogKind = ogType ?? 'website';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={pageUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <link rel="icon" type="image/png" href={SITE.icon} />
     <link rel="apple-touch-icon" href={SITE.icon} />
     <meta property="og:title" content={pageTitle} />

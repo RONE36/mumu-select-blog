@@ -8,9 +8,23 @@ const related = allArticles
   .filter((a) => a.frontmatter.category === frontmatter.category && a.frontmatter.title !== frontmatter.title)
   .sort((a, b) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime())
   .slice(0, 3);
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: frontmatter.title,
+  description: frontmatter.description,
+  datePublished: new Date(frontmatter.date).toISOString().slice(0, 10),
+  ...(frontmatter.cover ? { image: new URL(frontmatter.cover, Astro.site).href } : {}),
+  author: { '@type': 'Person', name: SITE.name, url: new URL('/about/', Astro.site).href },
+  publisher: { '@type': 'Person', name: SITE.name },
+  mainEntityOfPage: pageUrl,
+};
+const shareText = encodeURIComponent(`${frontmatter.title} | ${SITE.name}`);
+const shareUrl = encodeURIComponent(pageUrl);
 ---
 
-<BaseLayout title={frontmatter.title} description={frontmatter.description} image={frontmatter.cover} ogType="article">
+<BaseLayout title={frontmatter.title} description={frontmatter.description} image={frontmatter.cover} ogType="article" jsonLd={articleLd}>
   <article>
     <p>
       <span class="badge">{categoryName(frontmatter.category)}</span>
@@ -23,6 +37,26 @@ const related = allArticles
     <div class="article-body">
       <slot />
     </div>
+    <div class="share-box">
+      <p class="share-label">この記事をシェアする</p>
+      <div class="share-btns">
+        <a class="share-btn" href={`https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`} target="_blank" rel="noopener">Xでシェア</a>
+        <a class="share-btn" href={`https://social-plugins.line.me/lineit/share?url=${shareUrl}`} target="_blank" rel="noopener">LINEで送る</a>
+        <button class="share-btn" id="copy-link" type="button" data-url={pageUrl}>リンクをコピー</button>
+      </div>
+    </div>
+    <script>
+      const copyBtn = document.getElementById('copy-link');
+      copyBtn?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(copyBtn.dataset.url);
+          copyBtn.textContent = 'コピーしました';
+        } catch {
+          copyBtn.textContent = copyBtn.dataset.url;
+        }
+        setTimeout(() => { copyBtn.textContent = 'リンクをコピー'; }, 2000);
+      });
+    </script>
     <aside class="author-box">
       <img class="author-icon" src={SITE.icon} alt="ムームーセレクトのアイコン" />
       <div class="author-main">
