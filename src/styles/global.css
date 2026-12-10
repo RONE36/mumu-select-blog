@@ -96,7 +96,6 @@ main:has(.with-sidebar) { max-width: 1412px; }
   padding: 10px 140px 10px 24px;
 }
 .site-title { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.14em; color: var(--text); white-space: nowrap; }
-.hero-logo { letter-spacing: 0.1em; font-weight: 800; }
 .site-tagline { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
 nav.main-nav { display: flex; gap: 28px; font-size: 0.95rem; flex: 1; justify-content: flex-end; margin-left: 48px; }
 nav.main-nav a { color: var(--text); white-space: nowrap; }
