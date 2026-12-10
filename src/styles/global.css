@@ -92,12 +92,12 @@ main:has(.with-sidebar) { max-width: 1412px; }
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 8px 24px;
-  padding: 10px 140px 10px 24px;
+  gap: 8px 18px;
+  padding: 10px 24px;
 }
 .site-title { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.14em; color: var(--text); white-space: nowrap; }
 .site-tagline { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
-nav.main-nav { display: flex; gap: 28px; font-size: 0.95rem; flex: 1; justify-content: flex-end; margin-left: 48px; }
+nav.main-nav { display: flex; gap: 20px; font-size: 0.95rem; flex: 0 1 auto; justify-content: flex-end; margin-left: 0; margin-right: 72px; }
 nav.main-nav a { color: var(--text); white-space: nowrap; }
 
 main { padding-top: 32px; padding-bottom: 48px; }
@@ -160,7 +160,7 @@ main > article { max-width: 840px; margin: 0 auto; }
 .toc ol { margin: 0; padding-left: 20px; }
 .toc li { margin: 4px 0; }
 .toc a { color: #8a4413; }
-.site-search { position: relative; flex: 1 1 auto; max-width: 360px; margin: 0 auto; min-width: 120px; }
+.site-search { position: relative; flex: 0 1 320px; max-width: 320px; margin: 0 auto; min-width: 200px; }
 .site-search input { width: 100%; box-sizing: border-box; padding: 8px 14px 8px 36px; border: none; border-radius: 999px; font-size: 0.95rem; background: #f4efeb; color: var(--text); }
 .site-search input:focus { outline: 2px solid var(--accent); }
 .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #8a7a6a; pointer-events: none; }
@@ -239,4 +239,30 @@ img { max-width: 100%; height: auto; }
   .site-search { max-width: none; margin: 0; min-width: 0; }
   .site-search input { font-size: 16px; padding: 7px 10px 7px 32px; }
   .search-results { position: fixed; left: 12px; right: 12px; top: 64px; }
+}
+
+/* 検索窓は、横幅が足りない画面ではヘッダー2段目の中央へ回す（細く潰れないように） */
+@media (max-width: 1799px) {
+  .site-header .inner { flex-wrap: wrap; row-gap: 8px; padding-bottom: 12px; }
+  .site-search { order: 4; flex: 0 1 520px; width: min(520px, 100%); max-width: 520px; min-width: 220px; margin: 0 auto; }
+  nav.main-nav { order: 3; margin-left: auto; }
+  .profile-btn { top: 37px; }
+  h2.section, .article-body h2 { scroll-margin-top: 128px; }
+  .side-nav { top: 128px; }
+}
+@media (max-width: 1500px) {
+  .site-tagline { display: none; }
+}
+@media (max-width: 980px) {
+  .site-header .inner { flex-wrap: wrap; gap: 6px 10px; padding: 10px 12px 12px; }
+  .menu-btn { display: block; background: none; border: none; color: #f4efeb; font-size: 1.35rem; line-height: 1; cursor: pointer; padding: 6px 8px; }
+  .site-title { font-size: 1.08rem; }
+  nav.main-nav { display: none; }
+  .profile-btn { position: static; transform: none; order: 2; margin-left: auto; }
+  .profile-btn img { width: 40px; height: 40px; }
+  .site-search { order: 4; flex: 1 0 100%; width: 100%; max-width: none; min-width: 0; }
+}
+@media (max-width: 760px) {
+  .search-results { top: 114px; }
+  h2.section, .article-body h2 { scroll-margin-top: 128px; }
 }
