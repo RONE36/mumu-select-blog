@@ -5,6 +5,7 @@ date: 2026-12-08
 category: others
 description: 2026年に買ってよかったものを6点紹介します。マウスやキーボード、iPadとスタンド、ヘアケアまで、毎日使うものの小さな不満を潰した買い物をまとめます。
 cover: /images/bestbuy-2026/cover.jpg
+tags: [gadgets]
 ---
 
 この記事は、noteで公開した記事のブログ正本版です。

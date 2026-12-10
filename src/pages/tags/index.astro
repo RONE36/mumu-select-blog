@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { TAGS } from '../../site.mjs';
+
+const posts = Object.values(import.meta.glob('../articles/*.md', { eager: true }));
+const tags = TAGS
+  .map((t) => ({ ...t, count: posts.filter((p) => (p.frontmatter.tags ?? []).includes(t.slug)).length }))
+  .filter((t) => t.count > 0)
+  .sort((a, b) => b.count - a.count);
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ホーム', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: 'タグ一覧', item: new URL('/tags/', Astro.site).href },
+  ],
+};
+---
+
+<BaseLayout title="タグ一覧" description="ムームーセレクトの記事を、AI秘書・詐欺対策・単元未満株などの切り口（タグ）から探せます。" jsonLd={breadcrumbLd}>
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="/">ホーム</a></li>
+      <li aria-current="page"><span>タグ一覧</span></li>
+    </ol>
+  </nav>
+  <h1>タグ一覧</h1>
+  <p>カテゴリとは別の切り口で記事を探せます。</p>
+  <div class="tag-cloud">
+    {tags.map((t) => (
+      <a class="tag-chip tag-chip-large" href={`/tags/${t.slug}/`}>#{t.name} <span class="tag-count">{t.count}記事</span></a>
+    ))}
+  </div>
+</BaseLayout>

@@ -5,6 +5,7 @@ date: 2026-12-10
 category: stocks-assets
 description: 株の注文・チャート・企業の値段・出口の判断で実際に使う29語を、図付きで解説します。辞書的な網羅ではなく、何を見るときにどう使う言葉かに絞ってまとめます。
 cover: /images/stock-terms/cover.jpg
+tags: [stocks, odd-lot, risk-management, beginner]
 ---
 
 この記事は、noteで連載している『株・資産管理』のブログ正本版です。

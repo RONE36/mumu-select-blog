@@ -5,6 +5,7 @@ date: 2026-12-05
 category: security
 description: パスワードの3つの限界と、顔・指紋認証と端末の鍵でログインする「パスキー」の仕組み・安全性、始め方と未対応サービスでの対策を整理します。
 cover: /images/security-passkey/cover.jpg
+tags: [password, account-security, beginner]
 ---
 
 この記事は、noteで連載している『暮らしを守る情報セキュリティ解説』のブログ正本版です。

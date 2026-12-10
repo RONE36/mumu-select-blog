@@ -32,3 +32,29 @@ export function categoryName(slug) {
   if (c) return c.name;
   return EXTRA_CATEGORY_NAMES[slug] ?? slug;
 }
+
+// タグ（カテゴリをまたぐ切り口。記事のfrontmatterには slug の配列で書く）
+export const TAGS = [
+  { slug: 'muse', name: 'Muse' },
+  { slug: 'ai-secretary', name: 'AI秘書' },
+  { slug: 'automation', name: '定期実行' },
+  { slug: 'study', name: '資格勉強' },
+  { slug: 'job-change', name: '転職' },
+  { slug: 'image-generation', name: '画像生成' },
+  { slug: 'scam', name: '詐欺対策' },
+  { slug: 'account-security', name: 'アカウントを守る' },
+  { slug: 'password', name: 'パスワードと認証' },
+  { slug: 'checklist', name: 'チェックポイント' },
+  { slug: 'malware', name: 'マルウェア' },
+  { slug: 'beginner', name: '初心者向け' },
+  { slug: 'stocks', name: '株' },
+  { slug: 'odd-lot', name: '単元未満株' },
+  { slug: 'risk-management', name: 'リスク管理' },
+  { slug: 'gadgets', name: '買ってよかったもの' },
+  { slug: 'mugi', name: '愛犬むぎ' },
+  { slug: 'blog', name: 'ブログのこと' },
+];
+
+export function tagName(slug) {
+  return TAGS.find((t) => t.slug === slug)?.name ?? slug;
+}

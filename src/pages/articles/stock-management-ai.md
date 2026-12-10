@@ -5,6 +5,7 @@ date: 2026-12-09
 category: stocks-assets
 description: 株のチェック作業をAI秘書Museと分担する仕組みを紹介します。保有枠と出口ルールの決め方、市場の時間に合わせたチェック分担、デモ検証、単元未満株の実体験までをまとめます。
 cover: /images/stock-management-ai/cover.jpg
+tags: [stocks, ai-secretary, odd-lot, risk-management]
 ---
 
 この記事は、noteで連載している『株・資産管理』のブログ正本版です。

@@ -5,6 +5,7 @@ date: 2026-12-05
 category: security
 description: 電話を入口にするニセ警察詐欺と、SNSの儲け話から始まる投資詐欺について、手口の流れと本物の警察との違い、共通の守り方「いったん止まる」を整理します。
 cover: /images/security-phone-sns-scam/cover.jpg
+tags: [scam, beginner]
 ---
 
 この記事は、noteで連載している『暮らしを守る情報セキュリティ解説』のブログ正本版です。

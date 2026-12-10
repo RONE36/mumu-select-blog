@@ -1,4 +1,4 @@
-import { CATEGORIES, categoryName } from '../site.mjs';
+import { CATEGORIES, categoryName, tagName } from '../site.mjs';
 
 export async function GET() {
   const modules = import.meta.glob('./articles/*.md', { eager: true });
@@ -21,6 +21,7 @@ export async function GET() {
       url: m.url,
       description: m.frontmatter.description,
       category: categoryName(m.frontmatter.category),
+      tags: (m.frontmatter.tags ?? []).map(tagName).join(' '),
       date: m.frontmatter.date,
       updated: m.frontmatter.updated ?? m.frontmatter.date,
       cover: m.frontmatter.cover ?? null,
@@ -33,6 +34,7 @@ export async function GET() {
     url: `/category/${c.slug}/`,
     description: c.description,
     category: 'カテゴリ',
+    tags: '',
     date: '',
     updated: '',
     cover: null,

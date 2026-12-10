@@ -5,6 +5,7 @@ date: 2026-12-02
 category: security
 description: 突然表示される偽のウイルス警告（サポート詐欺）の手口と見分け方、正しい画面の閉じ方、電話してしまったときの対処を整理します。
 cover: /images/security-support-scam/cover.jpg
+tags: [scam, malware]
 ---
 
 この記事は、noteで連載している『暮らしを守る情報セキュリティ解説』のブログ正本版です。

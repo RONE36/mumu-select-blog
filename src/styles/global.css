@@ -329,3 +329,12 @@ img { max-width: 100%; height: auto; }
   .mugi-note { gap: 10px; }
   .mugi-note::before { width: 46px; height: 46px; }
 }
+
+/* タグ */
+.article-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 30px 0 6px; }
+.article-tags-label { font-size: 0.85rem; color: var(--muted); font-weight: 700; margin-right: 2px; }
+.tag-chip { display: inline-block; padding: 5px 14px; border: 1px solid #e3d5c3; border-radius: 999px; background: #fff; color: var(--accent); font-size: 0.88rem; font-weight: 600; }
+.tag-chip:hover { background: #f9efe0; text-decoration: none; }
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 40px; }
+.tag-chip-large { padding: 10px 20px; font-size: 1rem; }
+.tag-count { color: var(--muted); font-size: 0.82rem; font-weight: 600; margin-left: 4px; }

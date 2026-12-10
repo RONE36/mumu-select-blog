@@ -1,4 +1,4 @@
-import { CATEGORIES } from '../site.mjs';
+import { CATEGORIES, TAGS } from '../site.mjs';
 
 export async function GET({ site }) {
   const base = (site?.href ?? 'https://mumu-select-blog.pages.dev/').replace(/\/$/, '');
@@ -10,6 +10,9 @@ export async function GET({ site }) {
     { loc: `${base}/about/` },
     { loc: `${base}/privacy/` },
     ...CATEGORIES.map((c) => ({ loc: `${base}/category/${c.slug}/` })),
+    { loc: `${base}/tags/` },
+    ...TAGS.filter((t) => posts.some((p) => (p.frontmatter.tags ?? []).includes(t.slug)))
+      .map((t) => ({ loc: `${base}/tags/${t.slug}/` })),
     ...posts.map((p) => ({
       loc: `${base}${p.url}`,
       lastmod: new Date(p.frontmatter.updated ?? p.frontmatter.date).toISOString().slice(0, 10),

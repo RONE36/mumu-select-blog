@@ -5,6 +5,7 @@ date: 2026-12-03
 category: security
 description: 証券口座やLINE・SNSのアカウント乗っ取りについて、2025年の急増データ、3つの入口、共通の予防策5つ、サービス別のサインと対処を整理します。
 cover: /images/security-account-takeover/cover.jpg
+tags: [account-security, password, scam]
 ---
 
 この記事は、noteで連載している『暮らしを守る情報セキュリティ解説』のブログ正本版です。

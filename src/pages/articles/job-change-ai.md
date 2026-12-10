@@ -5,6 +5,7 @@ date: 2026-11-30
 category: muse-tips
 description: 内定通知書と求人票の突き合わせ、複数オファーの確度別比較、入社前タスクの期限管理など、転職活動の「整理と確認」をAI秘書Museに任せた実例6件を紹介します。
 cover: /images/job-change-ai/cover.jpg
+tags: [muse, ai-secretary, job-change]
 ---
 
 この記事は、noteで連載している『Muse活用術』のブログ正本版です。

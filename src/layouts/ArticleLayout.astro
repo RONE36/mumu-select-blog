@@ -1,13 +1,22 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import { SITE, CATEGORIES, categoryName, formatDate } from '../site.mjs';
+import { SITE, CATEGORIES, categoryName, formatDate, tagName } from '../site.mjs';
 
 const { frontmatter } = Astro.props;
 const allArticles = await Astro.glob('../pages/articles/*.md');
+// 関連記事: タグの重なりを優先し、同カテゴリも加点して選ぶ
+const myTags = frontmatter.tags ?? [];
 const related = allArticles
-  .filter((a) => a.frontmatter.category === frontmatter.category && a.frontmatter.title !== frontmatter.title)
-  .sort((a, b) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime())
-  .slice(0, 3);
+  .filter((a) => a.frontmatter.title !== frontmatter.title)
+  .map((a) => ({
+    a,
+    score: (a.frontmatter.tags ?? []).filter((t) => myTags.includes(t)).length * 2
+      + (a.frontmatter.category === frontmatter.category ? 1 : 0),
+  }))
+  .filter((x) => x.score > 0)
+  .sort((x, y) => y.score - x.score || new Date(y.a.frontmatter.date).getTime() - new Date(x.a.frontmatter.date).getTime())
+  .slice(0, 3)
+  .map((x) => x.a);
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const cat = CATEGORIES.find((c) => c.slug === frontmatter.category);
 // 同じカテゴリの前後の記事（掲載日の古い順。同日はURL順で安定させる）
@@ -83,6 +92,12 @@ const shareUrl = encodeURIComponent(pageUrl);
     <div class="article-body">
       <slot />
     </div>
+    {myTags.length > 0 && (
+      <p class="article-tags">
+        <span class="article-tags-label">タグ</span>
+        {myTags.map((t) => <a class="tag-chip" href={`/tags/${t}/`}>#{tagName(t)}</a>)}
+      </p>
+    )}
     <div class="share-box">
       <p class="share-label">この記事をシェアする</p>
       <div class="share-btns">

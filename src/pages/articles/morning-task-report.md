@@ -5,6 +5,7 @@ date: 2026-11-28
 category: muse-tips
 description: 毎朝7時に「今日の予定・期限タスク・学習目標」がチャットに届く仕組みの全体像と、レポートの中身、工夫した5つのポイントを紹介します。
 cover: /images/morning-task-report/cover.jpg
+tags: [muse, ai-secretary, automation]
 ---
 
 この記事は、noteで連載している『Muse活用術』のブログ正本版です。

@@ -5,6 +5,7 @@ date: 2026-12-07
 category: muse-tips
 description: 生成AIに画像を頼んでもイメージと違う、そんな悩みへのコツをまとめます。Muse単体での使い分けと、どのAIでも効く指示のコツ5つを紹介します。
 cover: /images/image-prompt-tips/cover.jpg
+tags: [muse, image-generation, beginner]
 ---
 
 この記事は、noteで連載している『Muse活用術』のブログ正本版です。

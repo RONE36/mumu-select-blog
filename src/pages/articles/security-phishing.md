@@ -5,6 +5,7 @@ date: 2026-12-01
 category: security
 description: フィッシングの見分け方を、送信元・急かす表現・リンク先・添付ファイル・認証コードの5つのチェックポイントと、宅配便SMSやQRコードの注意点で整理します。
 cover: /images/security-phishing/cover.jpg
+tags: [scam, checklist, account-security]
 ---
 
 この記事は、noteで連載している『暮らしを守る情報セキュリティ解説』のブログ正本版です。

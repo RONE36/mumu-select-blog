@@ -5,6 +5,7 @@ date: 2026-12-01
 category: security
 description: 情報漏洩のニュースが出たとき、発表文で確認する3つのポイントと、漏れた項目ごとに変わる自分のやることを整理します。
 cover: /images/security-leak-news/cover.jpg
+tags: [account-security, password, checklist]
 ---
 
 この記事は、noteで連載している『暮らしを守る情報セキュリティ解説』のブログ正本版です。

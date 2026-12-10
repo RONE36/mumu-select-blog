@@ -43,7 +43,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     const match = (data, query) => {
       const words = query.toLowerCase().split(/\s+/).filter(Boolean);
       return data.filter((it) => {
-        const hay = (it.title + ' ' + it.description + ' ' + it.category + ' ' + it.body).toLowerCase();
+        const hay = (it.title + ' ' + it.description + ' ' + it.category + ' ' + (it.tags || '') + ' ' + it.body).toLowerCase();
         return words.every((w) => hay.includes(w));
       });
     };

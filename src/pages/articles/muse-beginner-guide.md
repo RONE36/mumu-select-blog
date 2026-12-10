@@ -5,6 +5,7 @@ date: 2026-12-04
 category: muse-tips
 description: AIエージェント「Muse」を初めて使う方向けに、頼み方のコツや記憶・定期実行の活かし方など、最初に覚える5つのことを、場面別のサンプルと頼み方テンプレつきで整理します。
 cover: /images/muse-beginner-guide/cover.jpg
+tags: [muse, ai-secretary, automation, beginner]
 ---
 
 この記事は、noteで連載している『Muse活用術』のブログ正本版です。

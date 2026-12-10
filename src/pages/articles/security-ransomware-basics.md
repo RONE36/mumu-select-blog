@@ -5,6 +5,7 @@ date: 2026-12-05
 category: security
 description: データを暗号化して身代金を要求するランサムウェアの仕組みと被害の現状、シリーズ総まとめの「基本のキ」5つと、最後の砦となるバックアップの備えを整理します。
 cover: /images/security-ransomware-basics/cover.jpg
+tags: [malware, checklist]
 ---
 
 この記事は、noteで連載している『暮らしを守る情報セキュリティ解説』のブログ正本版です。
