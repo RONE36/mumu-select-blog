@@ -161,4 +161,6 @@ tags: [stocks, odd-lot, risk-management, beginner]
 
 最後まで読んでいただき、ありがとうございました。
 
+<div class="link-card" data-slug="stock-chart"></div>
+
 note版はこちら: https://note.com/moomoo_select/n/n4b3fd486fa95 （要約版とメンバー限定記事はnoteで公開しています）
