@@ -1,5 +1,6 @@
 export const SITE = {
   name: 'ムームーセレクト',
+  logoText: 'MUMU SELECT BLOG',
   description: 'AI活用・セキュリティ・株と資産管理の実践メモ',
   noteUrl: 'https://note.com/moomoo_select',
   membershipUrl: 'https://note.com/moomoo_select/membership',
