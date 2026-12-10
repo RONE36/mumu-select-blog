@@ -46,6 +46,11 @@ const ogKind = ogType ?? 'website';
         <button class="menu-btn" id="menu-open" type="button" aria-label="メニューを開く">☰</button>
         <a class="site-title" href="/">{SITE.logoText}</a>
         <span class="site-tagline">{SITE.description}</span>
+        <div class="site-search">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 L21 21" /></svg>
+          <input id="site-search-input" type="search" placeholder="記事を検索" autocomplete="off" aria-label="記事を検索" />
+          <div class="search-results" id="search-results" hidden></div>
+        </div>
         <nav class="main-nav">
           <a href="/">ホーム</a>
           {CATEGORIES.map((c) => <a href={`/category/${c.slug}/`}>{c.name}</a>)}
@@ -117,6 +122,86 @@ const ogKind = ogType ?? 'website';
       document.getElementById('drawer-close').addEventListener('click', () => setDrawer(false));
       overlay.addEventListener('click', () => setDrawer(false));
       window.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDrawer(false); });
+    </script>
+    <script>
+      const sInput = document.getElementById('site-search-input');
+      const sPanel = document.getElementById('search-results');
+      let sIndex = null;
+      const loadSearchIndex = async () => {
+        if (!sIndex) {
+          const res = await fetch('/search-index.json');
+          sIndex = await res.json();
+        }
+        return sIndex;
+      };
+      const fmtSearchDate = (s) => {
+        const d = new Date(s);
+        return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+      };
+      sInput?.addEventListener('input', async () => {
+        const q = sInput.value.trim().toLowerCase();
+        if (!q) { sPanel.hidden = true; sPanel.innerHTML = ''; return; }
+        const data = await loadSearchIndex();
+        const words = q.split(/\s+/);
+        const hits = data.filter((it) => {
+          const hay = (it.title + ' ' + it.description + ' ' + it.category + ' ' + it.body).toLowerCase();
+          return words.every((w) => hay.includes(w));
+        }).slice(0, 8);
+        sPanel.innerHTML = '';
+        if (hits.length === 0) {
+          const p = document.createElement('p');
+          p.className = 'search-empty';
+          p.textContent = '見つかりませんでした';
+          sPanel.appendChild(p);
+        } else {
+          hits.forEach((h) => {
+            const a = document.createElement('a');
+            a.className = 'search-item';
+            a.href = h.url;
+            const tt = document.createElement('span');
+            tt.className = 'search-item-title';
+            tt.textContent = h.title;
+            const mm = document.createElement('span');
+            mm.className = 'search-item-meta';
+            mm.textContent = `${h.category}・${fmtSearchDate(h.date)}掲載`;
+            a.appendChild(tt);
+            a.appendChild(mm);
+            sPanel.appendChild(a);
+          });
+        }
+        sPanel.hidden = false;
+      });
+      sInput?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const first = sPanel.querySelector('.search-item');
+          if (first && !sPanel.hidden) { e.preventDefault(); location.href = first.getAttribute('href'); }
+        }
+        if (e.key === 'Escape') { sPanel.hidden = true; }
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.site-search')) sPanel.hidden = true;
+      });
+      document.querySelectorAll('.sort-select').forEach((sel) => {
+        const wrap = sel.closest('.sort-wrap');
+        const list = wrap?.querySelector('.card-list');
+        if (!list) return;
+        sel.addEventListener('change', () => {
+          const [key, dir] = sel.value.split('-');
+          const mul = dir === 'asc' ? 1 : -1;
+          const items = [...list.children];
+          items.sort((a, b) => {
+            let r;
+            if (key === 'title') r = a.dataset.title.localeCompare(b.dataset.title, 'ja');
+            else {
+              const av = a.dataset[key] || '';
+              const bv = b.dataset[key] || '';
+              r = av < bv ? -1 : av > bv ? 1 : 0;
+            }
+            return r * mul;
+          });
+          items.forEach((el) => list.appendChild(el));
+        });
+      });
     </script>
     <button id="to-top" type="button" aria-label="一番上に戻る">Topに戻る</button>
     <script>

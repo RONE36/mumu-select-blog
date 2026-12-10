@@ -71,17 +71,31 @@ const pickup = PICKUP_SLUGS.map((slug) => posts.find((a) => a.url === `/articles
   {posts.length === 0 ? (
     <p>記事は準備中です。</p>
   ) : (
-    <div class="card-list">
-      {posts.map((p) => (
-        <article class={p.cover ? 'card has-cover' : 'card'}>
-          {p.cover && <a class="card-thumb" href={p.url}><img src={p.cover} alt="" loading="lazy" /></a>}
-          <div class="card-body">
-            <div class="meta"><span class="badge">{categoryName(p.category)}</span><time>{formatDate(p.date)}</time></div>
-            <h3><a href={p.url}>{p.title}</a></h3>
-            <p>{p.description}</p>
-          </div>
-        </article>
-      ))}
+    <div class="sort-wrap">
+      <div class="sort-bar">
+        <label class="sort-label">並び替え
+          <select class="sort-select" aria-label="記事の並び替え">
+            <option value="date-desc">掲載日が新しい順</option>
+            <option value="date-asc">掲載日が古い順</option>
+            <option value="updated-desc">最終更新日が新しい順</option>
+            <option value="updated-asc">最終更新日が古い順</option>
+            <option value="title-asc">あいうえお順</option>
+            <option value="title-desc">あいうえお順（逆順）</option>
+          </select>
+        </label>
+      </div>
+      <div class="card-list">
+        {posts.map((p) => (
+          <article class={p.cover ? 'card has-cover' : 'card'} data-title={p.title} data-date={p.date} data-updated={p.updated ?? p.date}>
+            {p.cover && <a class="card-thumb" href={p.url}><img src={p.cover} alt="" loading="lazy" /></a>}
+            <div class="card-body">
+              <div class="meta"><span class="badge">{categoryName(p.category)}</span><time>{formatDate(p.date)}</time></div>
+              <h3><a href={p.url}>{p.title}</a></h3>
+              <p>{p.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
   )}
 
