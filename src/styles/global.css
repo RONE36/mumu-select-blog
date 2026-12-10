@@ -338,3 +338,13 @@ img { max-width: 100%; height: auto; }
 .tag-cloud { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 40px; }
 .tag-chip-large { padding: 10px 20px; font-size: 1rem; }
 .tag-count { color: var(--muted); font-size: 0.82rem; font-weight: 600; margin-left: 4px; }
+
+/* 見出し・表の中のリンクは省略せず折り返す（長いURLの省略は本文の地の文だけ） */
+.article-body h2 a, .article-body h3 a, .article-body h4 a, .article-body table a { display: inline; white-space: normal; overflow: visible; text-overflow: clip; }
+@media (max-width: 640px) {
+  /* 3列までの表はスマホ画面に収める。4列以上だけ横スクロール */
+  .article-body table { min-width: 0; font-size: 0.84rem; line-height: 1.55; }
+  .article-body table:has(th:nth-child(4)) { min-width: 560px; }
+  .article-body th, .article-body td { padding: 8px 9px; }
+  .article-body th { white-space: normal; }
+}
