@@ -9,6 +9,15 @@ const posts = allPosts.filter((p) => p.category !== 'info');
 const infoPosts = allPosts.filter((p) => p.category === 'info');
 const pickup = PICKUP_SLUGS.map((slug) => posts.find((a) => a.url === `/articles/${slug}`)).filter(Boolean);
 const latest = posts.slice(0, 10);
+const FIRST_SLUGS = [
+  { slug: 'self-intro', label: '書いている人と愛犬むぎの紹介' },
+  { slug: 'muse-beginner-guide', label: 'AI秘書Museの入門' },
+  { slug: 'security-guide', label: 'セキュリティ解説の入口（状況別）' },
+];
+const firstPicks = FIRST_SLUGS
+  .map((f) => ({ ...f, post: posts.find((a) => a.url === `/articles/${f.slug}`) }))
+  .filter((f) => f.post);
+const hubsByCategory = Object.fromEntries(posts.filter((p) => p.hub).map((p) => [p.category, p]));
 const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.filter((p) => p.category === c.slug).length]));
 ---
 
@@ -16,6 +25,7 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
   <div class="with-sidebar">
     <aside class="sidebar">
       <nav class="side-nav">
+        <a href="#first">🐾 初めての方へ</a>
         <a href="#pickup">🐾 ピックアップ</a>
         <a href="#info">🐾 お知らせ</a>
         <a href="#latest">🐾 新着記事</a>
@@ -33,6 +43,22 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
   <section class="hero">
     <h1>{SITE.name}</h1>
     <p>AI活用・セキュリティ・株と資産管理の実践メモです。noteで連載している記事の全文版を「正本」としてまとめ、図や補足も含めて少しずつ改良していっています。</p>
+  </section>
+
+  <section class="first-guide" id="first">
+    <h2 class="section">初めての方へ</h2>
+    <p class="first-guide-lead">はじめて来てくださった方は、この3本からどうぞ。</p>
+    <div class="first-grid">
+      {firstPicks.map((f) => (
+        <a class="first-card" href={f.post.url}>
+          {f.post.cover && <img src={f.post.cover} alt="" loading="lazy" />}
+          <span class="first-card-body">
+            <span class="first-card-label">{f.label}</span>
+            <span class="first-card-title">{f.post.title}</span>
+          </span>
+        </a>
+      ))}
+    </div>
   </section>
 
   {pickup.length > 0 && (
@@ -98,6 +124,7 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
       <article class="card">
         <h3><a href={`/category/${c.slug}/`}>{c.name}</a> <span class="category-count">{categoryCounts[c.slug]}記事</span></h3>
         <p>{c.description}</p>
+        {hubsByCategory[c.slug] && <p class="category-hub-link"><a href={hubsByCategory[c.slug].url}>🐾 まとめ記事から読む</a></p>}
       </article>
     ))}
   </div>

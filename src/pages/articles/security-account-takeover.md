@@ -158,4 +158,6 @@ LINEの公式ヘルプは、認証番号を聞き出す行為はすべて詐欺�
 - 警察庁「不正アクセス行為の発生状況及びアクセス制御機能に関する技術の研究開発の状況」（令和6年3月14日公表。図1の長期推移のうち2021〜2023年の出典） https://www.npa.go.jp/bureau/cyber/pdf/R060314_access.pdf
 - LINE公式ヘルプ「LINE乗っ取り・詐欺被害に遭わないために知っておきたいこと」（2026年10月2日更新） https://help.line.me/line/smartphone/?contentId=20000293&lang=ja
 
+<div class="link-card" data-slug="security-guide"></div>
+
 note版はこちら: https://note.com/moomoo_select/n/nc5e5d142b7bf （要約版とメンバー限定記事はnoteで公開しています）

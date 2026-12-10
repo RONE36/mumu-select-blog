@@ -121,4 +121,6 @@ IPA（情報処理推進機構）の「情報セキュリティ安心相談窓�
 - IPA「ブラウザの通知機能から不審サイトに誘導する手口に注意」 https://www.ipa.go.jp/security/anshin/attention/2021/mgdayori20210309.html
 - IPA「パソコンの画面全体に偽のメッセージが表示され操作不能になる手口が増加中」 https://www.ipa.go.jp/security/anshin/attention/2024/mgdayori20240917.html
 
+<div class="link-card" data-slug="security-guide"></div>
+
 note版はこちら: https://note.com/moomoo_select/n/nc35dac622613 （要約版とメンバー限定記事はnoteで公開しています）

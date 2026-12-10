@@ -107,4 +107,6 @@ SNSの広告や検索結果などをきっかけにたどり着くことがあ�
 - 国民生活センター「その通販サイト本物ですか！？ "偽サイト"に警戒を！！」2023年1月 https://www.kokusen.go.jp/pdf/n-20230130_1.pdf
 - 国民生活センター「ネットショッピング『欠品のため〇〇ペイで返金します』詐欺に引き続きご注意を！」2025年11月 https://www.kokusen.go.jp/news/data/n-20251118_1.html
 
+<div class="link-card" data-slug="security-guide"></div>
+
 note版はこちら: https://note.com/moomoo_select/n/n91784124da61 （要約版とメンバー限定記事はnoteで公開しています）

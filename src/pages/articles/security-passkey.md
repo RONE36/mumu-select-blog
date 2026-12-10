@@ -126,4 +126,6 @@ IPAの解説（国民生活センター「ウェブ版国民生活」に掲載�
 ・IPA 安心相談窓口だより「インターネットサービスへの不正ログインによる被害が増加中」（2025年8月28日）
 ・FIDOアライアンス「パスキー：パスワードレス認証」
 
+<div class="link-card" data-slug="security-guide"></div>
+
 note版はこちら: https://note.com/moomoo_select/n/n54cf6f98e5ce （要約版とメンバー限定記事はnoteで公開しています）

@@ -206,4 +206,6 @@ tags: [stocks, ai-secretary, odd-lot, risk-management]
 
 最後まで読んでいただき、ありがとうございました。
 
+<div class="link-card" data-slug="stock-terms"></div>
+
 note版はこちら: https://note.com/moomoo_select/n/ne792ad93c25a

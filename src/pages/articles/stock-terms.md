@@ -16,6 +16,8 @@ tags: [stocks, odd-lot, risk-management, beginner]
 
 [第1弾](/articles/stock-management-ai/)では、株の管理をAI秘書と分担する仕組みを紹介しました。その中で、利確（利益確定の売却）や損切り、逆指値（条件つきの自動注文）といった用語を、説明なしに使っていた部分があります。
 
+<div class="link-card" data-slug="stock-management-ai"></div>
+
 ニュースや証券会社の画面でも、こうした用語は「知っている前提」で出てきます。分からないたびに調べるのは大変です。
 
 そこで今回は、私が日々のチェックで実際に使っている用語を中心に、29語をまとめて解説します。辞書のように網羅するのではなく、<span class="hl-strong">「何を見るときに、どう使う言葉か」</span>に絞りました。

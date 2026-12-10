@@ -179,24 +179,43 @@ const shareUrl = encodeURIComponent(pageUrl);
       (() => {
         const body = document.querySelector('.article-body');
         if (!body) return;
-        const heads = [...body.querySelectorAll('h2')];
-        if (heads.length < 2) return;
+        const heads = [...body.querySelectorAll('h2, h3')];
+        if (heads.filter((h) => h.tagName === 'H2').length < 2) return;
         const nav = document.createElement('nav');
         nav.className = 'toc';
+        nav.setAttribute('aria-label', '目次');
+        const head = document.createElement('div');
+        head.className = 'toc-head';
         const title = document.createElement('p');
         title.className = 'toc-title';
         title.textContent = '目次';
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'toc-toggle';
+        toggle.textContent = '閉じる';
+        toggle.setAttribute('aria-expanded', 'true');
+        head.appendChild(title);
+        head.appendChild(toggle);
         const list = document.createElement('ol');
-        heads.forEach((h, i) => {
-          if (!h.id) h.id = 'toc-' + (i + 1);
+        let n = 0;
+        heads.forEach((h) => {
+          n += 1;
+          if (!h.id) h.id = 'toc-' + n;
           const li = document.createElement('li');
+          if (h.tagName === 'H3') li.className = 'toc-sub';
           const a = document.createElement('a');
           a.href = '#' + h.id;
           a.textContent = h.textContent;
           li.appendChild(a);
           list.appendChild(li);
         });
-        nav.appendChild(title);
+        toggle.addEventListener('click', () => {
+          const open = list.hidden;
+          list.hidden = !open;
+          toggle.textContent = open ? '閉じる' : '開く';
+          toggle.setAttribute('aria-expanded', String(open));
+        });
+        nav.appendChild(head);
         nav.appendChild(list);
         heads[0].before(nav);
       })();
