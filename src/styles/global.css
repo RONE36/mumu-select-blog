@@ -425,3 +425,6 @@ img { max-width: 100%; height: auto; }
 .header-animals { flex: 0 1 384px; width: 384px; min-width: 0; height: auto; max-height: 48px; object-fit: contain; object-position: left center; opacity: 0.92; }
 @media (max-width: 1500px) { .header-animals { flex-basis: 288px; width: 288px; } }
 @media (max-width: 1180px) { .header-animals { display: none; } }
+/* 動物線画はロゴと検索窓（狭い画面ではナビ）の中央に置く */
+.header-animals { margin: 0 auto; }
+@media (min-width: 1800px) { .site-search { margin-left: 0; } }
