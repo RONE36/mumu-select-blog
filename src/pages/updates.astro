@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { categoryName, formatDate } from '../site.mjs';
+
+const posts = Object.values(import.meta.glob('./articles/*.md', { eager: true }))
+  .map((p) => ({
+    url: p.url,
+    ...p.frontmatter,
+    changed: p.frontmatter.updated ?? p.frontmatter.date,
+    isUpdate: Boolean(p.frontmatter.updated && p.frontmatter.updated !== p.frontmatter.date),
+  }))
+  .sort((a, b) => (a.changed < b.changed ? 1 : a.changed > b.changed ? -1 : a.url < b.url ? 1 : -1));
+---
+
+<BaseLayout title="更新履歴" description="ムームーセレクトの記事の掲載・更新の履歴です。新しい記事と、内容を見直した記事を日付順にまとめています。">
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="/">ホーム</a></li>
+      <li aria-current="page"><span>更新履歴</span></li>
+    </ol>
+  </nav>
+  <h1>更新履歴</h1>
+  <p>記事の掲載と更新を、新しい順にまとめています。内容を見直した記事には「更新」と付けています。</p>
+  <ul class="updates-list">
+    {posts.map((p) => (
+      <li>
+        <time>{formatDate(p.changed)}</time>
+        <span class={p.isUpdate ? 'updates-kind is-update' : 'updates-kind'}>{p.isUpdate ? '更新' : '掲載'}</span>
+        <span class="updates-cat">{categoryName(p.category)}</span>
+        <a href={p.url}>{p.title}</a>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>

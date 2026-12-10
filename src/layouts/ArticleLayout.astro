@@ -66,6 +66,11 @@ const articleLd = {
   publisher: { '@type': 'Person', name: SITE.name },
   mainEntityOfPage: pageUrl,
 };
+const ctaText = {
+  'muse-tips': 'AI秘書に任せる仕組みの作り方は、noteのメンバー限定記事で手順まで詳しく書いています。定期実行やチャットの分担など、実際に毎日動かしている形をそのまま紹介しています。',
+  security: 'セキュリティ解説は、noteでも連載しています。新しい手口やニュースの読み方を、今日からできる対策とセットでお届けします。AI活用の仕組みづくりに興味があれば、メンバー限定記事ものぞいてみてください。',
+  'stocks-assets': '株のチェックをAI秘書と分担する仕組みは、noteのメンバー限定記事で作り方まで書いています。銘柄の推奨ではなく、ルールを決めて検証する記録として読んでいただけたらうれしいです。',
+}[frontmatter.category] ?? 'AI秘書との仕組みづくりや、暮らしの記録をnoteでも書いています。メンバー限定記事では、仕組みの作り方を手順まで紹介しています。';
 const shareText = encodeURIComponent(`${frontmatter.title} | ${SITE.name}`);
 const shareUrl = encodeURIComponent(pageUrl);
 ---
@@ -97,6 +102,19 @@ const shareUrl = encodeURIComponent(pageUrl);
         <span class="article-tags-label">タグ</span>
         {myTags.map((t) => <a class="tag-chip" href={`/tags/${t}/`}>#{tagName(t)}</a>)}
       </p>
+    )}
+    {frontmatter.category !== 'info' && (
+      <aside class="article-cta">
+        <img class="article-cta-icon" src="/images/mugi-icon.png" alt="" />
+        <div class="article-cta-body">
+          <p class="article-cta-title">追伸</p>
+          <p>{ctaText}</p>
+          <p class="article-cta-btns">
+            <a class="cta-btn cta-btn-main" href={SITE.membershipUrl} target="_blank" rel="noopener">noteメンバーシップを見る</a>
+            <a class="cta-btn" href={SITE.lineStampsUrl} target="_blank" rel="noopener">むぎのLINEスタンプ</a>
+          </p>
+        </div>
+      </aside>
     )}
     <div class="share-box">
       <p class="share-label">この記事をシェアする</p>
@@ -149,7 +167,7 @@ const shareUrl = encodeURIComponent(pageUrl);
       <div class="author-main">
         <p class="author-label">この記事を書いた人</p>
         <p class="author-name">{SITE.name}</p>
-        <p class="author-desc">文系出身のITインフラエンジニアです。AI秘書「Muse」との仕組みづくり、情報セキュリティ、株・資産管理の実践を記録しています。犬のキャラクターは、愛犬の「むぎ」をモチーフにして作成しました。ジャックラッセルテリアという犬種で元気で活発な性格です。このブログでは全文版（正本）を、noteでは要約版とメンバー限定記事を公開しています。</p>
+        <p class="author-desc">文系（経済学部）出身のITインフラエンジニアです。サーバーやネットワークといった基盤まわりの仕事をしながら、ネットワーク資格CCNAの勉強中です。AI秘書「Muse」との仕組みづくり、情報セキュリティ、株・資産管理の実践を、実際に試した記録として書いています。犬のキャラクターは、愛犬の「むぎ」をモチーフにして作成しました。ジャックラッセルテリアという犬種で元気で活発な性格です。このブログでは全文版（正本）を、noteでは要約版とメンバー限定記事を公開しています。</p>
         <p class="author-links">
           <a href="/about/">プロフィール</a>
           <a href={SITE.noteUrl} target="_blank" rel="noopener">note</a>

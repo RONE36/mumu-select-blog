@@ -428,3 +428,38 @@ img { max-width: 100%; height: auto; }
 /* 動物線画はロゴと検索窓（狭い画面ではナビ）の中央に置く */
 .header-animals { margin: 0 auto; }
 @media (min-width: 1800px) { .site-search { margin-left: 0; } }
+
+/* 記事末尾の追伸CTA */
+.article-cta { display: flex; gap: 16px; align-items: flex-start; background: #f9efe0; border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin: 30px 0 8px; }
+.article-cta-icon { flex: 0 0 auto; width: 64px; height: 64px; }
+.article-cta-body { flex: 1; min-width: 0; }
+.article-cta-title { font-weight: 700; margin: 0 0 6px; }
+.article-cta-body p { margin: 0 0 12px; line-height: 1.75; }
+.article-cta-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 0 !important; }
+.cta-btn { display: inline-block; padding: 8px 18px; border-radius: 999px; border: 1px solid #c98a4b; background: #fff; color: #8a4413; font-weight: 700; font-size: 0.92rem; }
+.cta-btn:hover { background: #fdf6ea; text-decoration: none; }
+.cta-btn-main { background: #4d3e37; border-color: #4d3e37; color: #f4efeb; }
+.cta-btn-main:hover { background: #5d4c43; }
+
+/* 更新履歴 */
+.updates-list { list-style: none; margin: 22px 0; padding: 0; }
+.updates-list li { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; padding: 11px 4px; border-bottom: 1px dashed var(--border); line-height: 1.6; }
+.updates-list time { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+.updates-kind { font-size: 0.78rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: #efe3d2; color: #8a4413; white-space: nowrap; }
+.updates-kind.is-update { background: #4d3e37; color: #f4efeb; }
+.updates-cat { color: var(--muted); font-size: 0.86rem; white-space: nowrap; }
+.updates-list a { flex: 1 1 260px; font-weight: 600; }
+
+/* プロフィール */
+.profile-head { display: flex; gap: 20px; align-items: center; margin: 8px 0 22px; }
+.profile-head img { width: 104px; height: 104px; object-fit: cover; border-radius: 14px; border: 2px solid var(--border); }
+.profile-facts { background: #f9efe0; border: 1px solid var(--border); border-radius: 12px; padding: 16px 22px; margin: 20px 0; }
+.profile-facts dl { margin: 0; display: grid; grid-template-columns: 130px 1fr; gap: 8px 16px; }
+.profile-facts dt { font-weight: 700; color: #8a4413; }
+.profile-facts dd { margin: 0; }
+@media (max-width: 640px) {
+  .article-cta { padding: 16px; gap: 12px; }
+  .article-cta-icon { width: 50px; height: 50px; }
+  .profile-facts dl { grid-template-columns: 1fr; gap: 2px; }
+  .profile-facts dd { margin-bottom: 10px; }
+}

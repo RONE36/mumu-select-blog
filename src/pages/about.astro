@@ -1,12 +1,56 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../site.mjs';
+import { SITE, CATEGORIES } from '../site.mjs';
+
+const posts = Object.values(import.meta.glob('./articles/*.md', { eager: true }))
+  .map((p) => p.frontmatter)
+  .filter((p) => p.category !== 'info');
+const counts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.filter((p) => p.category === c.slug).length]));
 ---
 
-<BaseLayout title="プロフィール">
+<BaseLayout title="プロフィール" description="文系（経済学部）出身のITインフラエンジニアと、愛犬むぎのプロフィールです。サーバー・ネットワークの仕事をしながらCCNAを勉強し、AI秘書との仕組みづくりやセキュリティ解説を記録しています。">
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="/">ホーム</a></li>
+      <li aria-current="page"><span>プロフィール</span></li>
+    </ol>
+  </nav>
   <h1>プロフィール</h1>
-  <p>文系出身のインフラエンジニアと、愛犬のジャックラッセルテリア「むぎ」の実践メモです。</p>
-  <p>AI秘書「Muse」との分担で進める副業の仕組みづくり、情報セキュリティの解説、株と資産管理の記録を中心に書いています。</p>
-  <p>詳しい自己紹介は <a href="/articles/self-intro">自己紹介の記事</a> にまとめています。メンバー限定記事は <a href={SITE.noteUrl} target="_blank" rel="noopener">note</a> で公開しています。</p>
+  <div class="profile-head">
+    <img src={SITE.icon} alt="ムームーセレクトのアイコン" />
+    <div>
+      <p><strong>ムームーセレクト</strong></p>
+      <p>文系出身のインフラエンジニアと、愛犬のジャックラッセルテリア「むぎ」の実践メモです。</p>
+    </div>
+  </div>
+
+  <p>大学では経済学を学び、新卒でエンジニアになりました。サーバーやネットワークといった、社会を支える基盤まわりの仕事をしています。社会人3年目で、一度転職を経験しました。働きながらIT関連の資格も取得し、今はネットワーク資格CCNAの勉強中です。</p>
+  <p>文系出身で、最初は分からないことだらけでした。その分「分からない人の気持ち」はよく分かります。記事づくりでも、その視点を大切にしています。</p>
+
+  <div class="profile-facts">
+    <dl>
+      <dt>仕事</dt><dd>ITインフラエンジニア（サーバー・ネットワークなどの基盤まわり）</dd>
+      <dt>勉強中</dt><dd>CCNA（200-301）。毎朝7時に確認問題が届く仕組みをAI秘書と作って回しています</dd>
+      <dt>書いていること</dt><dd>Muse活用術 {counts['muse-tips']}本 ／ 情報セキュリティ解説 {counts['security']}本（全8回＋まとめ） ／ 株・資産管理 {counts['stocks-assets']}本 ／ その他 {counts['others']}本</dd>
+      <dt>作っているもの</dt><dd>むぎのLINEスタンプ（6弾まで販売中）、noteのメンバー限定記事、このブログ自体もAI秘書との分担で作っています</dd>
+      <dt>相棒</dt><dd>むぎ（ジャックラッセルテリア）。記事のカバーや吹き出しに登場する犬のモデルです</dd>
+      <dt>好きなもの</dt><dd>むぎとの散歩、ラーメン、サウナ、サッカー観戦（リバプール）、アニメ・漫画</dd>
+    </dl>
+  </div>
+
+  <h2 class="section">書くときに大切にしていること</h2>
+  <p><strong>実際に試した記録として書くこと。</strong>AI活用術は、毎朝のタスク整理や資格勉強の仕組みなど、自分で作って毎日動かしているものの話です。うまくいかなかった点も含めて書きます。</p>
+  <p><strong>一次情報に当たること。</strong>セキュリティ解説では、警察庁やIPAなどの公表資料を確認し、出典を記事の最後に付けています。ニュースの見出しだけで判断しない、という読み方自体も伝えたいことのひとつです。</p>
+  <p><strong>数字と条件を隠さないこと。</strong>株・資産管理では、特定の銘柄をおすすめするのではなく、枠と出口のルールを先に決めて、デモ取引で検証してから使う、という進め方を記録しています。保有銘柄や損益の公開はしていません。</p>
+  <p><strong>古くなったら直すこと。</strong>記事には掲載日と、見直した場合は更新日を表示しています。全体の動きは<a href="/updates/">更新履歴</a>で確認できます。</p>
+
+  <h2 class="section">このブログとnoteの役割</h2>
+  <p>ブログでは図や補足を含む全文版（正本）を、noteでは要約版とメンバー限定記事を公開しています。メンバー限定記事では、定期実行やチャットの分担など、AI秘書に任せる仕組みの作り方を手順まで紹介しています。</p>
+  <p>詳しい自己紹介は<a href="/articles/self-intro/">自己紹介の記事</a>にまとめています。</p>
+  <p class="article-cta-btns">
+    <a class="cta-btn cta-btn-main" href={SITE.membershipUrl} target="_blank" rel="noopener">noteメンバーシップを見る</a>
+    <a class="cta-btn" href={SITE.noteUrl} target="_blank" rel="noopener">noteトップ</a>
+    <a class="cta-btn" href={SITE.lineStampsUrl} target="_blank" rel="noopener">むぎのLINEスタンプ</a>
+  </p>
   <p>{SITE.disclaimer}</p>
 </BaseLayout>
