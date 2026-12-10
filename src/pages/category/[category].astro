@@ -12,9 +12,23 @@ const posts = Object.values(import.meta.glob('../articles/*.md', { eager: true }
   .filter((p) => p.category === category)
   .sort((a, b) => (a.date < b.date ? 1 : -1));
 const cat = CATEGORIES.find((c) => c.slug === category);
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'ホーム', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: categoryName(category), item: new URL(`/category/${category}/`, Astro.site).href },
+  ],
+};
 ---
 
-<BaseLayout title={categoryName(category)} description={cat?.description}>
+<BaseLayout title={categoryName(category)} description={cat?.description} jsonLd={breadcrumbLd}>
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="/">ホーム</a></li>
+      <li aria-current="page"><span>{categoryName(category)}</span></li>
+    </ol>
+  </nav>
   <h1>{categoryName(category)}</h1>
   <p>{cat?.description}</p>
   {posts.length === 0 ? (

@@ -274,3 +274,23 @@ img { max-width: 100%; height: auto; }
 @media (max-width: 760px) {
   h2.section, .article-body h2 { scroll-margin-top: 88px; }
 }
+
+/* パンくずリスト・更新日・前後の記事 */
+.breadcrumb { font-size: 0.85rem; color: var(--muted); margin: 0 0 14px; }
+.breadcrumb ol { list-style: none; display: flex; align-items: center; gap: 6px; margin: 0; padding: 0; min-width: 0; }
+.breadcrumb li { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.breadcrumb li + li::before { content: '›'; color: var(--muted); }
+.breadcrumb li:last-child { min-width: 0; }
+.breadcrumb li:last-child span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.article-updated { color: var(--muted); font-size: 0.9rem; margin-left: 6px; }
+.prev-next { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 28px 0; }
+.prev-next a { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; color: var(--text); }
+.prev-next a:hover { text-decoration: none; border-color: var(--accent); }
+.prev-next .pn-label { display: block; font-size: 0.8rem; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+.prev-next .pn-title { display: block; font-size: 0.95rem; line-height: 1.5; font-weight: 600; }
+.prev-next .pn-next { text-align: right; }
+@media (max-width: 640px) {
+  .prev-next { grid-template-columns: 1fr; }
+  .prev-next .pn-next { text-align: left; }
+  .prev-next .pn-empty { display: none; }
+}

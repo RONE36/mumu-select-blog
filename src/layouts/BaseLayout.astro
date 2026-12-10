@@ -24,6 +24,7 @@ const ogKind = ogType ?? 'website';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={pageDescription} />
     <link rel="canonical" href={pageUrl} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
     <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <link rel="icon" type="image/png" href={SITE.icon} />
@@ -243,6 +244,7 @@ const ogKind = ogType ?? 'website';
           <a href="/about/">プロフィール</a>
           <a href="/privacy/">プライバシーポリシー</a>
           <a href={SITE.noteUrl} target="_blank" rel="noopener">note</a>
+          <a href="/rss.xml">RSS</a>
         </nav>
         <p>{SITE.disclaimer}</p>
         <p>© {SITE.name}</p>

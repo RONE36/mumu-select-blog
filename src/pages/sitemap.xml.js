@@ -11,7 +11,7 @@ export async function GET({ site }) {
     ...CATEGORIES.map((c) => ({ loc: `${base}/category/${c.slug}/` })),
     ...posts.map((p) => ({
       loc: `${base}${p.url}`,
-      lastmod: new Date(p.frontmatter.date).toISOString().slice(0, 10),
+      lastmod: new Date(p.frontmatter.updated ?? p.frontmatter.date).toISOString().slice(0, 10),
     })),
   ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
