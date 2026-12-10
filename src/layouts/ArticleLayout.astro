@@ -40,12 +40,22 @@ const shareUrl = encodeURIComponent(pageUrl);
     <div class="share-box">
       <p class="share-label">この記事をシェアする</p>
       <div class="share-btns">
+        <button class="share-btn" id="native-share" type="button" data-title={frontmatter.title} data-url={pageUrl} hidden>共有する</button>
         <a class="share-btn" href={`https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`} target="_blank" rel="noopener">Xでシェア</a>
         <a class="share-btn" href={`https://social-plugins.line.me/lineit/share?url=${shareUrl}`} target="_blank" rel="noopener">LINEで送る</a>
         <button class="share-btn" id="copy-link" type="button" data-url={pageUrl}>リンクをコピー</button>
       </div>
     </div>
     <script>
+      const nativeShareBtn = document.getElementById('native-share');
+      if (navigator.share && nativeShareBtn) {
+        nativeShareBtn.hidden = false;
+        nativeShareBtn.addEventListener('click', async () => {
+          try {
+            await navigator.share({ title: nativeShareBtn.dataset.title, url: nativeShareBtn.dataset.url });
+          } catch {}
+        });
+      }
       const copyBtn = document.getElementById('copy-link');
       copyBtn?.addEventListener('click', async () => {
         try {
