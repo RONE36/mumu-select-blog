@@ -405,3 +405,8 @@ img { max-width: 100%; height: auto; }
   .first-card img { flex: 0 0 132px; width: 132px; margin-bottom: 0; }
 }
 .first-card-body { flex: 1; min-width: 0; display: block; }
+
+/* 目次の番号は大見出しだけ（小見出しを数えない）。目次内リンクは省略せず折り返す */
+.toc ol { list-style: none; padding-left: 4px; }
+.toc-num { font-weight: 700; color: var(--muted); }
+.article-body .toc a { display: inline; white-space: normal; overflow: visible; }

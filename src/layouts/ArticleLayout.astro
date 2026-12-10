@@ -198,11 +198,20 @@ const shareUrl = encodeURIComponent(pageUrl);
         head.appendChild(toggle);
         const list = document.createElement('ol');
         let n = 0;
+        let section = 0;
         heads.forEach((h) => {
           n += 1;
           if (!h.id) h.id = 'toc-' + n;
           const li = document.createElement('li');
-          if (h.tagName === 'H3') li.className = 'toc-sub';
+          if (h.tagName === 'H3') {
+            li.className = 'toc-sub';
+          } else {
+            section += 1;
+            const num = document.createElement('span');
+            num.className = 'toc-num';
+            num.textContent = section + '. ';
+            li.appendChild(num);
+          }
           const a = document.createElement('a');
           a.href = '#' + h.id;
           a.textContent = h.textContent;
