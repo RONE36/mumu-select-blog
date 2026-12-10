@@ -420,3 +420,8 @@ img { max-width: 100%; height: auto; }
 .series-box .series-num { font-weight: 700; color: #8a4413; white-space: nowrap; }
 .article-body .series-box a { display: inline; white-space: normal; overflow: visible; }
 .series-box .series-current { color: var(--muted); }
+
+/* ヘッダーの動物線画（鳥獣戯画風。PCの大きな画面だけ） */
+.header-animals { flex: 0 1 384px; width: 384px; min-width: 0; height: auto; max-height: 48px; object-fit: contain; object-position: left center; opacity: 0.92; }
+@media (max-width: 1500px) { .header-animals { flex-basis: 288px; width: 288px; } }
+@media (max-width: 1180px) { .header-animals { display: none; } }
