@@ -91,6 +91,9 @@ const shareUrl = encodeURIComponent(pageUrl);
       <span class="reading-time">約{readingMinutes}分で読めます</span>
     </p>
     <h1>{frontmatter.title}</h1>
+    {frontmatter.pr && (
+      <p class="pr-banner"><span class="pr-label">PR</span>{typeof frontmatter.pr === 'string' ? frontmatter.pr : 'この記事には広告・アフィリエイトリンクが含まれています。リンク先で購入されると、運営者に報酬が入ることがあります。'}</p>
+    )}
     {frontmatter.cover && (
       <img class="article-cover" src={frontmatter.cover} alt="" />
     )}
