@@ -322,12 +322,12 @@ img { max-width: 100%; height: auto; }
 
 /* むぎの吹き出し（使い方: <div class="mugi-note"><p>ここだけ覚えて…</p></div>） */
 .mugi-note { display: flex; align-items: flex-start; gap: 14px; margin: 24px 0; }
-.mugi-note::before { content: ''; flex: 0 0 auto; width: 58px; height: 58px; border-radius: 50%; background: url('/images/profile-icon.png') center / cover no-repeat; border: 2px solid var(--accent-soft); }
+.mugi-note::before { content: ''; flex: 0 0 auto; width: 66px; height: 66px; background: url('/images/mugi-icon.png') center / contain no-repeat; }
 .mugi-note > * { position: relative; flex: 1; min-width: 0; margin: 0; background: #f9efe0; border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; }
 .mugi-note > *::before { content: ''; position: absolute; left: -7px; top: 20px; width: 12px; height: 12px; background: #f9efe0; border-left: 1px solid var(--border); border-bottom: 1px solid var(--border); transform: rotate(45deg); }
 @media (max-width: 640px) {
   .mugi-note { gap: 10px; }
-  .mugi-note::before { width: 46px; height: 46px; }
+  .mugi-note::before { width: 54px; height: 54px; }
 }
 
 /* タグ */
@@ -410,3 +410,13 @@ img { max-width: 100%; height: auto; }
 .toc ol { list-style: none; padding-left: 4px; }
 .toc-num { font-weight: 700; color: var(--muted); }
 .article-body .toc a { display: inline; white-space: normal; overflow: visible; }
+
+/* シリーズ一覧ボックス（本文と一覧を分ける） */
+.series-box { background: #f9efe0; border: 1px solid var(--border); border-left: 5px solid #c98a4b; border-radius: 12px; padding: 18px 22px; margin: 24px 0; }
+.series-box-title { font-weight: 700; margin: 0 0 10px; }
+.series-box ul { margin: 0; padding: 0; list-style: none; }
+.series-box li { padding: 7px 0; border-bottom: 1px dashed #e3d5c3; line-height: 1.6; }
+.series-box li:last-child { border-bottom: none; }
+.series-box .series-num { font-weight: 700; color: #8a4413; white-space: nowrap; }
+.article-body .series-box a { display: inline; white-space: normal; overflow: visible; }
+.series-box .series-current { color: var(--muted); }

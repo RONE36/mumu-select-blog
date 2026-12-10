@@ -130,26 +130,19 @@ tags: [malware, checklist]
 
 全8回にわたって、身近なセキュリティの話題を扱ってきました。
 
-第1回：情報漏洩のニュース、私はどうすればいい？｜発表文の読み方3点
-https://note.com/moomoo_select/n/n91f969108f6a
-
-第2回：その連絡、本物ですか？｜フィッシングの見分け方チェックポイント
-https://note.com/moomoo_select/n/n2e896cb2c723
-
-第3回：安さに飛びつく前に｜偽通販サイトの見分け方チェックポイント
-https://note.com/moomoo_select/n/n91784124da61
-
-第4回：突然のウイルス警告、電話しないで｜サポート詐欺の見分け方と対処法
-https://note.com/moomoo_select/n/nc35dac622613
-
-第5回：そのログイン、乗っ取られていませんか｜アカウント乗っ取りの予防と対処法
-https://note.com/moomoo_select/n/nc5e5d142b7bf
-
-第6回：パスワード、そろそろ卒業しませんか｜パスキーという新しい選択肢
-https://note.com/moomoo_select/n/n54cf6f98e5ce
-
-第7回：「警察です」の電話、まず切っていい｜ニセ警察詐欺とSNS詐欺の止まり方
-https://note.com/moomoo_select/n/nd7c9f2b6c029
+<div class="series-box">
+<p class="series-box-title">🐾 シリーズ全8回の一覧</p>
+<ul>
+<li><span class="series-num">第1回</span>　<a href="https://note.com/moomoo_select/n/n91f969108f6a" target="_blank" rel="noopener">情報漏洩のニュース、私はどうすればいい？｜発表文の読み方3点</a></li>
+<li><span class="series-num">第2回</span>　<a href="https://note.com/moomoo_select/n/n2e896cb2c723" target="_blank" rel="noopener">その連絡、本物ですか？｜フィッシングの見分け方チェックポイント</a></li>
+<li><span class="series-num">第3回</span>　<a href="https://note.com/moomoo_select/n/n91784124da61" target="_blank" rel="noopener">安さに飛びつく前に｜偽通販サイトの見分け方チェックポイント</a></li>
+<li><span class="series-num">第4回</span>　<a href="https://note.com/moomoo_select/n/nc35dac622613" target="_blank" rel="noopener">突然のウイルス警告、電話しないで｜サポート詐欺の見分け方と対処法</a></li>
+<li><span class="series-num">第5回</span>　<a href="https://note.com/moomoo_select/n/nc5e5d142b7bf" target="_blank" rel="noopener">そのログイン、乗っ取られていませんか｜アカウント乗っ取りの予防と対処法</a></li>
+<li><span class="series-num">第6回</span>　<a href="https://note.com/moomoo_select/n/n54cf6f98e5ce" target="_blank" rel="noopener">パスワード、そろそろ卒業しませんか｜パスキーという新しい選択肢</a></li>
+<li><span class="series-num">第7回</span>　<a href="https://note.com/moomoo_select/n/nd7c9f2b6c029" target="_blank" rel="noopener">「警察です」の電話、まず切っていい｜ニセ警察詐欺とSNS詐欺の止まり方</a></li>
+<li class="series-current"><span class="series-num">第8回</span>　データを「人質」に取られたら｜ランサムウェアと「基本のキ」総まとめ（この記事）</li>
+</ul>
+</div>
 
 振り返ると、対策はどれも「基本」の話でした。
 
