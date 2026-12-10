@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/ArticleLayout.astro
 title: 2026年買ってよかったもの6選｜デスクワークの小さな不満を潰した1年
-date: 2026-12-09
+date: 2026-12-08
 category: others
 description: 2026年に買ってよかったものを6点紹介します。マウスやキーボード、iPadとスタンド、ヘアケアまで、毎日使うものの小さな不満を潰した買い物をまとめます。
 cover: /images/bestbuy-2026/cover.jpg
@@ -246,4 +246,4 @@ Keychronは洗練されたキーボードを多く出しているメーカーで
 
 ※価格・評価は2026年12月時点のAmazon表示です（iPadの価格のみApple Store。プリュスオーの価格・評価はシャンプーのAmazon商品ページ表示）。
 
-note版はこちら: https://note.com/moomoo_select （要約版とメンバー限定記事はnoteで公開しています）
+note版はこちら: https://note.com/moomoo_select/n/n682a2531f8a0 （要約版とメンバー限定記事はnoteで公開しています）

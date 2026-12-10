@@ -158,4 +158,4 @@ https://note.com/moomoo_select/n/nd7c9f2b6c029
 
 （出典：警察庁「令和8年上半期におけるサイバー空間をめぐる脅威の情勢等について」2026年9月10日公表）
 
-note版はこちら: https://note.com/moomoo_select （要約版とメンバー限定記事はnoteで公開しています）
+note版はこちら: https://note.com/moomoo_select/n/ne534f056e827 （要約版とメンバー限定記事はnoteで公開しています）

@@ -127,4 +127,4 @@ AI活用のノウハウを、初心者の方にも分かるようにお届けす
 
 <span class="hl-point">これからも、AI活用とセキュリティの話題を、むぎと一緒にお届けしていきます</span>。
 
-note版はこちら: https://note.com/moomoo_select （要約版とメンバー限定記事はnoteで公開しています）
+note版はこちら: https://note.com/moomoo_select/n/n1cdca1b0c098 （要約版とメンバー限定記事はnoteで公開しています）

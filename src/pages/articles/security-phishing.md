@@ -133,4 +133,4 @@ QRコードは、読み取るまで飛び先が見えません。だからこそ
 - ヤマト運輸 公式FAQ「ヤマト運輸からのメールやSMS（ショートメール）が『迷惑（詐欺）メール』かを見分ける方法はありますか？」 https://faq.kuronekoyamato.co.jp/app/answers/detail/a_id/2507/kw/SMS%E5%B1%8A%E3%81%8B%E3%81%84
 - 佐川急便「佐川急便を装った迷惑メールにご注意ください」 https://www2.sagawa-exp.co.jp/whatsnew/detail/721/
 
-note版はこちら: https://note.com/moomoo_select （要約版とメンバー限定記事はnoteで公開しています）
+note版はこちら: https://note.com/moomoo_select/n/n2e896cb2c723 （要約版とメンバー限定記事はnoteで公開しています）

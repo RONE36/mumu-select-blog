@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/ArticleLayout.astro
 title: 'AIエージェント"Muse"初心者ガイド｜最初に覚える5つのこと'
-date: 2026-12-09
+date: 2026-12-04
 category: muse-tips
 description: AIエージェント「Muse」を初めて使う方向けに、頼み方のコツや記憶・定期実行の活かし方など、最初に覚える5つのことを、場面別のサンプルと頼み方テンプレつきで整理します。
 cover: /images/muse-beginner-guide/cover.png
@@ -128,4 +128,4 @@ Museは、メールの送信や商品の購入など、<span class="hl-strong">�
 
 次回はセキュリティ解説シリーズに戻って、「パスワードの限界とパスキー」をお届けします。
 
-note版はこちら: https://note.com/moomoo_select （要約版とメンバー限定記事はnoteで公開しています）
+note版はこちら: https://note.com/moomoo_select/n/n09bfec16689a （要約版とメンバー限定記事はnoteで公開しています）

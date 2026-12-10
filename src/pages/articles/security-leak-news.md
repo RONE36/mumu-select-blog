@@ -139,4 +139,4 @@ cover: /images/security-leak-news/cover.png
 - ピーチ・アビエーション「当社が利用していた外部サービス『KARTE』への不正アクセスについて」2026年11月26日 https://www.flypeach.com/application/files/2417/9567/2811/20261126_INFO_JP.pdf
 - GMOペパボ「当社サービスに対する不正アクセスによるお客様情報の漏えいについて」2026年11月27日 https://pepabo.com/news/information/202611271430/
 
-note版はこちら: https://note.com/moomoo_select （要約版とメンバー限定記事はnoteで公開しています）
+note版はこちら: https://note.com/moomoo_select/n/n91f969108f6a （要約版とメンバー限定記事はnoteで公開しています）
