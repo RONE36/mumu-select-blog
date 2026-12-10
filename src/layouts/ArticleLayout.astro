@@ -3,6 +3,11 @@ import BaseLayout from './BaseLayout.astro';
 import { SITE, categoryName, formatDate } from '../site.mjs';
 
 const { frontmatter } = Astro.props;
+const allArticles = await Astro.glob('../pages/articles/*.md');
+const related = allArticles
+  .filter((a) => a.frontmatter.category === frontmatter.category && a.frontmatter.title !== frontmatter.title)
+  .sort((a, b) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime())
+  .slice(0, 3);
 ---
 
 <BaseLayout title={frontmatter.title} description={frontmatter.description} image={frontmatter.cover} ogType="article">
@@ -32,6 +37,23 @@ const { frontmatter } = Astro.props;
         </p>
       </div>
     </aside>
+    {related.length > 0 && (
+      <section class="related">
+        <h2 class="section">関連記事</h2>
+        <div class="card-list">
+          {related.map((a) => (
+            <article class={a.frontmatter.cover ? 'card has-cover' : 'card'}>
+              {a.frontmatter.cover && <a class="card-thumb" href={a.url}><img src={a.frontmatter.cover} alt="" loading="lazy" /></a>}
+              <div class="card-body">
+                <div class="meta"><span class="badge">{categoryName(a.frontmatter.category)}</span><time>{formatDate(a.frontmatter.date)}</time></div>
+                <h3><a href={a.url}>{a.frontmatter.title}</a></h3>
+                <p>{a.frontmatter.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
     <script>
       (() => {
         const body = document.querySelector('.article-body');

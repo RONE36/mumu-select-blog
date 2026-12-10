@@ -1,0 +1,21 @@
+import { CATEGORIES } from '../site.mjs';
+
+export async function GET({ site }) {
+  const base = (site?.href ?? 'https://mumu-select-blog.pages.dev/').replace(/\/$/, '');
+  const modules = import.meta.glob('./articles/*.md', { eager: true });
+  const posts = Object.values(modules);
+  const urls = [
+    { loc: `${base}/` },
+    { loc: `${base}/about/` },
+    { loc: `${base}/privacy/` },
+    ...CATEGORIES.map((c) => ({ loc: `${base}/category/${c.slug}/` })),
+    ...posts.map((p) => ({
+      loc: `${base}${p.url}`,
+      lastmod: new Date(p.frontmatter.date).toISOString().slice(0, 10),
+    })),
+  ];
+  const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+    .map((u) => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`)
+    .join('\n')}\n</urlset>\n`;
+  return new Response(body, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
+}

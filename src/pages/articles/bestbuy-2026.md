@@ -147,7 +147,7 @@ Keychronは洗練されたキーボードを多く出しているメーカーで
 
 ### 4. Apple iPad 11インチ (A16)
 
-![iPadをスタンドで使っている様子のイラスト](/images/bestbuy-2026/fig_stand_bed_illust.png)
+![iPadをスタンドで使っている様子のイラスト](/images/bestbuy-2026/fig_stand_bed_illust.jpg)
 
 **動画・メモ・調べものに、ちょうどいい1台**
 
@@ -202,7 +202,7 @@ Keychronは洗練されたキーボードを多く出しているメーカーで
 
 ### 6. plus eau（プリュスオー）シリーズ
 
-![プリュスオーシリーズのイラスト](/images/bestbuy-2026/fig_shampoo_illust_v2_copilot.png)
+![プリュスオーシリーズのイラスト](/images/bestbuy-2026/fig_shampoo_illust_v2_copilot.jpg)
 
 ※イラストはイメージです（記事用に制作した画像です）
 

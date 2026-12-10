@@ -30,7 +30,7 @@ Muse活用術 #1
 
 そこで、AIアシスタントのMuseに「毎朝、その日に必要な情報をまとめて届ける」仕組みを作ってもらった。2026年11月から運用を始めて、この記事の執筆時点でも毎朝続いている。
 
-![毎朝のレポートの全体像](/images/morning-task-report/fig1_final.png)
+![毎朝のレポートの全体像](/images/morning-task-report/fig1_final.jpg)
 
 *図1：全体像*
 
@@ -50,7 +50,7 @@ Muse活用術 #1
 
 中心になるのが日次ToDo報告で、中身は3ブロックに分かれている。
 
-![日次ToDo報告の画面イメージ](/images/morning-task-report/fig2_report_screen.png)
+![日次ToDo報告の画面イメージ](/images/morning-task-report/fig2_report_screen.jpg)
 
 *図2：レポート画面イメージ*
 
@@ -76,7 +76,7 @@ Muse活用術 #1
 
 もう一つの毎日便がニュースだ。直近24時間ほどのニュースから注目度が高いものを約5件（私の場合はIT分野に絞っている）、各件「見出し／1〜2行の要約／なぜ注目か／出典リンク」の形で届く。前日に紹介したものと重複しないようにし、続報は進展があった場合だけ扱う、というルールにしている。気になった記事はリンクから原文を読みにいけるので、「要約だけで分かった気になる」ことが少ない。実際のレポートの形は、こんなイメージだ（図はサンプルで、見出しは一般化してある）。
 
-![ニュースレポートのサンプル](/images/morning-task-report/fig3_news_sample.png)
+![ニュースレポートのサンプル](/images/morning-task-report/fig3_news_sample.jpg)
 
 *図3：ニュースレポートのサンプル*
 
