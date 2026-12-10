@@ -504,3 +504,15 @@ img { max-width: 100%; height: auto; }
 .search-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 14px 14px; }
 .search-chip { padding: 5px 12px; border: 1px solid var(--border); border-radius: 999px; background: #f9efe0; font-size: 0.88rem; font-weight: 700; color: #8a4413; }
 .search-chip:hover { background: #f3e2c8; text-decoration: none; }
+
+/* ジャックラッセルの斑点模様（メンバー案内ボックス） */
+.note-box {
+  background-color: #fffdf9;
+  background-image:
+    radial-gradient(ellipse 150px 84px at 4% -12%, rgba(185, 122, 69, 0.5) 62%, rgba(185, 122, 69, 0) 70%),
+    radial-gradient(ellipse 110px 70px at 96% 6%, rgba(138, 68, 19, 0.42) 62%, rgba(138, 68, 19, 0) 70%),
+    radial-gradient(ellipse 130px 76px at 88% 112%, rgba(217, 160, 102, 0.55) 62%, rgba(217, 160, 102, 0) 70%),
+    radial-gradient(ellipse 84px 56px at 30% 118%, rgba(185, 122, 69, 0.4) 62%, rgba(185, 122, 69, 0) 70%),
+    radial-gradient(ellipse 64px 44px at 62% -16%, rgba(217, 160, 102, 0.45) 62%, rgba(217, 160, 102, 0) 70%),
+    radial-gradient(ellipse 52px 38px at -2% 78%, rgba(138, 68, 19, 0.34) 62%, rgba(138, 68, 19, 0) 70%);
+}
