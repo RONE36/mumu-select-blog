@@ -10,6 +10,8 @@ export async function GET({ site }) {
     { loc: `${base}/about/` },
     { loc: `${base}/privacy/` },
     { loc: `${base}/updates/` },
+    { loc: `${base}/policy/` },
+    { loc: `${base}/contact/` },
     ...CATEGORIES.map((c) => ({ loc: `${base}/category/${c.slug}/` })),
     { loc: `${base}/tags/` },
     ...TAGS.filter((t) => posts.some((p) => (p.frontmatter.tags ?? []).includes(t.slug)))
