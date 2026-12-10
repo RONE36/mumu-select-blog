@@ -166,4 +166,6 @@ tags: [stocks, risk-management, beginner]
 
 最後まで読んでいただき、ありがとうございました。
 
+<div class="link-card" data-slug="stock-exit"></div>
+
 note版はこちら: https://note.com/moomoo_select/n/nbcf04e83e371 （要約版とメンバー限定記事はnoteで公開しています）
