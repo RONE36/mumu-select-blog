@@ -145,4 +145,6 @@ tags: [stocks, risk-management, beginner]
 
 最後まで読んでいただき、ありがとうございました。
 
+<div class="link-card" data-slug="stock-earnings"></div>
+
 note版はこちら: https://note.com/moomoo_select/n/ne1e139f66015 （要約版とメンバー限定記事はnoteで公開しています）
