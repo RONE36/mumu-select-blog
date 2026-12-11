@@ -667,3 +667,40 @@ img { max-width: 100%; height: auto; }
   transform: scaleX(0);
   transform-origin: left center;
 }
+
+/* お知らせベルボタン（ヘッダー。未読時は右上に赤バッジ） */
+nav.main-nav { margin-right: 0; }
+.news-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-right: 64px;
+  color: #f4efeb;
+  border-radius: 999px;
+  flex: 0 0 auto;
+}
+.news-btn:hover { background: rgba(244, 239, 235, 0.14); text-decoration: none; }
+.news-btn svg { width: 22px; height: 22px; }
+.news-badge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e03131;
+  border: 2px solid #4d3e37;
+  display: none;
+}
+.news-btn.has-unread .news-badge { display: block; }
+@media (max-width: 1799px) {
+  .news-btn { order: 3; }
+}
+@media (max-width: 980px) {
+  .news-btn { order: 1; margin-left: auto; margin-right: 0; }
+  .search-toggle { order: 2; margin-left: 0; }
+  .profile-btn { order: 3; }
+}

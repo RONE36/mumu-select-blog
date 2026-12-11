@@ -6,7 +6,6 @@ const allPosts = Object.values(import.meta.glob('./articles/*.md', { eager: true
   .map((p) => ({ url: p.url, ...p.frontmatter }))
   .sort((a, b) => (a.date < b.date ? 1 : -1));
 const posts = allPosts.filter((p) => p.category !== 'info');
-const infoPosts = allPosts.filter((p) => p.category === 'info');
 const pickup = PICKUP_SLUGS.map((slug) => posts.find((a) => a.url === `/articles/${slug}`)).filter(Boolean);
 // 新着はピックアップ済みを除いて10件（同じカードが1ページに2回出ないように）
 const latest = posts.filter((p) => !PICKUP_SLUGS.some((slug) => p.url === `/articles/${slug}`)).slice(0, 10);
@@ -32,7 +31,6 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
       <nav class="side-nav">
         <a href="#first">🐾 初めての方へ</a>
         <a href="#pickup">🐾 ピックアップ</a>
-        <a href="#info">🐾 お知らせ</a>
         <a href="#latest">🐾 新着記事</a>
         <a href="#categories">🐾 カテゴリ</a>
         <a href="/articles/">🐾 すべての記事</a>
@@ -145,23 +143,6 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
     </>
   )}
 
-  {infoPosts.length > 0 && (
-    <>
-      <h2 class="section" id="info">お知らせ</h2>
-      <div class="card-list">
-        {infoPosts.map((p) => (
-          <article class={p.cover ? 'card has-cover' : 'card'}>
-            {p.cover && <a class="card-thumb" href={p.url}><img src={p.cover} alt={p.title} width="1280" height="670" loading="lazy" /></a>}
-            <div class="card-body">
-              <div class="meta"><span class="badge">{categoryName(p.category)}</span><time>{formatDate(p.date)}</time></div>
-              <h3><a href={p.url}>{p.title}</a></h3>
-              <p>{p.description}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </>
-  )}
 
   <h2 class="section" id="latest">新着記事</h2>
   {posts.length === 0 ? (

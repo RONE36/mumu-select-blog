@@ -9,7 +9,7 @@ export async function GET({ site }) {
     { loc: `${base}/articles/` },
     { loc: `${base}/about/` },
     { loc: `${base}/privacy/` },
-    { loc: `${base}/updates/` },
+    { loc: `${base}/news/` },
     { loc: `${base}/policy/` },
     { loc: `${base}/contact/` },
     ...CATEGORIES.map((c) => ({ loc: `${base}/category/${c.slug}/` })),

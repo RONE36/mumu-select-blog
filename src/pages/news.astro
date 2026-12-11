@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { categoryName, formatDate } from '../site.mjs';
+
+const allPosts = Object.values(import.meta.glob('./articles/*.md', { eager: true }))
+  .map((p) => ({
+    url: p.url,
+    ...p.frontmatter,
+    changed: p.frontmatter.updated ?? p.frontmatter.date,
+    isUpdate: Boolean(p.frontmatter.updated && p.frontmatter.updated !== p.frontmatter.date),
+  }));
+const infoPosts = allPosts
+  .filter((p) => p.category === 'info')
+  .sort((a, b) => (a.date < b.date ? 1 : -1));
+const posts = [...allPosts]
+  .sort((a, b) => (a.changed < b.changed ? 1 : a.changed > b.changed ? -1 : a.url < b.url ? 1 : -1));
+---
+
+<BaseLayout title="お知らせ" description="ムームーセレクトからのお知らせと、記事の掲載・更新の履歴です。">
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="/">ホーム</a></li>
+      <li aria-current="page"><span>お知らせ</span></li>
+    </ol>
+  </nav>
+  <h1>お知らせ</h1>
+
+  {infoPosts.length > 0 && (
+    <div class="card-list">
+      {infoPosts.map((p) => (
+        <article class={p.cover ? 'card has-cover' : 'card'}>
+          {p.cover && <a class="card-thumb" href={p.url}><img src={p.cover} alt={p.title} width="1280" height="670" loading="lazy" /></a>}
+          <div class="card-body">
+            <div class="meta"><span class="badge">{categoryName(p.category)}</span><time>{formatDate(p.date)}</time></div>
+            <h3><a href={p.url}>{p.title}</a></h3>
+            <p>{p.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  )}
+
+  <h2 class="section" id="updates">更新履歴</h2>
+  <p>記事の掲載と更新を、新しい順にまとめています。内容を見直した記事には「更新」と付けています。</p>
+  <ul class="updates-list">
+    {posts.map((p) => (
+      <li>
+        <time>{formatDate(p.changed)}</time>
+        <span class={p.isUpdate ? 'updates-kind is-update' : 'updates-kind'}>{p.isUpdate ? '更新' : '掲載'}</span>
+        <span class="updates-cat">{categoryName(p.category)}</span>
+        <a href={p.url}>{p.title}</a>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
