@@ -9,6 +9,31 @@ export const SITE = {
   disclaimer: '当ブログは個人が運営するもので、特定の企業・団体とは関係ありません',
 };
 
+// 著者（運営者）の公開情報。構造化データ（Person）で使う。ブログで公開済みの範囲のみ
+export const AUTHOR = {
+  name: SITE.name,
+  description: '文系（経済学部）出身のITインフラエンジニア。サーバー・ネットワークの仕事をしながらCCNAを勉強し、AI秘書との仕組みづくり、情報セキュリティ、株・資産管理の実践を記録しています。',
+  jobTitle: 'ITインフラエンジニア',
+  knowsAbout: ['AI活用', '情報セキュリティ', '株・資産管理', 'ネットワーク'],
+  sameAs: [SITE.noteUrl, SITE.membershipUrl, SITE.lineStampsUrl],
+};
+
+// Person のJSON-LD。base は Astro.site の href（末尾スラッシュあり想定）
+export function authorPersonLd(base) {
+  const root = String(base).replace(/\/$/, '');
+  return {
+    '@type': 'Person',
+    '@id': `${root}/about/#author`,
+    name: AUTHOR.name,
+    url: `${root}/about/`,
+    image: `${root}${SITE.icon}`,
+    description: AUTHOR.description,
+    jobTitle: AUTHOR.jobTitle,
+    knowsAbout: AUTHOR.knowsAbout,
+    sameAs: AUTHOR.sameAs,
+  };
+}
+
 export const CATEGORIES = [
   { slug: 'muse-tips', name: 'Muse活用術', description: 'AI秘書Museと分担して進める、副業と日常の仕組みづくり。' },
   { slug: 'security', name: '情報セキュリティ解説', description: 'ニュースで見かけるセキュリティの話題を、仕組みから分かりやすく。' },

@@ -521,3 +521,9 @@ img { max-width: 100%; height: auto; }
     radial-gradient(ellipse 64px 44px at 62% -16%, rgba(217, 160, 102, 0.45) 62%, rgba(217, 160, 102, 0) 70%),
     radial-gradient(ellipse 52px 38px at -2% 78%, rgba(138, 68, 19, 0.34) 62%, rgba(138, 68, 19, 0) 70%);
 }
+
+/* よくある質問（frontmatterの faq がある記事の末尾） */
+.article-faq { margin: 36px 0 8px; }
+.faq-item { border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin: 12px 0; background: #fffdf9; }
+.faq-q { font-weight: 700; margin: 0 0 6px; color: #8a4413; line-height: 1.7; }
+.faq-a { margin: 0; line-height: 1.8; }

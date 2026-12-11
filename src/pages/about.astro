@@ -1,14 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE, CATEGORIES } from '../site.mjs';
+import { SITE, CATEGORIES, authorPersonLd } from '../site.mjs';
 
 const posts = Object.values(import.meta.glob('./articles/*.md', { eager: true }))
   .map((p) => p.frontmatter)
   .filter((p) => p.category !== 'info');
 const counts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.filter((p) => p.category === c.slug).length]));
+const profileLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: new URL('/about/', Astro.site).href,
+  mainEntity: authorPersonLd(Astro.site.href),
+};
 ---
 
-<BaseLayout title="プロフィール" description="文系（経済学部）出身のITインフラエンジニアと、愛犬むぎのプロフィールです。サーバー・ネットワークの仕事をしながらCCNAを勉強し、AI秘書との仕組みづくりやセキュリティ解説を記録しています。">
+<BaseLayout title="プロフィール" description="文系（経済学部）出身のITインフラエンジニアと、愛犬むぎのプロフィールです。サーバー・ネットワークの仕事をしながらCCNAを勉強し、AI秘書との仕組みづくりやセキュリティ解説を記録しています。" image={SITE.icon} jsonLd={profileLd}>
   <nav class="breadcrumb" aria-label="パンくずリスト">
     <ol>
       <li><a href="/">ホーム</a></li>

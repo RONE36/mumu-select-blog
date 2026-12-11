@@ -1,6 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import { SITE, CATEGORIES, categoryName, formatDate, tagName } from '../site.mjs';
+import { SITE, CATEGORIES, categoryName, formatDate, tagName, authorPersonLd } from '../site.mjs';
 
 const { frontmatter } = Astro.props;
 const allArticles = await Astro.glob('../pages/articles/*.md');
@@ -62,10 +62,23 @@ const articleLd = {
   datePublished: new Date(frontmatter.date).toISOString().slice(0, 10),
   dateModified: new Date(frontmatter.updated ?? frontmatter.date).toISOString().slice(0, 10),
   ...(frontmatter.cover ? { image: new URL(frontmatter.cover, Astro.site).href } : {}),
-  author: { '@type': 'Person', name: SITE.name, url: new URL('/about/', Astro.site).href },
-  publisher: { '@type': 'Person', name: SITE.name },
+  author: authorPersonLd(Astro.site.href),
+  publisher: authorPersonLd(Astro.site.href),
   mainEntityOfPage: pageUrl,
 };
+// FAQ（frontmatterの faq: [{q, a}] がある記事だけ。表示とFAQPage構造化データを同じ内容で出す）
+const faqItems = Array.isArray(frontmatter.faq)
+  ? frontmatter.faq.filter((f) => f?.q && f?.a)
+  : [];
+const faqLd = faqItems.length > 0 ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+} : null;
 const ctaText = {
   'muse-tips': 'AI秘書に任せる仕組みの作り方は、noteのメンバー限定記事で手順まで詳しく書いています。定期実行やチャットの分担など、実際に毎日動かしている形をそのまま紹介しています。',
   security: 'セキュリティ解説は、noteでも連載しています。新しい手口やニュースの読み方を、今日からできる対策とセットでお届けします。AI活用の仕組みづくりに興味があれば、メンバー限定記事ものぞいてみてください。',
@@ -75,7 +88,7 @@ const shareText = encodeURIComponent(`${frontmatter.title} | ${SITE.name}`);
 const shareUrl = encodeURIComponent(pageUrl);
 ---
 
-<BaseLayout title={frontmatter.title} description={frontmatter.description} image={frontmatter.cover} ogType="article" jsonLd={[articleLd, breadcrumbLd]}>
+<BaseLayout title={frontmatter.title} description={frontmatter.description} image={frontmatter.cover} ogType="article" jsonLd={[articleLd, breadcrumbLd, ...(faqLd ? [faqLd] : [])]}>
   <article>
     <nav class="breadcrumb" aria-label="パンくずリスト">
       <ol>
@@ -100,6 +113,17 @@ const shareUrl = encodeURIComponent(pageUrl);
     <div class="article-body">
       <slot />
     </div>
+    {faqItems.length > 0 && (
+      <section class="article-faq" aria-label="よくある質問">
+        <h2 class="section">よくある質問</h2>
+        {faqItems.map((f) => (
+          <div class="faq-item">
+            <p class="faq-q">Q. {f.q}</p>
+            <p class="faq-a">{f.a}</p>
+          </div>
+        ))}
+      </section>
+    )}
     {myTags.length > 0 && (
       <p class="article-tags">
         <span class="article-tags-label">タグ</span>

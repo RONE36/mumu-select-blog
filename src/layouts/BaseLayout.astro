@@ -2,7 +2,7 @@
 import { SITE, CATEGORIES } from '../site.mjs';
 import '../styles/global.css';
 
-const { title, description, image, ogType, jsonLd } = Astro.props;
+const { title, description, image, ogType, jsonLd, noindex } = Astro.props;
 const websiteLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -23,6 +23,7 @@ const ogKind = ogType ?? 'website';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={pageDescription} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={pageUrl} />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
     <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
