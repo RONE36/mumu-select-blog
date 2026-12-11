@@ -89,6 +89,7 @@ const shareUrl = encodeURIComponent(pageUrl);
 ---
 
 <BaseLayout title={frontmatter.title} description={frontmatter.description} image={frontmatter.cover} ogType="article" jsonLd={[articleLd, breadcrumbLd, ...(faqLd ? [faqLd] : [])]}>
+  <div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" id="reading-progress-bar"></div></div>
   <article>
     <nav class="breadcrumb" aria-label="パンくずリスト">
       <ol>
@@ -152,6 +153,31 @@ const shareUrl = encodeURIComponent(pageUrl);
         <button class="share-btn" id="copy-link" type="button" data-url={pageUrl}>リンクをコピー</button>
       </div>
     </div>
+    <script>
+      // スクロール進捗バー（記事ページのみ。記事の読み進み具合を最上部のバーで示す）
+      (() => {
+        const bar = document.getElementById('reading-progress-bar');
+        const article = document.querySelector('article');
+        if (!bar || !article) return;
+        let ticking = false;
+        const update = () => {
+          ticking = false;
+          const top = article.getBoundingClientRect().top + window.scrollY;
+          const end = top + article.offsetHeight - window.innerHeight;
+          const progress = end <= top ? 1 : Math.min(1, Math.max(0, (window.scrollY - top) / (end - top)));
+          bar.style.transform = `scaleX(${progress})`;
+        };
+        const request = () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+          }
+        };
+        window.addEventListener('scroll', request, { passive: true });
+        window.addEventListener('resize', request);
+        update();
+      })();
+    </script>
     <script>
       const nativeShareBtn = document.getElementById('native-share');
       if (navigator.share && nativeShareBtn) {

@@ -649,3 +649,21 @@ img { max-width: 100%; height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .hub-slide, .hub-caption { transition: none; }
 }
+
+/* スクロール進捗バー（記事ページのみ。画面最上部に固定） */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 65;
+  pointer-events: none;
+  background: transparent;
+}
+.reading-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #8a4413, #b06a2c);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
