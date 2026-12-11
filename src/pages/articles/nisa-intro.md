@@ -5,7 +5,7 @@ date: 2026-12-11
 category: stocks-assets
 description: NISAは投資の利益が非課税になる制度です。つみたて投資枠と成長投資枠の違い、生涯1,800万円の上限、売ったときの枠の復活まで、仕組みの全体像を紹介します。
 cover: /images/nisa-intro/cover.jpg
-tags: [stocks, beginner]
+tags: [stocks, nisa, beginner]
 ---
 
 この記事は、noteで連載している『株・資産管理』のブログ正本版です。

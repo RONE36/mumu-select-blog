@@ -73,6 +73,7 @@ export const TAGS = [
   { slug: 'malware', name: 'マルウェア' },
   { slug: 'beginner', name: '初心者向け' },
   { slug: 'stocks', name: '株' },
+  { slug: 'nisa', name: 'NISA・積立' },
   { slug: 'odd-lot', name: '単元未満株' },
   { slug: 'risk-management', name: 'リスク管理' },
   { slug: 'gadgets', name: '買ってよかったもの' },

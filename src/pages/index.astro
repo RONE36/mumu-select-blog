@@ -7,8 +7,10 @@ const allPosts = Object.values(import.meta.glob('./articles/*.md', { eager: true
   .sort((a, b) => (a.date < b.date ? 1 : -1));
 const posts = allPosts.filter((p) => p.category !== 'info');
 const pickup = PICKUP_SLUGS.map((slug) => posts.find((a) => a.url === `/articles/${slug}`)).filter(Boolean);
-// 新着はピックアップ済みを除いて10件（同じカードが1ページに2回出ないように）
-const latest = posts.filter((p) => !PICKUP_SLUGS.some((slug) => p.url === `/articles/${slug}`)).slice(0, 10);
+// 新着はピックアップ済みとまとめ（hub、カバー巡回パネルで表示）を除いて10件（同じカードが1ページに2回出ないように）
+const latest = posts
+  .filter((p) => !p.hub && !PICKUP_SLUGS.some((slug) => p.url === `/articles/${slug}`))
+  .slice(0, 10);
 const FIRST_SLUGS = [
   { slug: 'self-intro', label: '書いている人と愛犬むぎの紹介' },
   { slug: 'muse-beginner-guide', label: 'AI秘書Museの入門' },

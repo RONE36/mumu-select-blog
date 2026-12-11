@@ -5,7 +5,7 @@ date: 2026-12-11
 category: stocks-assets
 description: NISAとiDeCoは、どちらが得かではなく「いつ使うお金か」で向き不向きが分かれます。企業型DCも含め、目的・上限・税制優遇・引き出し可否の違いと使い分けを紹介します。
 cover: /images/nisa-ideco/cover.jpg
-tags: [stocks, beginner]
+tags: [stocks, nisa, beginner]
 ---
 
 この記事は、noteで連載している『株・資産管理』のブログ正本版です。
