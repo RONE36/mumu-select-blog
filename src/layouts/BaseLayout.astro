@@ -15,12 +15,18 @@ const pageDescription = description ?? SITE.description;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image ?? SITE.icon, Astro.site).href;
 const ogKind = ogType ?? 'website';
-// お知らせ（info）の最新日。ベルバッジの未読判定に使う
-const latestNewsDate = Object.values(import.meta.glob('../pages/articles/*.md', { eager: true }))
+// お知らせ（info）の最新記事。ベルバッジの未読判定はslug単位で行う
+// （日付も併せて埋め込むのは、旧・日付単位の既読記録からの移行用）
+const latestNews = Object.values(import.meta.glob('../pages/articles/*.md', { eager: true }))
   .filter((post) => post.frontmatter.category === 'info')
-  .map((post) => new Date(post.frontmatter.updated ?? post.frontmatter.date).toISOString().slice(0, 10))
-  .sort()
-  .at(-1) ?? '';
+  .map((post) => ({
+    slug: post.url.replace(/\/$/, '').split('/').at(-1),
+    date: new Date(post.frontmatter.updated ?? post.frontmatter.date).toISOString().slice(0, 10),
+  }))
+  .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.slug < b.slug ? -1 : 1))
+  .at(-1);
+const latestNewsSlug = latestNews?.slug ?? '';
+const latestNewsDate = latestNews?.date ?? '';
 ---
 
 <!doctype html>
@@ -53,7 +59,7 @@ const latestNewsDate = Object.values(import.meta.glob('../pages/articles/*.md', 
       <div class="inner">
         <button class="menu-btn" id="menu-open" type="button" aria-label="メニューを開く">☰</button>
         <a class="site-title" href="/">{SITE.logoText}</a>
-        <img class="header-animals" src="/images/header-animals.png" alt="" aria-hidden="true" width="1536" height="192" />
+        <img class="header-animals" src="/images/header-animals.png" alt="" aria-hidden="true" width="768" height="96" />
         <div class="site-search">
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 L21 21" /></svg>
           <input id="site-search-input" type="search" placeholder="記事を検索" autocomplete="off" aria-label="記事を検索" />
@@ -66,7 +72,7 @@ const latestNewsDate = Object.values(import.meta.glob('../pages/articles/*.md', 
           <a href="/policy/">運営方針</a>
           <a href="/contact/">お問い合わせ</a>
         </nav>
-        <a class="news-btn" id="news-btn" href="/news/" aria-label="お知らせ" data-latest-news={latestNewsDate}>
+        <a class="news-btn" id="news-btn" href="/news/" aria-label="お知らせ" data-latest-news-slug={latestNewsSlug} data-latest-news-date={latestNewsDate}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" /></svg>
           <span class="news-badge" aria-hidden="true"></span>
         </a>
@@ -275,20 +281,31 @@ const latestNewsDate = Object.values(import.meta.glob('../pages/articles/*.md', 
       toTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     </script>
     <script>
-      // お知らせ未読バッジ: 最終閲覧日時より新しいお知らせがあれば赤丸表示
+      // お知らせ未読バッジ: 最新お知らせのslugが既読slugと違えば赤丸表示
+      // （同日追加のお知らせでも判定できるよう、日付単位からslug単位へ変更）
       (() => {
         const btn = document.getElementById('news-btn');
         if (!btn) return;
-        const KEY = 'mumu-select:news-last-read';
-        const latest = btn.dataset.latestNews;
+        const KEY = 'mumu-select:news-last-read-slug';
+        const OLD_KEY = 'mumu-select:news-last-read';
+        const latestSlug = btn.dataset.latestNewsSlug;
+        const latestDate = btn.dataset.latestNewsDate;
         try {
           if (location.pathname === '/news/') {
-            localStorage.setItem(KEY, new Date().toISOString());
+            if (latestSlug) localStorage.setItem(KEY, latestSlug);
             return;
           }
-          const lastRead = localStorage.getItem(KEY);
-          const unread = Boolean(latest) && (!lastRead || new Date(lastRead) < new Date(latest));
-          if (unread) {
+          if (!latestSlug) return;
+          let lastReadSlug = localStorage.getItem(KEY);
+          if (!lastReadSlug) {
+            // 旧・日付単位の既読記録があれば、最新お知らせ以降に閲覧済みなら既読として移行
+            const oldLastRead = localStorage.getItem(OLD_KEY);
+            if (oldLastRead && latestDate && new Date(oldLastRead) >= new Date(latestDate)) {
+              lastReadSlug = latestSlug;
+              localStorage.setItem(KEY, latestSlug);
+            }
+          }
+          if (lastReadSlug !== latestSlug) {
             btn.classList.add('has-unread');
             btn.setAttribute('aria-label', 'お知らせ（未読があります）');
           }

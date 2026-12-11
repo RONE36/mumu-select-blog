@@ -15,7 +15,7 @@ export async function GET({ site }) {
     return d !== 0 ? d : (a.url < b.url ? -1 : 1);
   });
   const items = posts.map((p) => {
-    const link = `${base}${p.url}`;
+    const link = `${base}${p.url.endsWith('/') ? p.url : `${p.url}/`}`;
     return [
       '    <item>',
       `      <title>${escapeXml(p.frontmatter.title)}</title>`,

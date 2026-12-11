@@ -17,7 +17,7 @@ export async function GET({ site }) {
     ...TAGS.filter((t) => posts.some((p) => (p.frontmatter.tags ?? []).includes(t.slug)))
       .map((t) => ({ loc: `${base}/tags/${t.slug}/` })),
     ...posts.map((p) => ({
-      loc: `${base}${p.url}`,
+      loc: `${base}${p.url.endsWith('/') ? p.url : `${p.url}/`}`,
       lastmod: new Date(p.frontmatter.updated ?? p.frontmatter.date).toISOString().slice(0, 10),
     })),
   ];

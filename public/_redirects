@@ -1,0 +1,3 @@
+# 更新履歴はお知らせページへ統合済み。旧URLは301で転送する
+/updates /news/ 301
+/updates/ /news/ 301
