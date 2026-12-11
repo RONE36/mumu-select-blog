@@ -74,10 +74,6 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
               loading={i === 0 ? 'eager' : 'lazy'}
               decoding="async"
             />
-            <span class="hub-slide-caption">
-              <span class="hub-slide-meta"><span class="badge badge-hub">まとめ</span>{categoryName(p.category)}</span>
-              <span class="hub-slide-title">{p.title}</span>
-            </span>
           </a>
         ))}
         {hubSlides.length > 1 && (
@@ -86,6 +82,19 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
             <button type="button" class="hub-arrow hub-next" aria-label="次のまとめ記事">›</button>
           </>
         )}
+      </div>
+      <div class="hub-captions">
+        {hubSlides.map((p, i) => (
+          <a
+            class={i === 0 ? 'hub-caption is-active' : 'hub-caption'}
+            href={p.url}
+            aria-hidden={i === 0 ? undefined : 'true'}
+            tabindex={i === 0 ? undefined : -1}
+          >
+            <span class="hub-caption-meta"><span class="badge badge-hub">まとめ</span>{categoryName(p.category)}</span>
+            <span class="hub-caption-title">{p.title}</span>
+          </a>
+        ))}
       </div>
       {hubSlides.length > 1 && (
         <div class="hub-dots">
@@ -200,6 +209,7 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
       const panel = document.querySelector('.hub-panel');
       if (!panel) return;
       const slides = [...panel.querySelectorAll('.hub-slide')];
+      const captions = [...panel.querySelectorAll('.hub-caption')];
       const dots = [...panel.querySelectorAll('.hub-dot')];
       if (slides.length < 2) return;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -218,6 +228,17 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
           } else {
             slide.setAttribute('aria-hidden', 'true');
             slide.setAttribute('tabindex', '-1');
+          }
+        });
+        captions.forEach((caption, i) => {
+          const active = i === index;
+          caption.classList.toggle('is-active', active);
+          if (active) {
+            caption.removeAttribute('aria-hidden');
+            caption.removeAttribute('tabindex');
+          } else {
+            caption.setAttribute('aria-hidden', 'true');
+            caption.setAttribute('tabindex', '-1');
           }
         });
         dots.forEach((dot, i) => {
