@@ -491,10 +491,14 @@ img { max-width: 100%; height: auto; }
 .pr-banner { display: flex; align-items: flex-start; gap: 10px; background: #fdf0e2; border: 1px solid #f0d3ae; border-radius: 10px; padding: 10px 14px; margin: 14px 0 18px; font-size: 0.88rem; color: #7a4a1a; line-height: 1.6; }
 .pr-label { flex: none; background: #e08a3c; color: #fff; font-weight: 800; font-size: 0.78rem; letter-spacing: 0.08em; padding: 2px 9px; border-radius: 999px; margin-top: 1px; }
 
-/* お問い合わせフォーム */
-.contact-form-wrap { margin: 20px 0 10px; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: #fff; }
-.contact-form-wrap iframe { display: block; width: 100%; height: 900px; border: 0; }
+/* お問い合わせフォーム（Googleフォーム自体の背景は変えられないため、枠まわりを薄茶色にして馴染ませる） */
+.contact-form-wrap { margin: 20px 0 10px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: #f9efe0; padding: 14px; }
+.contact-form-wrap iframe { display: block; width: 100%; height: 900px; border: 0; border-radius: 10px; background: #f9efe0; }
 .contact-fallback { color: var(--muted); font-size: 0.92rem; }
+@media (max-width: 760px) {
+  .contact-form-wrap { border-radius: 12px; padding: 8px; }
+  .contact-form-wrap iframe { border-radius: 8px; }
+}
 
 /* 左サイドバーの「記事」カテゴリボタン */
 .side-categories { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 6px; }
