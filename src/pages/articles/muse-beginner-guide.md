@@ -129,4 +129,6 @@ Museは、メールの送信や商品の購入など、<span class="hl-strong">�
 
 次回はセキュリティ解説シリーズに戻って、「パスワードの限界とパスキー」をお届けします。
 
+<div class="link-card" data-slug="muse-guide"></div>
+
 note版はこちら: https://note.com/moomoo_select/n/n09bfec16689a （要約版とメンバー限定記事はnoteで公開しています）

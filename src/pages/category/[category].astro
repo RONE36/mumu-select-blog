@@ -33,7 +33,12 @@ const breadcrumbLd = {
     </ol>
   </nav>
   <h1>{categoryName(category)}</h1>
-  <p>{cat?.description}</p>
+  <div class="category-intro">
+    <p>{cat?.description}</p>
+    {hubs.length > 0 && (
+      <p class="category-intro-hub">🐾 初めての方は、まとめ記事<a href={hubs[0].url}>「{hubs[0].title}」</a>から読むのがおすすめです。</p>
+    )}
+  </div>
   <p class="page-count">全{posts.length}記事</p>
   {hubs.length > 0 && (
     <section class="pinned-hub">

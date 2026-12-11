@@ -247,4 +247,6 @@ Keychronは洗練されたキーボードを多く出しているメーカーで
 
 ※価格・評価は2026年12月時点のAmazon表示です（iPadの価格のみApple Store。プリュスオーの価格・評価はシャンプーのAmazon商品ページ表示）。
 
+<div class="link-card" data-slug="self-intro"></div>
+
 note版はこちら: https://note.com/moomoo_select/n/n682a2531f8a0 （要約版とメンバー限定記事はnoteで公開しています）
