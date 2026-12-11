@@ -95,7 +95,7 @@ const shareUrl = encodeURIComponent(pageUrl);
       <p class="pr-banner"><span class="pr-label">PR</span>{typeof frontmatter.pr === 'string' ? frontmatter.pr : 'この記事には広告・アフィリエイトリンクが含まれています。リンク先で購入されると、運営者に報酬が入ることがあります。'}</p>
     )}
     {frontmatter.cover && (
-      <img class="article-cover" src={frontmatter.cover} alt="" />
+      <img class="article-cover" src={frontmatter.cover} alt={frontmatter.title} width="1280" height="670" />
     )}
     <div class="article-body">
       <slot />
@@ -108,7 +108,7 @@ const shareUrl = encodeURIComponent(pageUrl);
     )}
     {frontmatter.category !== 'info' && (
       <aside class="article-cta">
-        <img class="article-cta-icon" src="/images/mugi-icon.png" alt="" />
+        <img class="article-cta-icon" src="/images/mugi-icon.png" alt="" width="256" height="256" />
         <div class="article-cta-body">
           <p class="article-cta-title">追伸</p>
           <p>{ctaText}</p>
@@ -166,7 +166,7 @@ const shareUrl = encodeURIComponent(pageUrl);
       </nav>
     )}
     <aside class="author-box">
-      <img class="author-icon" src={SITE.icon} alt="ムームーセレクトのアイコン" />
+      <img class="author-icon" src={SITE.icon} alt="ムームーセレクトのアイコン" width="384" height="384" />
       <div class="author-main">
         <p class="author-label">この記事を書いた人</p>
         <p class="author-name">{SITE.name}</p>
@@ -185,7 +185,7 @@ const shareUrl = encodeURIComponent(pageUrl);
         <div class="card-list">
           {related.map((a) => (
             <article class={a.frontmatter.cover ? 'card has-cover' : 'card'}>
-              {a.frontmatter.cover && <a class="card-thumb" href={a.url}><img src={a.frontmatter.cover} alt="" loading="lazy" /></a>}
+              {a.frontmatter.cover && <a class="card-thumb" href={a.url}><img src={a.frontmatter.cover} alt={a.frontmatter.title} width="1280" height="670" loading="lazy" /></a>}
               <div class="card-body">
                 <div class="meta"><span class="badge">{categoryName(a.frontmatter.category)}</span><time>{formatDate(a.frontmatter.date)}</time></div>
                 <h3><a href={a.url}>{a.frontmatter.title}</a></h3>

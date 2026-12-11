@@ -58,7 +58,7 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
     <div class="first-grid">
       {firstPicks.map((f) => (
         <a class="first-card" href={f.post.url}>
-          {f.post.cover && <img src={f.post.cover} alt="" loading="lazy" />}
+          {f.post.cover && <img src={f.post.cover} alt={f.post.title} width="1280" height="670" loading="lazy" />}
           <span class="first-card-body">
             <span class="first-card-label">{f.label}</span>
             <span class="first-card-title">{f.post.title}</span>
@@ -74,7 +74,7 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
       <div class="card-list">
         {pickup.map((p) => (
           <article class={p.cover ? 'card has-cover' : 'card'}>
-            {p.cover && <a class="card-thumb" href={p.url}><img src={p.cover} alt="" loading="lazy" /></a>}
+            {p.cover && <a class="card-thumb" href={p.url}><img src={p.cover} alt={p.title} width="1280" height="670" loading="lazy" /></a>}
             <div class="card-body">
               <div class="meta"><span class="badge">{categoryName(p.category)}</span><time>{formatDate(p.date)}</time></div>
               <h3><a href={p.url}>{p.title}</a></h3>
@@ -92,7 +92,7 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
       <div class="card-list">
         {infoPosts.map((p) => (
           <article class={p.cover ? 'card has-cover' : 'card'}>
-            {p.cover && <a class="card-thumb" href={p.url}><img src={p.cover} alt="" loading="lazy" /></a>}
+            {p.cover && <a class="card-thumb" href={p.url}><img src={p.cover} alt={p.title} width="1280" height="670" loading="lazy" /></a>}
             <div class="card-body">
               <div class="meta"><span class="badge">{categoryName(p.category)}</span><time>{formatDate(p.date)}</time></div>
               <h3><a href={p.url}>{p.title}</a></h3>
@@ -111,7 +111,7 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
     <div class="card-list">
         {latest.map((p) => (
           <article class={p.cover ? 'card has-cover' : 'card'}>
-            {p.cover && <a class="card-thumb" href={p.url}><img src={p.cover} alt="" loading="lazy" /></a>}
+            {p.cover && <a class="card-thumb" href={p.url}><img src={p.cover} alt={p.title} width="1280" height="670" loading="lazy" /></a>}
             <div class="card-body">
               <div class="meta"><span class="badge">{categoryName(p.category)}</span><time>{formatDate(p.date)}</time></div>
               <h3><a href={p.url}>{p.title}</a></h3>

@@ -46,7 +46,7 @@ const ogKind = ogType ?? 'website';
       <div class="inner">
         <button class="menu-btn" id="menu-open" type="button" aria-label="メニューを開く">☰</button>
         <a class="site-title" href="/">{SITE.logoText}</a>
-        <img class="header-animals" src="/images/header-animals.png" alt="" aria-hidden="true" />
+        <img class="header-animals" src="/images/header-animals.png" alt="" aria-hidden="true" width="1536" height="192" />
         <div class="site-search">
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 L21 21" /></svg>
           <input id="site-search-input" type="search" placeholder="記事を検索" autocomplete="off" aria-label="記事を検索" />
@@ -64,7 +64,7 @@ const ogKind = ogType ?? 'website';
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 L21 21" /></svg>
         </button>
         <button class="profile-btn" id="drawer-open" type="button" aria-label="プロフィールメニューを開く">
-          <img src={SITE.icon} alt="ムームーセレクトのアイコン" />
+          <img src={SITE.icon} alt="ムームーセレクトのアイコン" width="384" height="384" />
         </button>
       </div>
     </header>
@@ -108,7 +108,7 @@ const ogKind = ogType ?? 'website';
     <div class="drawer-overlay" id="drawer-overlay"></div>
     <aside class="drawer" id="drawer" aria-hidden="true">
       <button class="drawer-close" id="drawer-close" type="button" aria-label="閉じる">×</button>
-      <img class="drawer-icon" src={SITE.icon} alt="ムームーセレクトのアイコン" />
+      <img class="drawer-icon" src={SITE.icon} alt="ムームーセレクトのアイコン" width="384" height="384" />
       <p class="drawer-name">{SITE.name}</p>
       <p class="drawer-desc">{SITE.description}</p>
       <nav class="drawer-links">

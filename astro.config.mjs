@@ -19,6 +19,33 @@ for (const file of readdirSync(new URL('./src/pages/articles/', import.meta.url)
     category: get('category'), cover: get('cover'),
   };
 }
+// 本文画像の実寸を public/ 配下のファイルヘッダーから読む（PNG/JPEGのみ、失敗時は寸法なし）
+const imageSizeCache = new Map();
+function imageSize(src) {
+  if (typeof src !== 'string' || !src.startsWith('/')) return null;
+  if (imageSizeCache.has(src)) return imageSizeCache.get(src);
+  let size = null;
+  try {
+    const buf = readFileSync(new URL(`./public${decodeURI(src)}`, import.meta.url));
+    if (buf.length > 24 && buf.toString('ascii', 1, 4) === 'PNG') {
+      size = { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+    } else if (buf.length > 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+      let i = 2;
+      while (i + 9 < buf.length) {
+        if (buf[i] !== 0xff) break;
+        const marker = buf[i + 1];
+        const len = buf.readUInt16BE(i + 2);
+        if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+          size = { width: buf.readUInt16BE(i + 7), height: buf.readUInt16BE(i + 5) };
+          break;
+        }
+        i += 2 + len;
+      }
+    }
+  } catch { /* ファイルが無ければ寸法なしのまま */ }
+  imageSizeCache.set(src, size);
+  return size;
+}
 const el = (tagName, properties, children = []) => ({ type: 'element', tagName, properties, children });
 const text = (value) => ({ type: 'text', value });
 function buildLinkCard(slug) {
@@ -32,7 +59,7 @@ function buildLinkCard(slug) {
   return el('aside', { className: ['link-card'] }, [
     el('span', { className: ['link-card-label'] }, [text('🐾 あわせて読みたい')]),
     el('a', { className: ['link-card-main'], href: `/articles/${slug}/` }, [
-      ...(m.cover ? [el('img', { src: m.cover, alt: '', loading: 'lazy', decoding: 'async' })] : []),
+      ...(m.cover ? [el('img', { src: m.cover, alt: m.title, width: 1280, height: 670, loading: 'lazy', decoding: 'async' })] : []),
       el('span', { className: ['link-card-body'] }, body),
     ]),
   ]);
@@ -45,6 +72,13 @@ function rehypeLazyImages() {
       node.properties = node.properties ?? {};
       if (!node.properties.loading) node.properties.loading = 'lazy';
       if (!node.properties.decoding) node.properties.decoding = 'async';
+      // altが空なら title 属性で補う（本文画像は原則Markdown側でalt指定済み）
+      if (!node.properties.alt && node.properties.title) node.properties.alt = node.properties.title;
+      // 読み込み時のレイアウトずれ防止に実寸を指定する（CSS側は max-width:100%; height:auto）
+      if (!node.properties.width || !node.properties.height) {
+        const size = imageSize(node.properties.src);
+        if (size) { node.properties.width = size.width; node.properties.height = size.height; }
+      }
     }
     if (node.children) {
       // 表はスマホで横スクロールできるよう、枠で包む（包み済みの枠の中は再び包まない）
