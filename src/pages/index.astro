@@ -19,6 +19,10 @@ const firstPicks = FIRST_SLUGS
   .map((f) => ({ ...f, post: posts.find((a) => a.url === `/articles/${f.slug}`) }))
   .filter((f) => f.post);
 const hubsByCategory = Object.fromEntries(posts.filter((p) => p.hub).map((p) => [p.category, p]));
+// カバー巡回パネル: hub記事をカテゴリ順に並べる（hubが増えても自動で追随）
+const hubSlides = posts
+  .filter((p) => p.hub && p.cover)
+  .sort((a, b) => CATEGORIES.findIndex((c) => c.slug === a.category) - CATEGORIES.findIndex((c) => c.slug === b.category));
 const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.filter((p) => p.category === c.slug).length]));
 ---
 
@@ -51,6 +55,52 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
     <h1>{SITE.name}</h1>
     <p>AI活用・セキュリティ・株と資産管理の実践メモです。noteで連載している記事の全文版を「正本」としてまとめ、図や補足も含めて少しずつ改良していっています。</p>
   </section>
+
+  {hubSlides.length > 0 && (
+    <section class="hub-panel" aria-roledescription="カルーセル" aria-label="カテゴリまとめ記事">
+      <div class="hub-viewport">
+        {hubSlides.map((p, i) => (
+          <a
+            class={i === 0 ? 'hub-slide is-active' : 'hub-slide'}
+            href={p.url}
+            aria-hidden={i === 0 ? undefined : 'true'}
+            tabindex={i === 0 ? undefined : -1}
+          >
+            <img
+              src={p.cover}
+              alt={p.title}
+              width="1280"
+              height="670"
+              loading={i === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+            <span class="hub-slide-caption">
+              <span class="hub-slide-meta"><span class="badge badge-hub">まとめ</span>{categoryName(p.category)}</span>
+              <span class="hub-slide-title">{p.title}</span>
+            </span>
+          </a>
+        ))}
+        {hubSlides.length > 1 && (
+          <>
+            <button type="button" class="hub-arrow hub-prev" aria-label="前のまとめ記事">‹</button>
+            <button type="button" class="hub-arrow hub-next" aria-label="次のまとめ記事">›</button>
+          </>
+        )}
+      </div>
+      {hubSlides.length > 1 && (
+        <div class="hub-dots">
+          {hubSlides.map((p, i) => (
+            <button
+              type="button"
+              class={i === 0 ? 'hub-dot is-active' : 'hub-dot'}
+              aria-label={`${i + 1}枚目：${p.title}`}
+              aria-current={i === 0 ? 'true' : undefined}
+            ></button>
+          ))}
+        </div>
+      )}
+    </section>
+  )}
 
   <section class="first-guide" id="first">
     <h2 class="section">初めての方へ</h2>
@@ -143,4 +193,96 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
   </div>
     </div>
   </div>
+
+  <script>
+    // まとめ記事カバー巡回パネル（5秒ごとにフェード切替）
+    (() => {
+      const panel = document.querySelector('.hub-panel');
+      if (!panel) return;
+      const slides = [...panel.querySelectorAll('.hub-slide')];
+      const dots = [...panel.querySelectorAll('.hub-dot')];
+      if (slides.length < 2) return;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let index = 0;
+      let timer = null;
+      let paused = false;
+
+      const show = (next) => {
+        index = (next + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          const active = i === index;
+          slide.classList.toggle('is-active', active);
+          if (active) {
+            slide.removeAttribute('aria-hidden');
+            slide.removeAttribute('tabindex');
+          } else {
+            slide.setAttribute('aria-hidden', 'true');
+            slide.setAttribute('tabindex', '-1');
+          }
+        });
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('is-active', i === index);
+          if (i === index) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
+        });
+      };
+
+      const stop = () => {
+        if (timer !== null) clearInterval(timer);
+        timer = null;
+      };
+      const start = () => {
+        stop();
+        if (paused || reduced.matches || document.hidden) return;
+        timer = setInterval(() => show(index + 1), 5000);
+      };
+      // 手動操作のあとは間隔をリセットして、すぐ切り替わらないようにする
+      const go = (next) => { show(next); start(); };
+
+      panel.querySelector('.hub-prev')?.addEventListener('click', () => go(index - 1));
+      panel.querySelector('.hub-next')?.addEventListener('click', () => go(index + 1));
+      dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
+
+      // ホバー・フォーカス中は一時停止
+      panel.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') { paused = true; stop(); }
+      });
+      panel.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse') { paused = false; start(); }
+      });
+      panel.addEventListener('focusin', () => { paused = true; stop(); });
+      panel.addEventListener('focusout', (e) => {
+        if (!panel.contains(e.relatedTarget)) { paused = false; start(); }
+      });
+      document.addEventListener('visibilitychange', start);
+      reduced.addEventListener?.('change', start);
+
+      // スマホのスワイプ（横方向に40px以上で切替、タップ遷移とは区別）
+      let touchX = null;
+      let touchY = null;
+      let swiped = false;
+      const viewport = panel.querySelector('.hub-viewport');
+      viewport.addEventListener('touchstart', (e) => {
+        touchX = e.changedTouches[0].clientX;
+        touchY = e.changedTouches[0].clientY;
+        swiped = false;
+      }, { passive: true });
+      viewport.addEventListener('touchend', (e) => {
+        if (touchX === null) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        const dy = e.changedTouches[0].clientY - touchY;
+        touchX = touchY = null;
+        if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+          swiped = true;
+          go(index + (dx < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+      // スワイプ直後のクリックで記事へ遷移しないようにする
+      viewport.addEventListener('click', (e) => {
+        if (swiped) { e.preventDefault(); swiped = false; }
+      }, true);
+
+      start();
+    })();
+  </script>
 </BaseLayout>
