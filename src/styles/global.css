@@ -704,3 +704,21 @@ nav.main-nav { margin-right: 0; }
   .search-toggle { order: 2; margin-left: 0; }
   .profile-btn { order: 3; }
 }
+
+/* PC左サイドバーの独立スクロール（マウスを置いたらその場でホイール操作できる） */
+.side-nav {
+  max-height: calc(100dvh - 104px - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d9c3a5 transparent;
+  padding-right: 4px;
+  padding-bottom: 4px;
+}
+.side-nav::-webkit-scrollbar { width: 6px; }
+.side-nav::-webkit-scrollbar-track { background: transparent; }
+.side-nav::-webkit-scrollbar-thumb { background: #d9c3a5; border-radius: 999px; }
+.side-nav::-webkit-scrollbar-thumb:hover { background: #c98a4b; }
+@media (max-width: 1799px) {
+  .side-nav { max-height: calc(100dvh - 128px - 24px); }
+}
