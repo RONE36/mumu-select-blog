@@ -63,7 +63,7 @@ export const CATEGORIES = [
     slug: 'others',
     name: 'その他',
     description: '買ってよかったものなど、暮らしの記録をまとめます。',
-    intro: '自己紹介や愛犬むぎのこと、買ってよかったものなど、カテゴリに収まらない暮らしの記録です。ブログを書いている人のことが分かる記事を置いています。',
+    intro: '自己紹介や愛犬むぎのこと、買ってよかったものなど、カテゴリに収まらない暮らしの記録です。日常の疑問や思いつきを不定期に書く「番外編」もここに置いています。',
   },
 ];
 
@@ -106,6 +106,7 @@ export const TAGS = [
   { slug: 'gadgets', name: '買ってよかったもの' },
   { slug: 'mugi', name: '愛犬むぎ' },
   { slug: 'blog', name: 'ブログのこと' },
+  { slug: 'extra', name: '番外編' },
 ];
 
 export function tagName(slug) {

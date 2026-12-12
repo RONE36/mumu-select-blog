@@ -5,7 +5,7 @@ date: 2026-12-12
 category: others
 description: Webサイトが表示されるまでの仕組みを、注文と配達に例えて紹介します。DNS、HTML、CSS、JavaScript、HTTPSの役割と、表示が遅いときの原因を整理します。
 cover: /images/web-how/cover.jpg
-tags: [blog, beginner]
+tags: [extra, beginner]
 faq:
   - q: "Webサイトは、どうやって画面に表示されますか？"
     a: "スマホやパソコンのブラウザが「このページを見せて」と注文し、遠くにあるコンピューター（サーバー）がページの材料を送り返します。ブラウザは受け取った材料を組み立てて画面に表示します。この注文と配達の往復が、ページを開くたびに起きています。"
