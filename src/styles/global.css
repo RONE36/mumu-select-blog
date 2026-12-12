@@ -993,3 +993,14 @@ nav.main-nav { margin-right: 0; }
   .search-toggle { width: 36px; height: 40px; }
   .profile-btn img { width: 36px; height: 36px; }
 }
+
+/* 検索を開いたときは検索窓だけ2段目へ（2026-12-12） */
+@media (max-width: 640px) {
+  .site-header .inner { flex-wrap: wrap; gap: 6px 3px; }
+  .site-title { font-size: 0.88rem; letter-spacing: 0.04em; }
+  .menu-btn { padding: 6px 2px; }
+  .news-btn { width: 36px; height: 36px; }
+  .search-toggle { width: 32px; height: 36px; }
+  .profile-btn img { width: 32px; height: 32px; }
+  .site-search.open { flex: 1 0 100%; order: 4; }
+}
