@@ -36,7 +36,7 @@ a:hover { text-decoration: underline; }
 .menu-btn { display: none; }
 .search-toggle { display: none; }
 .search-close { display: none; }
-.drawer-left { position: fixed; top: 0; left: 0; height: 100dvh; width: min(300px, 85vw); background: var(--surface); z-index: 80; transform: translateX(-100%); visibility: hidden; transition: transform 0.25s, visibility 0s linear 0.25s; padding: 28px 24px; box-shadow: 4px 0 16px rgba(0, 0, 0, 0.15); overflow-y: auto; }
+.drawer-left { position: fixed; top: 0; left: 0; height: 100dvh; width: min(300px, 85vw); background: var(--surface); z-index: 80; transform: translateX(-100%); visibility: hidden; transition: transform 0.25s, visibility 0s linear 0.25s; padding: 28px 24px; box-shadow: 4px 0 16px rgba(0, 0, 0, 0.15); overflow-y: auto; overscroll-behavior: contain; }
 .drawer-left.open { transform: none; visibility: visible; transition: transform 0.25s; }
 .drawer-left .drawer-name { margin-top: 20px; }
 .drawer-left .drawer-name:first-of-type { margin-top: 0; }
@@ -44,9 +44,11 @@ a:hover { text-decoration: underline; }
 .profile-btn img { width: 54px; height: 54px; object-fit: cover; display: block; border: 2px solid #f4efeb; border-radius: 8px; }
 .drawer-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 70; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
 .drawer-overlay.open { opacity: 1; pointer-events: auto; }
-.drawer { position: fixed; top: 0; right: 0; height: 100dvh; width: min(320px, 85vw); background: var(--surface); z-index: 80; transform: translateX(100%); visibility: hidden; transition: transform 0.25s, visibility 0s linear 0.25s; padding: 28px 24px; box-shadow: -4px 0 16px rgba(0, 0, 0, 0.15); overflow-y: auto; }
+.drawer { position: fixed; top: 0; right: 0; height: 100dvh; width: min(320px, 85vw); background: var(--surface); z-index: 80; transform: translateX(100%); visibility: hidden; transition: transform 0.25s, visibility 0s linear 0.25s; padding: 28px 24px; box-shadow: -4px 0 16px rgba(0, 0, 0, 0.15); overflow-y: auto; overscroll-behavior: contain; }
 .drawer.open { transform: none; visibility: visible; transition: transform 0.25s; }
-.drawer-close { position: absolute; top: 10px; right: 12px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); line-height: 1; }
+/* 閉じるボタン: 判定44×44px。stickyで上部に固定し、ドロワー内をスクロールしても消えないようにする
+   （負マージンで従来の見出し位置はそのまま。下に流れる文字と重なっても読めるよう背景付き） */
+.drawer-close { position: sticky; top: 10px; z-index: 2; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -18px -12px -26px auto; padding: 0; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; font-size: 1.5rem; cursor: pointer; color: var(--muted); line-height: 1; }
 .drawer-icon { width: 84px; height: 84px; object-fit: cover; border-radius: 8px; border: 2px solid var(--border); }
 .drawer-name { font-weight: 700; font-size: 1.15rem; margin: 12px 0 2px; }
 .drawer-desc { color: var(--muted); font-size: 0.9rem; margin: 0; }
@@ -167,7 +169,8 @@ main > article { max-width: 840px; margin: 0 auto; }
 .site-search input { width: 100%; box-sizing: border-box; padding: 8px 14px 8px 36px; border: none; border-radius: 999px; font-size: 0.95rem; background: #f4efeb; color: var(--text); }
 .site-search input:focus { outline: 2px solid var(--accent); }
 .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: #8a7a6a; pointer-events: none; }
-.search-results { position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: #fff; border: 1px solid #e3d5c3; border-radius: 12px; box-shadow: 0 8px 24px rgba(43, 38, 32, 0.16); overflow: hidden; z-index: 60; text-align: left; }
+/* 候補が多くても画面内に収まるよう高さに上限を付け、パネル内スクロールにする */
+.search-results { position: absolute; top: calc(100% + 8px); left: 0; right: 0; background: #fff; border: 1px solid #e3d5c3; border-radius: 12px; box-shadow: 0 8px 24px rgba(43, 38, 32, 0.16); max-height: 60dvh; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; z-index: 60; text-align: left; }
 .search-item { display: block; padding: 10px 14px; }
 .search-item:hover { background: #f9efe0; text-decoration: none; }
 .search-item-title { display: block; font-size: 0.92rem; font-weight: 700; color: var(--text); }
@@ -872,4 +875,26 @@ nav.main-nav { margin-right: 0; }
   position: absolute;
   inset: -2px;
   border-radius: 999px;
+}
+
+/* スマホ版の高優先修正（2026-12-12）: ヘッダー1段化とアンカー位置の調整
+   390px幅ではロゴ（1.08rem・字間0.14em）が大きく、プロフィールアイコンが2段目に落ちていた。
+   スマホではロゴと余白を詰めて1段に収める（検索を開いたときだけ検索窓が2段目に回る）。
+   1段化後のヘッダー実高さは約61〜63px（上下padding＋40pxのボタン類）なので、
+   scroll-margin-topは実高さ＋余白の76pxに合わせる。#first（初めての方へ）にも付ける */
+#first { scroll-margin-top: 104px; }
+@media (max-width: 1799px) {
+  #first { scroll-margin-top: 128px; }
+}
+@media (max-width: 980px) {
+  h2.section, .article-body h2, .article-body h3, #first { scroll-margin-top: 76px; }
+}
+@media (max-width: 640px) {
+  .site-header .inner { gap: 6px 4px; padding: 10px; }
+  .menu-btn { padding: 6px 4px; }
+  .site-title { font-size: 0.95rem; letter-spacing: 0.06em; }
+  .profile-btn { margin-left: 0; }
+}
+@media (max-width: 360px) {
+  .site-title { font-size: 0.85rem; letter-spacing: 0.03em; }
 }

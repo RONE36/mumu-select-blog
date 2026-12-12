@@ -314,8 +314,10 @@ const shareUrl = encodeURIComponent(pageUrl);
     </script>
     <script>
       // 画像タップ拡大（本文の図とカバー。ピンチ／ドラッグ／ダブルクリック対応）
+      // リンクの中の画像（リンクカードのサムネイル等）は拡大と遷移が競合するため対象外
       (() => {
-        const targets = document.querySelectorAll('.article-body img, .article-cover');
+        const targets = [...document.querySelectorAll('.article-body img, .article-cover')]
+          .filter((t) => !t.closest('a'));
         if (targets.length === 0) return;
         const overlay = document.createElement('div');
         overlay.className = 'lightbox';

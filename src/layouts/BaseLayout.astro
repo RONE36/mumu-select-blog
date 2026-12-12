@@ -144,7 +144,6 @@ const latestNewsDate = latestNews?.date ?? '';
       <p class="drawer-name">トップページ内</p>
       <nav class="drawer-links">
         <a href="/#pickup">🐾 ピックアップ</a>
-        <a href="/news/">🐾 お知らせ</a>
         <a href="/#latest">🐾 新着記事</a>
         <a href="/#categories">🐾 カテゴリ</a>
         <a href="/articles/">🐾 すべての記事</a>
@@ -155,6 +154,13 @@ const latestNewsDate = latestNews?.date ?? '';
       const menuDrawer = document.getElementById('menu-drawer');
       const menuOverlay = document.getElementById('menu-overlay');
       const menuOpenBtn = document.getElementById('menu-open');
+      // ドロワーを開いている間は背景ページをスクロールさせない（左右どちらかが開いていれば止める）
+      const lockScroll = () => {
+        const anyOpen = menuDrawer.classList.contains('open')
+          || document.getElementById('drawer')?.classList.contains('open');
+        document.documentElement.style.overflow = anyOpen ? 'hidden' : '';
+        document.body.style.overflow = anyOpen ? 'hidden' : '';
+      };
       const setMenu = (open) => {
         const wasOpen = menuDrawer.classList.contains('open');
         menuDrawer.classList.toggle('open', open);
@@ -162,6 +168,7 @@ const latestNewsDate = latestNews?.date ?? '';
         menuDrawer.setAttribute('aria-hidden', String(!open));
         menuDrawer.toggleAttribute('inert', !open);
         menuOpenBtn.setAttribute('aria-expanded', String(open));
+        lockScroll();
         // 閉じたら開くボタンへフォーカスを戻す（ドロワー内に置き去りにしない）
         if (!open && wasOpen && menuDrawer.contains(document.activeElement)) menuOpenBtn.focus();
       };
@@ -189,6 +196,13 @@ const latestNewsDate = latestNews?.date ?? '';
       const drawer = document.getElementById('drawer');
       const overlay = document.getElementById('drawer-overlay');
       const drawerOpenBtn = document.getElementById('drawer-open');
+      // ドロワーを開いている間は背景ページをスクロールさせない（左右どちらかが開いていれば止める）
+      const lockScroll = () => {
+        const anyOpen = drawer.classList.contains('open')
+          || document.getElementById('menu-drawer')?.classList.contains('open');
+        document.documentElement.style.overflow = anyOpen ? 'hidden' : '';
+        document.body.style.overflow = anyOpen ? 'hidden' : '';
+      };
       const setDrawer = (open) => {
         const wasOpen = drawer.classList.contains('open');
         drawer.classList.toggle('open', open);
@@ -196,6 +210,7 @@ const latestNewsDate = latestNews?.date ?? '';
         drawer.setAttribute('aria-hidden', String(!open));
         drawer.toggleAttribute('inert', !open);
         drawerOpenBtn.setAttribute('aria-expanded', String(open));
+        lockScroll();
         if (!open && wasOpen && drawer.contains(document.activeElement)) drawerOpenBtn.focus();
       };
       drawerOpenBtn.addEventListener('click', () => setDrawer(true));
