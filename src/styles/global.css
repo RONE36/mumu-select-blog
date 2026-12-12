@@ -983,3 +983,13 @@ nav.main-nav { margin-right: 0; }
     overflow: hidden;
   }
 }
+
+/* スマホヘッダー崩れ修正（2026-12-12）: 折り返し禁止＋各要素を縮小可能に */
+@media (max-width: 640px) {
+  .site-header .inner { flex-wrap: nowrap; }
+  .site-title { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .menu-btn, .news-btn, .search-toggle, .profile-btn { flex: 0 0 auto; }
+  .news-btn { width: 40px; height: 40px; }
+  .search-toggle { width: 36px; height: 40px; }
+  .profile-btn img { width: 36px; height: 36px; }
+}
