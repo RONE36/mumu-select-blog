@@ -1,5 +1,5 @@
 ---
-import { SITE, CATEGORIES } from '../site.mjs';
+import { SITE, CATEGORIES, authorPersonLd } from '../site.mjs';
 import '../styles/global.css';
 
 const { title, description, image, ogType, jsonLd, noindex } = Astro.props;
@@ -7,11 +7,14 @@ const websiteLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: SITE.name,
+  alternateName: SITE.logoText,
   url: new URL('/', Astro.site).href,
-  description: SITE.description,
+  description: SITE.longDescription,
+  author: authorPersonLd(Astro.site.href),
 };
-const pageTitle = title ? `${title} | ${SITE.name}` : SITE.name;
-const pageDescription = description ?? SITE.description;
+// トップ（titleなし）はサイト名だけだと検索結果で説明が拾われにくいため、主題まで入れる
+const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}｜${SITE.description}`;
+const pageDescription = description ?? SITE.longDescription;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(image ?? SITE.icon, Astro.site).href;
 const ogKind = ogType ?? 'website';
@@ -40,8 +43,8 @@ const latestNewsDate = latestNews?.date ?? '';
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
     <script type="application/ld+json" set:html={JSON.stringify(websiteLd)} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
-    <link rel="icon" type="image/png" href={SITE.icon} />
-    <link rel="apple-touch-icon" href={SITE.icon} />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:type" content={ogKind} />
@@ -57,7 +60,7 @@ const latestNewsDate = latestNews?.date ?? '';
   <body>
     <header class="site-header">
       <div class="inner">
-        <button class="menu-btn" id="menu-open" type="button" aria-label="メニューを開く">☰</button>
+        <button class="menu-btn" id="menu-open" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="menu-drawer">☰</button>
         <a class="site-title" href="/">{SITE.logoText}</a>
         <img class="header-animals" src="/images/header-animals.png" alt="" aria-hidden="true" width="768" height="96" />
         <div class="site-search">
@@ -79,7 +82,7 @@ const latestNewsDate = latestNews?.date ?? '';
         <button class="search-toggle" id="search-toggle" type="button" aria-label="記事を検索" aria-expanded="false">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 L21 21" /></svg>
         </button>
-        <button class="profile-btn" id="drawer-open" type="button" aria-label="プロフィールメニューを開く">
+        <button class="profile-btn" id="drawer-open" type="button" aria-label="プロフィールメニューを開く" aria-expanded="false" aria-controls="drawer">
           <img src={SITE.icon} alt="ムームーセレクトのアイコン" width="384" height="384" />
         </button>
       </div>
@@ -88,7 +91,7 @@ const latestNewsDate = latestNews?.date ?? '';
       <slot />
     </main>
     <div class="drawer-overlay" id="menu-overlay"></div>
-    <aside class="drawer-left" id="menu-drawer" aria-hidden="true">
+    <aside class="drawer-left" id="menu-drawer" aria-hidden="true" inert>
       <button class="drawer-close" id="menu-close" type="button" aria-label="閉じる">×</button>
       <p class="drawer-name">メニュー</p>
       <nav class="drawer-links">
@@ -111,19 +114,25 @@ const latestNewsDate = latestNews?.date ?? '';
     <script>
       const menuDrawer = document.getElementById('menu-drawer');
       const menuOverlay = document.getElementById('menu-overlay');
+      const menuOpenBtn = document.getElementById('menu-open');
       const setMenu = (open) => {
+        const wasOpen = menuDrawer.classList.contains('open');
         menuDrawer.classList.toggle('open', open);
         menuOverlay.classList.toggle('open', open);
         menuDrawer.setAttribute('aria-hidden', String(!open));
+        menuDrawer.toggleAttribute('inert', !open);
+        menuOpenBtn.setAttribute('aria-expanded', String(open));
+        // 閉じたら開くボタンへフォーカスを戻す（ドロワー内に置き去りにしない）
+        if (!open && wasOpen && menuDrawer.contains(document.activeElement)) menuOpenBtn.focus();
       };
-      document.getElementById('menu-open').addEventListener('click', () => setMenu(true));
+      menuOpenBtn.addEventListener('click', () => setMenu(true));
       document.getElementById('menu-close').addEventListener('click', () => setMenu(false));
       menuOverlay.addEventListener('click', () => setMenu(false));
       menuDrawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
       window.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
     </script>
     <div class="drawer-overlay" id="drawer-overlay"></div>
-    <aside class="drawer" id="drawer" aria-hidden="true">
+    <aside class="drawer" id="drawer" aria-hidden="true" inert>
       <button class="drawer-close" id="drawer-close" type="button" aria-label="閉じる">×</button>
       <img class="drawer-icon" src={SITE.icon} alt="ムームーセレクトのアイコン" width="384" height="384" />
       <p class="drawer-name">{SITE.name}</p>
@@ -138,12 +147,17 @@ const latestNewsDate = latestNews?.date ?? '';
     <script>
       const drawer = document.getElementById('drawer');
       const overlay = document.getElementById('drawer-overlay');
+      const drawerOpenBtn = document.getElementById('drawer-open');
       const setDrawer = (open) => {
+        const wasOpen = drawer.classList.contains('open');
         drawer.classList.toggle('open', open);
         overlay.classList.toggle('open', open);
         drawer.setAttribute('aria-hidden', String(!open));
+        drawer.toggleAttribute('inert', !open);
+        drawerOpenBtn.setAttribute('aria-expanded', String(open));
+        if (!open && wasOpen && drawer.contains(document.activeElement)) drawerOpenBtn.focus();
       };
-      document.getElementById('drawer-open').addEventListener('click', () => setDrawer(true));
+      drawerOpenBtn.addEventListener('click', () => setDrawer(true));
       document.getElementById('drawer-close').addEventListener('click', () => setDrawer(false));
       overlay.addEventListener('click', () => setDrawer(false));
       window.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDrawer(false); });

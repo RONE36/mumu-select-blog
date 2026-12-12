@@ -1,17 +1,19 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import { SITE, CATEGORIES, categoryName, formatDate, tagName, authorPersonLd } from '../site.mjs';
+import { SITE, CATEGORIES, categoryName, formatDate, tagName, authorPersonLd, coverThumb, coverSrcset, CARD_SIZES } from '../site.mjs';
 
 const { frontmatter } = Astro.props;
 const allArticles = await Astro.glob('../pages/articles/*.md');
-// 関連記事: タグの重なりを優先し、同カテゴリも加点して選ぶ
+// 関連記事: タグの重なりを優先し、同カテゴリも加点して選ぶ。
+// 「初心者向け」(beginner)は15記事に付く汎用タグで採点を薄めるため、重なり判定から外す
 const myTags = frontmatter.tags ?? [];
+const myScoreTags = myTags.filter((t) => t !== 'beginner');
 const related = allArticles
   .filter((a) => a.frontmatter.title !== frontmatter.title)
   .map((a) => ({
     a,
-    score: (a.frontmatter.tags ?? []).filter((t) => myTags.includes(t)).length * 2
-      + (a.frontmatter.category === frontmatter.category ? 1 : 0),
+    score: (a.frontmatter.tags ?? []).filter((t) => t !== 'beginner' && myScoreTags.includes(t)).length * 2
+      + (a.frontmatter.category === frontmatter.category ? 2 : 0),
   }))
   .filter((x) => x.score > 0)
   .sort((x, y) => y.score - x.score || new Date(y.a.frontmatter.date).getTime() - new Date(x.a.frontmatter.date).getTime())
@@ -235,7 +237,7 @@ const shareUrl = encodeURIComponent(pageUrl);
         <div class="card-list">
           {related.map((a) => (
             <article class={a.frontmatter.cover ? 'card has-cover' : 'card'}>
-              {a.frontmatter.cover && <a class="card-thumb" href={a.url}><img src={a.frontmatter.cover} alt={a.frontmatter.title} width="1280" height="670" loading="lazy" /></a>}
+              {a.frontmatter.cover && <a class="card-thumb" href={a.url}><img src={coverThumb(a.frontmatter.cover)} srcset={coverSrcset(a.frontmatter.cover)} sizes={CARD_SIZES} alt={a.frontmatter.title} width="1280" height="670" loading="lazy" decoding="async" /></a>}
               <div class="card-body">
                 <div class="meta"><span class="badge">{categoryName(a.frontmatter.category)}</span><time>{formatDate(a.frontmatter.date)}</time></div>
                 <h3><a href={a.url}>{a.frontmatter.title}</a></h3>

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { categoryName, formatDate } from '../../site.mjs';
+import { categoryName, formatDate, coverThumb, coverSrcset, CARD_SIZES } from '../../site.mjs';
 
 const posts = Object.values(import.meta.glob('./*.md', { eager: true }))
   .map((p) => ({ url: p.url, ...p.frontmatter }))
@@ -40,7 +40,7 @@ const breadcrumbLd = {
     <div class="card-list">
       {posts.map((p) => (
         <article class={p.cover ? 'card has-cover' : 'card'} data-title={p.title} data-date={p.date} data-updated={p.updated ?? p.date}>
-          {p.cover && <a class="card-thumb" href={p.url}><img src={p.cover} alt={p.title} width="1280" height="670" loading="lazy" /></a>}
+          {p.cover && <a class="card-thumb" href={p.url}><img src={coverThumb(p.cover)} srcset={coverSrcset(p.cover)} sizes={CARD_SIZES} alt={p.title} width="1280" height="670" loading="lazy" decoding="async" /></a>}
           <div class="card-body">
             <div class="meta"><span class="badge">{categoryName(p.category)}</span><time>{formatDate(p.date)}</time></div>
             <h3><a href={p.url}>{p.title}</a></h3>

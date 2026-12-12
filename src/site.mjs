@@ -2,6 +2,8 @@ export const SITE = {
   name: 'ムームーセレクト',
   logoText: 'MUMU SELECT blog',
   description: 'AI活用・セキュリティ・株と資産管理の実践メモ',
+  // トップのmeta description用（検索結果でカード文に置き換わらないよう80字以上にする）
+  longDescription: '文系出身のITインフラエンジニアが、AI秘書Museの活用術、情報セキュリティ解説、株・資産管理の実践を記録するブログです。note連載の全文版を図付きで公開しています。',
   noteUrl: 'https://note.com/moomoo_select',
   membershipUrl: 'https://note.com/moomoo_select/membership',
   icon: '/images/profile-icon.png',
@@ -84,3 +86,14 @@ export const TAGS = [
 export function tagName(slug) {
   return TAGS.find((t) => t.slug === slug)?.name ?? slug;
 }
+
+// 一覧カード用サムネイル（640px版）。カバーは /images/<slug>/cover.jpg 形式が前提で、
+// 同じフォルダの cover-640.jpg を指す。記事ページのカバーとOGPは原寸のまま使う
+export function coverThumb(cover) {
+  return cover ? cover.replace(/cover\.jpg$/, 'cover-640.jpg') : cover;
+}
+export function coverSrcset(cover) {
+  return cover ? `${coverThumb(cover)} 640w, ${cover} 1280w` : undefined;
+}
+// カード画像の表示幅（.card-thumb はPC300px、スマホは横いっぱい）
+export const CARD_SIZES = '(max-width: 560px) calc(100vw - 72px), 300px';

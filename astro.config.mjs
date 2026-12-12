@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { readFileSync, readdirSync } from 'node:fs';
-import { categoryName } from './src/site.mjs';
+import { categoryName, coverThumb, coverSrcset } from './src/site.mjs';
 
 // 記事内リンクカード用に、全記事のfrontmatterを読み込む
 // 使い方（記事Markdown内）: <div class="link-card" data-slug="security-passkey"></div>
@@ -59,7 +59,7 @@ function buildLinkCard(slug) {
   return el('aside', { className: ['link-card'] }, [
     el('span', { className: ['link-card-label'] }, [text('🐾 あわせて読みたい')]),
     el('a', { className: ['link-card-main'], href: `/articles/${slug}/` }, [
-      ...(m.cover ? [el('img', { src: m.cover, alt: m.title, width: 1280, height: 670, loading: 'lazy', decoding: 'async' })] : []),
+      ...(m.cover ? [el('img', { src: coverThumb(m.cover), srcSet: coverSrcset(m.cover), sizes: '(max-width: 640px) 128px, 220px', alt: m.title, width: 1280, height: 670, loading: 'lazy', decoding: 'async' })] : []),
       el('span', { className: ['link-card-body'] }, body),
     ]),
   ]);

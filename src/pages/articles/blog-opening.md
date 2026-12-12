@@ -18,7 +18,7 @@ noteで記事を書き始めてから、ずっと考えていたことがあり�
 
 この記事では、noteとブログの二本立てを始めた理由と、<span class="hl-strong">無料でブログを作った構成・手順</span>を実体験ベースで紹介します。
 
-![ブログ「ムームーセレクト」のトップページ（PC版とスマホ版）](/images/blog-opening/fig6_capture.png)
+![ブログ「ムームーセレクト」のトップページ（PC版とスマホ版）](/images/blog-opening/fig6_capture.jpg)
 
 実際のブログはこちらから見られます：https://mumu-select.com
 
