@@ -99,8 +99,13 @@ faq:
 <li><span class="series-num">第3弾</span>　<a href="/articles/nisa-account/">NISA口座の開き方｜金融機関の選び方と開設の流れ</a></li>
 <li><span class="series-num">第4弾</span>　<a href="/articles/nisa-fund/">投資信託の選び方｜見るべき4つのポイント</a></li>
 <li class="series-current"><span class="series-num">第5弾</span>　オルカンとS&P500、日経平均・TOPIXの違い｜指数の中身と配分の考え方（この記事）</li>
+<li><span class="series-num">第6弾</span>　<a href="/articles/nisa-tsumitate/">積立投資の仕組み｜ドルコスト平均法と「続ける」ための考え方</a></li>
 </ul>
 </div>
+
+次回は、積立投資の仕組みとドルコスト平均法、「続ける」ための考え方を整理します。
+
+<div class="link-card" data-slug="nisa-tsumitate"></div>
 
 この記事は制度や商品の一般的な仕組みを紹介するものであり、個別の投資判断を推奨するものではありません。
 
