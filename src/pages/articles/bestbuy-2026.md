@@ -34,7 +34,7 @@ tags: [gadgets]
 
 まずは、今年の買い物をする前のデスクがこちらです。
 
-![今年の買い物をする前のデスク](/images/bestbuy-2026/photo_desk_overview.jpg)
+![今年の買い物をする前のデスク](/images/bestbuy-2026/photo_desk_before.jpg)
 
 ここから、少しずつ変わっていきました。
 
