@@ -1011,3 +1011,8 @@ nav.main-nav { margin-right: 0; }
   .search-toggle { width: 30px; height: 34px; }
   .profile-btn img { width: 30px; height: 30px; }
 }
+
+/* プロフィールアイコンの位置ずれ修正（2026-12-12）: PC用のtop/rightがスマホで再有効化されていた */
+@media (max-width: 980px) {
+  .profile-btn { top: auto; right: auto; }
+}
