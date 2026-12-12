@@ -136,6 +136,11 @@ const shareUrl = encodeURIComponent(pageUrl);
         ))}
       </section>
     )}
+    {frontmatter.category === 'stocks-assets' && (
+      <aside class="invest-disclaimer" aria-label="投資に関する免責事項">
+        <p>※この記事は投資助言ではなく、個人の検証記録・考え方の整理です。特定の銘柄や商品の購入を勧めるものではありません。投資の最終判断は自己責任でお願いします。</p>
+      </aside>
+    )}
     {myTags.length > 0 && (
       <p class="article-tags">
         <span class="article-tags-label">タグ</span>
