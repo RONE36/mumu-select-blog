@@ -3,7 +3,8 @@
   --surface: #ffffff;
   --text: #2b2620;
   --muted: #7a6f5f;
-  --accent: #b06a2c;
+  /* リンク等の文字色。背景 #fdfaf3 に対して約5.5:1、--accent-soft 上でも約4.6:1（WCAG AA 4.5:1以上） */
+  --accent: #97551d;
   --accent-soft: #f3e4cf;
   --border: #e7dcc8;
 }
@@ -756,4 +757,119 @@ nav.main-nav { margin-right: 0; }
 @media (prefers-reduced-motion: reduce) {
   .news-btn { transition: none; }
   .news-btn:hover { transform: none; }
+}
+
+/* 低優先改善（2026-12-12）: タップ領域44px目安・本文リンクの下線
+   見た目は変えず、疑似要素や透明なボタン面で当たり判定だけ広げる */
+
+/* 本文リンクは色だけに頼らず下線でも分かるようにする
+   （リンクカード・noteボタン・目次・シリーズ一覧・見出し内リンクは除く） */
+.article-body a:not(.link-card-main):not(.note-link-btn),
+.note-box a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.article-body .toc a,
+.article-body .series-box a,
+.article-body h2 a,
+.article-body h3 a,
+.article-body h4 a { text-decoration: none; }
+.article-body .toc a:hover,
+.article-body .series-box a:hover,
+.article-body h2 a:hover,
+.article-body h3 a:hover,
+.article-body h4 a:hover { text-decoration: underline; }
+
+/* カルーセルの矢印: 見た目42px（スマホ36px）のまま判定を44px以上に */
+.hub-arrow::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 999px;
+}
+@media (max-width: 760px) {
+  .hub-arrow::after { inset: -4px; }
+}
+
+/* カルーセルのドット: ボタン面44×44px、見た目のピル（28×8px）は疑似要素で中央に描く。
+   負マージンで従来のレイアウト高さを保つ（下側の重なりはパネルの余白内） */
+.hub-dots {
+  position: relative;
+  gap: 0;
+  margin-top: -6px;
+  margin-bottom: -22px;
+}
+.hub-dot {
+  position: relative;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+}
+.hub-dot::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28px;
+  height: 8px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: #e3d5c3;
+}
+.hub-dot:hover { background: transparent; }
+.hub-dot:hover::before { background: #d9c3a5; }
+.hub-dot.is-active { background: transparent; }
+.hub-dot.is-active::before { background: #8a4413; }
+.hub-dot:focus-visible {
+  outline: 2px solid #8a4413;
+  outline-offset: -6px;
+  border-radius: 999px;
+}
+
+/* カルーセルの一時停止／再開ボタン（ドット列の右端、判定44×44px・見た目は小さな円） */
+.hub-pause {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #8a4413;
+  font-size: 0.72rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hub-pause::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 999px;
+  background: #f3e4cf;
+  border: 1px solid #e3d5c3;
+  z-index: -1;
+}
+.hub-pause:hover::before { background: #ecd9ba; }
+.hub-pause .icon-play { display: none; }
+.hub-pause.is-paused .icon-play { display: block; }
+.hub-pause.is-paused .icon-pause { display: none; }
+.hub-pause:focus-visible {
+  outline: 2px solid #8a4413;
+  outline-offset: -6px;
+  border-radius: 999px;
+}
+
+/* お知らせベル: 見た目40pxのまま判定を44×44pxに */
+.news-btn::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 999px;
 }

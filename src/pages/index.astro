@@ -110,6 +110,10 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
               aria-current={i === 0 ? 'true' : undefined}
             ></button>
           ))}
+          <button type="button" class="hub-pause" aria-label="カルーセルの自動再生を一時停止" aria-pressed="false">
+            <svg class="icon-pause" width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><rect x="1" y="1" width="3" height="10" rx="1" fill="currentColor"/><rect x="7" y="1" width="3" height="10" rx="1" fill="currentColor"/></svg>
+            <svg class="icon-play" width="11" height="12" viewBox="0 0 11 12" aria-hidden="true"><path d="M2 1.2v9.6c0 .8.9 1.3 1.6.9l7-4.8c.6-.4.6-1.4 0-1.8l-7-4.8C2.9-.1 2 .4 2 1.2z" fill="currentColor"/></svg>
+          </button>
         </div>
       )}
     </section>
@@ -202,7 +206,17 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
       let index = 0;
       let timer = null;
-      let paused = false;
+      let transientPaused = false; // ホバー・フォーカス中の一時停止
+      let userPaused = false; // 一時停止ボタンによる停止
+      let userOverride = false; // 再開ボタンで明示的に再生したら reduced-motion より優先
+      const pauseBtn = panel.querySelector('.hub-pause');
+      const syncPauseBtn = () => {
+        if (!pauseBtn) return;
+        const stopped = userPaused || (reduced.matches && !userOverride);
+        pauseBtn.classList.toggle('is-paused', stopped);
+        pauseBtn.setAttribute('aria-pressed', String(stopped));
+        pauseBtn.setAttribute('aria-label', stopped ? 'カルーセルの自動再生を再開' : 'カルーセルの自動再生を一時停止');
+      };
 
       const show = (next) => {
         index = (next + slides.length) % slides.length;
@@ -241,7 +255,8 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
       };
       const start = () => {
         stop();
-        if (paused || reduced.matches || document.hidden) return;
+        if (userPaused || transientPaused || document.hidden) return;
+        if (reduced.matches && !userOverride) return;
         timer = setInterval(() => show(index + 1), 5000);
       };
       // 手動操作のあとは間隔をリセットして、すぐ切り替わらないようにする
@@ -250,20 +265,32 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
       panel.querySelector('.hub-prev')?.addEventListener('click', () => go(index - 1));
       panel.querySelector('.hub-next')?.addEventListener('click', () => go(index + 1));
       dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
+      pauseBtn?.addEventListener('click', () => {
+        if (userPaused || (reduced.matches && !userOverride)) {
+          userPaused = false;
+          userOverride = true;
+          transientPaused = false;
+          start();
+        } else {
+          userPaused = true;
+          stop();
+        }
+        syncPauseBtn();
+      });
 
       // ホバー・フォーカス中は一時停止
       panel.addEventListener('pointerenter', (e) => {
-        if (e.pointerType === 'mouse') { paused = true; stop(); }
+        if (e.pointerType === 'mouse') { transientPaused = true; stop(); }
       });
       panel.addEventListener('pointerleave', (e) => {
-        if (e.pointerType === 'mouse') { paused = false; start(); }
+        if (e.pointerType === 'mouse') { transientPaused = false; start(); }
       });
-      panel.addEventListener('focusin', () => { paused = true; stop(); });
+      panel.addEventListener('focusin', () => { transientPaused = true; stop(); });
       panel.addEventListener('focusout', (e) => {
-        if (!panel.contains(e.relatedTarget)) { paused = false; start(); }
+        if (!panel.contains(e.relatedTarget)) { transientPaused = false; start(); }
       });
       document.addEventListener('visibilitychange', start);
-      reduced.addEventListener?.('change', start);
+      reduced.addEventListener?.('change', () => { syncPauseBtn(); start(); });
 
       // スマホのスワイプ（横方向に40px以上で切替、タップ遷移とは区別）
       let touchX = null;
@@ -290,6 +317,7 @@ const categoryCounts = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.f
         if (swiped) { e.preventDefault(); swiped = false; }
       }, true);
 
+      syncPauseBtn();
       start();
     })();
   </script>
