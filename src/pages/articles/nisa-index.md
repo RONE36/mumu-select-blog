@@ -107,6 +107,4 @@ faq:
 
 <div class="link-card" data-slug="nisa-tsumitate"></div>
 
-この記事は制度や商品の一般的な仕組みを紹介するものであり、個別の投資判断を推奨するものではありません。
-
 note版はこちら: https://note.com/moomoo_select/n/ned0777bef69f （要約版とメンバー限定記事はnoteで公開しています）
