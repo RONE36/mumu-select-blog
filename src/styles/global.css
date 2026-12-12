@@ -1004,3 +1004,10 @@ nav.main-nav { margin-right: 0; }
   .profile-btn img { width: 32px; height: 32px; }
   .site-search.open { flex: 1 0 100%; order: 4; }
 }
+
+@media (max-width: 640px) {
+  .site-title { font-size: 0.8rem; letter-spacing: 0.02em; }
+  .news-btn { margin-right: 0; width: 34px; height: 34px; }
+  .search-toggle { width: 30px; height: 34px; }
+  .profile-btn img { width: 30px; height: 30px; }
+}
