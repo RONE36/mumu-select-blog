@@ -102,7 +102,7 @@ main:has(.with-sidebar) { max-width: 1412px; }
 }
 .site-title { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.14em; color: var(--text); white-space: nowrap; }
 .site-tagline { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
-nav.main-nav { display: flex; gap: 20px; font-size: 0.95rem; flex: 0 1 auto; justify-content: flex-end; margin-left: 0; margin-right: 72px; }
+nav.main-nav { display: flex; gap: 20px; font-size: 0.95rem; flex: 0 1 auto; justify-content: flex-end; margin-left: 0; margin-right: 0; }
 nav.main-nav a { color: var(--text); white-space: nowrap; }
 
 main { padding-top: 32px; padding-bottom: 48px; }
@@ -229,22 +229,65 @@ img { max-width: 100%; height: auto; }
   .site-tagline { display: none; }
 }
 @media (max-width: 760px) {
-  .site-header .inner { flex-wrap: nowrap; gap: 6px 10px; padding: 10px 12px; align-items: center; }
-  .menu-btn { display: block; background: none; border: none; color: #f4efeb; font-size: 1.35rem; line-height: 1; cursor: pointer; padding: 6px 8px; }
-  .site-title { font-size: 1.02rem; white-space: nowrap; }
-  .site-tagline { display: none; }
-  nav.main-nav { display: none; }
-  .profile-btn { position: static; transform: none; margin-left: auto; }
-  .profile-btn img { width: 36px; height: 36px; }
   .with-sidebar { flex-direction: column; }
   .sidebar { display: none; }
   h2.section { scroll-margin-top: 84px; }
 }
 
 @media (max-width: 760px) {
-  .site-search { max-width: none; margin: 0; min-width: 0; }
   .site-search input { font-size: 16px; padding: 7px 10px 7px 32px; }
-  .search-results { position: fixed; left: 12px; right: 12px; top: 64px; }
+}
+
+/* お知らせベルボタン（ヘッダー。未読時は右上に赤バッジ） */
+.news-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-right: 64px;
+  color: #f4efeb;
+  border-radius: 999px;
+  flex: 0 0 auto;
+  /* ガラス風の円形ボタン（ヘッダー背景の上に浮くイメージ） */
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -6px 12px rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px) saturate(1.4);
+  -webkit-backdrop-filter: blur(8px) saturate(1.4);
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.news-btn:hover {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.14));
+  transform: translateY(-1px);
+  box-shadow:
+    0 7px 18px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -6px 12px rgba(255, 255, 255, 0.08);
+  text-decoration: none;
+}
+.news-btn:active { transform: translateY(0); }
+.news-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 2px; }
+.news-btn svg { width: 22px; height: 22px; }
+.news-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e03131;
+  border: 2px solid #4d3e37;
+  display: none;
+}
+.news-btn.has-unread .news-badge { display: block; }
+@media (max-width: 1799px) {
+  .news-btn { order: 3; }
 }
 
 /* 検索窓は、横幅が足りない画面ではヘッダー2段目の中央へ回す（細く潰れないように） */
@@ -264,15 +307,22 @@ img { max-width: 100%; height: auto; }
   .menu-btn { display: block; background: none; border: none; color: #f4efeb; font-size: 1.35rem; line-height: 1; cursor: pointer; padding: 6px 8px; }
   .site-title { font-size: 1.08rem; }
   nav.main-nav { display: none; }
-  .search-toggle { display: flex; align-items: center; justify-content: center; order: 1; margin-left: auto; width: 40px; height: 40px; background: none; border: none; color: #f4efeb; cursor: pointer; padding: 0; }
+  .news-btn { order: 1; margin-left: auto; margin-right: 0; }
+  .search-toggle { display: flex; align-items: center; justify-content: center; position: relative; order: 2; margin-left: 0; width: 40px; height: 40px; background: none; border: none; color: #f4efeb; cursor: pointer; padding: 0; }
   .search-toggle svg { width: 21px; height: 21px; }
-  .profile-btn { position: static; transform: none; order: 2; margin-left: 4px; }
+  /* position:relative はタップ判定の疑似要素用。PC用の top/right が漏れないよう必ずリセットする */
+  .profile-btn { position: relative; top: auto; right: auto; transform: none; order: 3; margin-left: 4px; }
   .profile-btn img { width: 40px; height: 40px; }
   .site-search { display: none; order: 4; flex: 1 0 100%; width: 100%; max-width: none; min-width: 0; }
   .site-search.open { display: flex; align-items: center; gap: 10px; }
   .site-search.open input { flex: 1; min-width: 0; }
   .search-close { display: block; flex: 0 0 auto; background: none; border: none; color: #f4efeb; font-size: 0.95rem; padding: 6px 2px; cursor: pointer; white-space: nowrap; }
   .search-results { position: absolute; left: 0; right: 0; top: calc(100% + 8px); }
+  /* ヘッダーのボタン類: 見た目のサイズは変えず、疑似要素で判定を広げる */
+  .menu-btn { position: relative; }
+  .menu-btn::after { content: ''; position: absolute; inset: -6px -4px; }
+  .search-toggle::after { content: ''; position: absolute; inset: -2px; border-radius: 999px; }
+  .profile-btn::after { content: ''; position: absolute; inset: -2px; border-radius: 10px; }
   h2.section, .article-body h2 { scroll-margin-top: 88px; }
 }
 @media (max-width: 760px) {
@@ -431,11 +481,9 @@ img { max-width: 100%; height: auto; }
 .series-box .series-current { color: var(--muted); }
 
 /* ヘッダーの動物線画（鳥獣戯画風。PCの大きな画面だけ） */
-.header-animals { flex: 0 1 384px; width: 384px; min-width: 0; height: auto; max-height: 48px; object-fit: contain; object-position: left center; opacity: 0.92; }
+.header-animals { margin: 0 auto; flex: 0 1 384px; width: 384px; min-width: 0; height: auto; max-height: 48px; object-fit: contain; object-position: left center; opacity: 0.92; }
 @media (max-width: 1500px) { .header-animals { flex-basis: 288px; width: 288px; } }
 @media (max-width: 1180px) { .header-animals { display: none; } }
-/* 動物線画はロゴと検索窓（狭い画面ではナビ）の中央に置く */
-.header-animals { margin: 0 auto; }
 @media (min-width: 1800px) { .site-search { margin-left: 0; } }
 
 /* 記事末尾の追伸CTA */
@@ -676,43 +724,6 @@ img { max-width: 100%; height: auto; }
   transform-origin: left center;
 }
 
-/* お知らせベルボタン（ヘッダー。未読時は右上に赤バッジ） */
-nav.main-nav { margin-right: 0; }
-.news-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  margin-right: 64px;
-  color: #f4efeb;
-  border-radius: 999px;
-  flex: 0 0 auto;
-}
-.news-btn:hover { background: rgba(244, 239, 235, 0.14); text-decoration: none; }
-.news-btn svg { width: 22px; height: 22px; }
-.news-badge {
-  position: absolute;
-  top: 5px;
-  right: 5px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #e03131;
-  border: 2px solid #4d3e37;
-  display: none;
-}
-.news-btn.has-unread .news-badge { display: block; }
-@media (max-width: 1799px) {
-  .news-btn { order: 3; }
-}
-@media (max-width: 980px) {
-  .news-btn { order: 1; margin-left: auto; margin-right: 0; }
-  .search-toggle { order: 2; margin-left: 0; }
-  .profile-btn { order: 3; }
-}
-
 /* PC左サイドバーの独立スクロール（マウスを置いたらその場でホイール操作できる） */
 .side-nav {
   max-height: calc(100dvh - 104px - 24px);
@@ -731,32 +742,6 @@ nav.main-nav { margin-right: 0; }
   .side-nav { max-height: calc(100dvh - 128px - 24px); }
 }
 
-/* お知らせベル：ガラス風の円形ボタン（ヘッダー背景の上に浮くイメージ） */
-.news-btn {
-  width: 40px;
-  height: 40px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow:
-    0 4px 14px rgba(0, 0, 0, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -6px 12px rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(8px) saturate(1.4);
-  -webkit-backdrop-filter: blur(8px) saturate(1.4);
-  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-.news-btn:hover {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.14));
-  transform: translateY(-1px);
-  box-shadow:
-    0 7px 18px rgba(0, 0, 0, 0.32),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    inset 0 -6px 12px rgba(255, 255, 255, 0.08);
-  text-decoration: none;
-}
-.news-btn:active { transform: translateY(0); }
-.news-btn:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.7); outline-offset: 2px; }
-.news-badge { top: 2px; right: 2px; z-index: 1; }
 @media (prefers-reduced-motion: reduce) {
   .news-btn { transition: none; }
   .news-btn:hover { transform: none; }
@@ -889,15 +874,6 @@ nav.main-nav { margin-right: 0; }
 @media (max-width: 980px) {
   h2.section, .article-body h2, .article-body h3, #first { scroll-margin-top: 76px; }
 }
-@media (max-width: 640px) {
-  .site-header .inner { gap: 6px 4px; padding: 10px; }
-  .menu-btn { padding: 6px 4px; }
-  .site-title { font-size: 0.95rem; letter-spacing: 0.06em; }
-  .profile-btn { margin-left: 0; }
-}
-@media (max-width: 360px) {
-  .site-title { font-size: 0.85rem; letter-spacing: 0.03em; }
-}
 
 /* スマホ版の中優先修正（2026-12-12）: カード・ヒーロー・タイトル・目次・タップ領域など
    PC表示は変えず、スマホ幅（主に760px以下）に限定して適用する */
@@ -910,17 +886,6 @@ nav.main-nav { margin-right: 0; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-
-@media (max-width: 980px) {
-  /* ヘッダーのボタン類: 見た目のサイズは変えず、疑似要素で判定を44px以上に広げる
-     （実寸を広げるとヘッダーが2段に折り返すため） */
-  .menu-btn { position: relative; }
-  .menu-btn::after { content: ''; position: absolute; inset: -6px -4px; }
-  .search-toggle { position: relative; }
-  .search-toggle::after { content: ''; position: absolute; inset: -2px; border-radius: 999px; }
-  .profile-btn { position: relative; }
-  .profile-btn::after { content: ''; position: absolute; inset: -2px; border-radius: 10px; }
 }
 
 @media (max-width: 760px) {
@@ -984,35 +949,16 @@ nav.main-nav { margin-right: 0; }
   }
 }
 
-/* スマホヘッダー崩れ修正（2026-12-12）: 折り返し禁止＋各要素を縮小可能に */
+/* スマホ専用ヘッダー（640px以下）: 1段に収める最終値。
+   検索を開いたときだけ検索窓が2段目に全幅で回る */
 @media (max-width: 640px) {
-  .site-header .inner { flex-wrap: nowrap; }
-  .site-title { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .site-header .inner { flex-wrap: wrap; gap: 6px 3px; padding: 10px; }
+  .site-title { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.8rem; letter-spacing: 0.02em; }
   .menu-btn, .news-btn, .search-toggle, .profile-btn { flex: 0 0 auto; }
-  .news-btn { width: 40px; height: 40px; }
-  .search-toggle { width: 36px; height: 40px; }
-  .profile-btn img { width: 36px; height: 36px; }
-}
-
-/* 検索を開いたときは検索窓だけ2段目へ（2026-12-12） */
-@media (max-width: 640px) {
-  .site-header .inner { flex-wrap: wrap; gap: 6px 3px; }
-  .site-title { font-size: 0.88rem; letter-spacing: 0.04em; }
   .menu-btn { padding: 6px 2px; }
-  .news-btn { width: 36px; height: 36px; }
-  .search-toggle { width: 32px; height: 36px; }
-  .profile-btn img { width: 32px; height: 32px; }
-  .site-search.open { flex: 1 0 100%; order: 4; }
-}
-
-@media (max-width: 640px) {
-  .site-title { font-size: 0.8rem; letter-spacing: 0.02em; }
   .news-btn { margin-right: 0; width: 34px; height: 34px; }
   .search-toggle { width: 30px; height: 34px; }
+  .profile-btn { margin-left: 0; }
   .profile-btn img { width: 30px; height: 30px; }
-}
-
-/* プロフィールアイコンの位置ずれ修正（2026-12-12）: PC用のtop/rightがスマホで再有効化されていた */
-@media (max-width: 980px) {
-  .profile-btn { top: auto; right: auto; }
+  .site-search.open { flex: 1 0 100%; order: 4; }
 }
