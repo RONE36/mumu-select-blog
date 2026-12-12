@@ -7,6 +7,9 @@ export const SITE = {
   noteUrl: 'https://note.com/moomoo_select',
   membershipUrl: 'https://note.com/moomoo_select/membership',
   icon: '/images/profile-icon.png',
+  // カバーなしページ（トップ・カテゴリ・固定ページ等）用の専用OGP画像（1280×670）
+  ogImage: '/images/og-default.jpg',
+  themeColor: '#4d3e37',
   lineStampsUrl: 'https://store.line.me/stickershop/author/6860372/ja',
   disclaimer: '当ブログは個人が運営するもので、特定の企業・団体とは関係ありません',
 };
@@ -37,14 +40,35 @@ export function authorPersonLd(base) {
 }
 
 export const CATEGORIES = [
-  { slug: 'muse-tips', name: 'Muse活用術', description: 'AI秘書Museと分担して進める、副業と日常の仕組みづくり。' },
-  { slug: 'security', name: '情報セキュリティ解説', description: 'ニュースで見かけるセキュリティの話題を、仕組みから分かりやすく。' },
-  { slug: 'stocks-assets', name: '株・資産管理', description: '株のチェックや資産管理を、ルールを決めて続ける実践メモ。' },
-  { slug: 'others', name: 'その他', description: '買ってよかったものなど、暮らしの記録をまとめます。' },
+  {
+    slug: 'muse-tips',
+    name: 'Muse活用術',
+    description: 'AI秘書Museと分担して進める、副業と日常の仕組みづくり。',
+    intro: 'AIエージェント「Muse」への頼み方、記憶や定期実行の活かし方、資格勉強や転職、ブログ運営への応用まで、実際に毎日使っている形をそのまま記録しています。初めての方は、まとめ記事から読むのがおすすめです。',
+  },
+  {
+    slug: 'security',
+    name: '情報セキュリティ解説',
+    description: 'ニュースで見かけるセキュリティの話題を、仕組みから分かりやすく。',
+    intro: 'フィッシングやサポート詐欺、アカウント乗っ取り、ランサムウェアなど、身近な手口の仕組みと見分け方を解説しています。専門用語はできるだけ噛み砕き、今日からできる対策とセットで紹介します。',
+  },
+  {
+    slug: 'stocks-assets',
+    name: '株・資産管理',
+    description: '株のチェックや資産管理を、ルールを決めて続ける実践メモ。',
+    intro: 'チャートや決算の読み方、利確・損切りラインの決め方、NISAやiDeCoの仕組みまで、特定の銘柄をすすめるのではなく「ルールを決めて検証する」視点でまとめています。初心者の方にも読み進めやすい順番を意識しています。',
+  },
+  {
+    slug: 'others',
+    name: 'その他',
+    description: '買ってよかったものなど、暮らしの記録をまとめます。',
+    intro: '自己紹介や愛犬むぎのこと、買ってよかったものなど、カテゴリに収まらない暮らしの記録です。ブログを書いている人のことが分かる記事を置いています。',
+  },
 ];
 
-// ピックアップ: noteのスキ数Top3（2026-12-09 23:58時点の集計で選定。同数4件が2つあり、新しい方を採用）
-export const PICKUP_SLUGS = ['self-intro', 'bestbuy-2026', 'stock-management-ai'];
+// ピックアップ: noteマネー掲載実績のある株記事3本（株管理・チャート・決算。2026-12-12更新）
+// 自己紹介はトップ「初めての方へ」と重複するため外した
+export const PICKUP_SLUGS = ['stock-management-ai', 'stock-chart', 'stock-earnings'];
 
 export function formatDate(value) {
   const d = value instanceof Date ? value : new Date(value);

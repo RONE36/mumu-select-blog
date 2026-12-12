@@ -25,7 +25,7 @@ const breadcrumbLd = {
 };
 ---
 
-<BaseLayout title={categoryName(category)} description={cat?.description} jsonLd={breadcrumbLd}>
+<BaseLayout title={categoryName(category)} description={cat ? `${cat.description}${cat.intro}` : undefined} jsonLd={breadcrumbLd}>
   <nav class="breadcrumb" aria-label="パンくずリスト">
     <ol>
       <li><a href="/">ホーム</a></li>
@@ -35,6 +35,7 @@ const breadcrumbLd = {
   <h1>{categoryName(category)}</h1>
   <div class="category-intro">
     <p>{cat?.description}</p>
+    {cat?.intro && <p>{cat.intro}</p>}
     {hubs.length > 0 && (
       <p class="category-intro-hub">🐾 初めての方は、まとめ記事<a href={hubs[0].url}>「{hubs[0].title}」</a>から読むのがおすすめです。</p>
     )}

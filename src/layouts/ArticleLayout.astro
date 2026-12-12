@@ -90,7 +90,16 @@ const shareText = encodeURIComponent(`${frontmatter.title} | ${SITE.name}`);
 const shareUrl = encodeURIComponent(pageUrl);
 ---
 
-<BaseLayout title={frontmatter.title} description={frontmatter.description} image={frontmatter.cover} ogType="article" jsonLd={[articleLd, breadcrumbLd, ...(faqLd ? [faqLd] : [])]}>
+<BaseLayout
+  title={frontmatter.title}
+  description={frontmatter.description}
+  image={frontmatter.cover}
+  imageAlt={frontmatter.title}
+  ogType="article"
+  publishedTime={new Date(frontmatter.date).toISOString()}
+  modifiedTime={new Date(frontmatter.updated ?? frontmatter.date).toISOString()}
+  jsonLd={[articleLd, breadcrumbLd, ...(faqLd ? [faqLd] : [])]}
+>
   <div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" id="reading-progress-bar"></div></div>
   <article>
     <nav class="breadcrumb" aria-label="パンくずリスト">

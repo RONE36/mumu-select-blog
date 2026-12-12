@@ -31,6 +31,9 @@ const breadcrumbLd = {
     </ol>
   </nav>
   <h1>#{tagName(tag)}</h1>
+  <div class="category-intro">
+    <p>「{tagName(tag)}」に関する記事を、カテゴリをまたいでまとめています。気になる記事から読んでみてください。</p>
+  </div>
   <p class="page-count">全{posts.length}記事</p>
   {posts.length === 0 ? (
     <p>このタグの記事はまだありません。</p>

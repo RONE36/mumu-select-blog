@@ -1,0 +1,22 @@
+# Cloudflare Pages 用ヘッダー設定
+# 全ページ共通の基本的なセキュリティヘッダー
+# （CSPはインラインスクリプト・お問い合わせフォーム埋め込み・アクセス解析を壊さないよう入れていない）
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# ハッシュ付きのビルド成果物（CSS等）は内容が変わればURLも変わるため長期キャッシュ可
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 画像は長期キャッシュ。ただしカバー等は同名上書きで差し替える運用のため
+# immutableにはせず、30日＋再検証猶予にとどめる
+/images/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+# マニフェストは1日キャッシュ
+/manifest.webmanifest
+  Cache-Control: public, max-age=86400

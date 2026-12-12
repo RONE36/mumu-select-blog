@@ -1,8 +1,10 @@
 ---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { SITE, CATEGORIES, authorPersonLd } from '../site.mjs';
 import '../styles/global.css';
 
-const { title, description, image, ogType, jsonLd, noindex } = Astro.props;
+const { title, description, image, imageAlt, ogType, jsonLd, noindex, publishedTime, modifiedTime } = Astro.props;
 const websiteLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
@@ -16,7 +18,33 @@ const websiteLd = {
 const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}｜${SITE.description}`;
 const pageDescription = description ?? SITE.longDescription;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL(image ?? SITE.icon, Astro.site).href;
+const ogImagePath = image ?? SITE.ogImage;
+const ogImage = new URL(ogImagePath, Astro.site).href;
+const ogImageAlt = imageAlt ?? (image ? pageTitle : `${SITE.name}｜${SITE.description}`);
+// OGP画像の実寸をローカルのpublic配下から読む（カバーごとに寸法が少し違うため）
+function imageSize(publicPath) {
+  try {
+    const buf = readFileSync(join(process.cwd(), 'public', publicPath));
+    // PNG: IHDRに幅・高さがビッグエンディアンで入っている
+    if (buf.length > 24 && buf.toString('ascii', 1, 4) === 'PNG') {
+      return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+    }
+    // JPEG: SOFマーカー（0xC0〜0xCF、ただしC4/C8/CCを除く）に高さ・幅が入っている
+    if (buf.length > 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+      let i = 2;
+      while (i + 9 < buf.length) {
+        if (buf[i] !== 0xff) { i += 1; continue; }
+        const marker = buf[i + 1];
+        if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+          return { width: buf.readUInt16BE(i + 7), height: buf.readUInt16BE(i + 5) };
+        }
+        i += 2 + buf.readUInt16BE(i + 2);
+      }
+    }
+  } catch { /* 読めなければ既定値にフォールバック */ }
+  return { width: 1280, height: 670 };
+}
+const ogImageSize = imageSize(ogImagePath);
 const ogKind = ogType ?? 'website';
 // お知らせ（info）の最新記事。ベルバッジの未読判定はslug単位で行う
 // （日付も併せて埋め込むのは、旧・日付単位の既読記録からの移行用）
@@ -37,6 +65,7 @@ const latestNewsDate = latestNews?.date ?? '';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={SITE.themeColor} />
     <meta name="description" content={pageDescription} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={pageUrl} />
@@ -45,16 +74,24 @@ const latestNewsDate = latestNews?.date ?? '';
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:type" content={ogKind} />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content={String(ogImageSize.width)} />
+    <meta property="og:image:height" content={String(ogImageSize.height)} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="ja_JP" />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <title>{pageTitle}</title>
   </head>
   <body>
@@ -333,6 +370,8 @@ const latestNewsDate = latestNews?.date ?? '';
           <a href="/tags/">タグ一覧</a>
           <a href="/about/">プロフィール</a>
           <a href="/news/">お知らせ</a>
+          <a href="/policy/">運営方針</a>
+          <a href="/contact/">お問い合わせ</a>
           <a href="/privacy/">プライバシーポリシー</a>
           <a href={SITE.noteUrl} target="_blank" rel="noopener">note</a>
           <a href="/rss.xml">RSS</a>
