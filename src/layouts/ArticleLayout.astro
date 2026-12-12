@@ -275,11 +275,14 @@ const shareUrl = encodeURIComponent(pageUrl);
         const toggle = document.createElement('button');
         toggle.type = 'button';
         toggle.className = 'toc-toggle';
-        toggle.textContent = '閉じる';
-        toggle.setAttribute('aria-expanded', 'true');
+        // スマホでは目次が長く本文開始が下がるため、初期状態は閉じておく
+        const startClosed = window.matchMedia('(max-width: 760px)').matches;
+        toggle.textContent = startClosed ? '開く' : '閉じる';
+        toggle.setAttribute('aria-expanded', String(!startClosed));
         head.appendChild(title);
         head.appendChild(toggle);
         const list = document.createElement('ol');
+        list.hidden = startClosed;
         let n = 0;
         let section = 0;
         heads.forEach((h) => {

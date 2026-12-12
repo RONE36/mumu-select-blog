@@ -898,3 +898,88 @@ nav.main-nav { margin-right: 0; }
 @media (max-width: 360px) {
   .site-title { font-size: 0.85rem; letter-spacing: 0.03em; }
 }
+
+/* スマホ版の中優先修正（2026-12-12）: カード・ヒーロー・タイトル・目次・タップ領域など
+   PC表示は変えず、スマホ幅（主に760px以下）に限定して適用する */
+
+/* Topボタン: ホームインジケータに被らないようsafe-area分を加算し、判定を44px以上に
+   （PCではsafe-areaは0なので見た目はほぼそのまま） */
+#to-top {
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 980px) {
+  /* ヘッダーのボタン類: 見た目のサイズは変えず、疑似要素で判定を44px以上に広げる
+     （実寸を広げるとヘッダーが2段に折り返すため） */
+  .menu-btn { position: relative; }
+  .menu-btn::after { content: ''; position: absolute; inset: -6px -4px; }
+  .search-toggle { position: relative; }
+  .search-toggle::after { content: ''; position: absolute; inset: -2px; border-radius: 999px; }
+  .profile-btn { position: relative; }
+  .profile-btn::after { content: ''; position: absolute; inset: -2px; border-radius: 10px; }
+}
+
+@media (max-width: 760px) {
+  /* トップのヒーロー: 余白を詰めて新着記事までの距離を縮める */
+  .hero { padding: 18px; }
+
+  /* 記事タイトル: 既定32px・行間1.8は大きすぎるためスマホでは控えめに */
+  main > article > h1 { font-size: 1.45rem; line-height: 1.5; }
+
+  /* 目次: 各行のタップ判定を広げる（初期状態を閉じるのはArticleLayout側のJS） */
+  .toc li { margin: 0; }
+  .article-body .toc a { display: inline-block; padding: 10px 4px; line-height: 1.5; }
+  .toc-toggle { min-height: 44px; padding: 10px 16px; display: inline-flex; align-items: center; }
+
+  /* チップ・ボタン類の判定を44px以上に */
+  .tag-chip, .search-chip, .share-btn, .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .share-btn[hidden] { display: none; }
+
+  /* 並び替えセレクト: 判定44px＋16pxでiOSの自動ズームを防ぐ */
+  .sort-select { min-height: 44px; font-size: 16px; }
+
+  /* 著者ボックス: アイコンを小さくして本文幅を確保する */
+  .author-icon { width: 56px; height: 56px; }
+}
+
+@media (max-width: 640px) {
+  /* 4列以上の表は横スクロールできることが分かるよう、案内行を付ける
+     （stickyで左端に留まるので、スクロール中も見える） */
+  .article-body .table-wrap:has(> table th:nth-child(4)) {
+    box-shadow: inset -16px 0 12px -10px rgba(138, 68, 19, 0.35);
+  }
+  .article-body .table-wrap:has(> table th:nth-child(4))::before {
+    content: '↔ 横にスクロールできます';
+    display: block;
+    position: sticky;
+    left: 0;
+    width: max-content;
+    padding: 6px 12px;
+    background: #f9efe0;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 560px) {
+  /* カード一覧: 説明文を2行で省略して縦の長さを抑える（横並び化はしない） */
+  .card p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+}
