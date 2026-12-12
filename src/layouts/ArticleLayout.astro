@@ -160,6 +160,7 @@ const shareUrl = encodeURIComponent(pageUrl);
       <div class="share-btns">
         <button class="share-btn" id="native-share" type="button" data-title={frontmatter.title} data-url={pageUrl} hidden>共有する</button>
         <a class="share-btn" href={`https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`} target="_blank" rel="noopener">Xでシェア</a>
+        <a class="share-btn" href={`https://bsky.app/intent/compose?text=${shareText}%20${shareUrl}`} target="_blank" rel="noopener">Blueskyでシェア</a>
         <a class="share-btn" href={`https://social-plugins.line.me/lineit/share?url=${shareUrl}`} target="_blank" rel="noopener">LINEで送る</a>
         <button class="share-btn" id="copy-link" type="button" data-url={pageUrl}>リンクをコピー</button>
       </div>
