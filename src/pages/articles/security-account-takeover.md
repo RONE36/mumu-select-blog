@@ -4,7 +4,7 @@ title: そのログイン、乗っ取られていませんか｜アカウント�
 date: 2026-12-03
 category: security
 description: 証券口座やLINE・SNSのアカウント乗っ取りについて、2025年の急増データ、3つの入口、共通の予防策5つ、サービス別のサインと対処を整理します。
-cover: /images/security-account-takeover/cover.jpg
+cover: /images/security-account-takeover/cover_v2.jpg
 tags: [account-security, password, scam]
 faq:
   - q: "アカウント乗っ取りは、どのような入口から起きますか？"

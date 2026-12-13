@@ -4,7 +4,7 @@ title: 油そばって実はラーメンよりカロリー・塩分低いんで�
 date: 2026-12-13
 category: others
 description: 油そばのカロリーはラーメンの約3分の2、塩分は約半分という話を裏取りします。ジャンル別カロリー比較と、低い理由、注意点を整理します。
-cover: /images/aburasoba/cover.jpg
+cover: /images/aburasoba/cover_v2.jpg
 tags: [extra, beginner]
 faq:
   - q: "油そばのカロリーは、ラーメンの約3分の2なのですか？"

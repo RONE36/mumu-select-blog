@@ -4,7 +4,7 @@ title: 知っておきたい株用語｜買い方・チャート・出口の判�
 date: 2026-12-10
 category: stocks-assets
 description: 株の注文・チャート・企業の値段・出口の判断で実際に使う29語を、図付きで解説します。辞書的な網羅ではなく、何を見るときにどう使う言葉かに絞ってまとめます。
-cover: /images/stock-terms/cover.jpg
+cover: /images/stock-terms/cover_v2.jpg
 tags: [stocks, odd-lot, risk-management, beginner]
 faq:
   - q: "指値と成行の違いは何ですか？"

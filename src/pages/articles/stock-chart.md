@@ -4,7 +4,7 @@ title: チャートの見方、順番が大事｜週足・日足で読む私の�
 date: 2026-12-10
 category: stocks-assets
 description: チャートは指標の知識より「見る順番」で差がつきます。期間（週足→日足）→トレンド→高値・安値→ローソク足→出来高→指標という、私の毎日のチェック手順を架空の例で紹介します。
-cover: /images/stock-chart/cover.jpg
+cover: /images/stock-chart/cover_v2.jpg
 tags: [stocks, risk-management, beginner]
 faq:
   - q: "チャートはどの順番で見ればいいですか？"

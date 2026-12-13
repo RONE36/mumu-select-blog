@@ -4,7 +4,7 @@ title: 突然のウイルス警告、電話しないで｜サポート詐欺の�
 date: 2026-12-02
 category: security
 description: 突然表示される偽のウイルス警告（サポート詐欺）の手口と見分け方、正しい画面の閉じ方、電話してしまったときの対処を整理します。
-cover: /images/security-support-scam/cover.jpg
+cover: /images/security-support-scam/cover_v2.jpg
 tags: [scam, malware]
 faq:
   - q: "「ウイルスに感染しました」という警告が表示されたら、感染しているのですか？"

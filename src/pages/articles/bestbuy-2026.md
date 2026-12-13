@@ -6,6 +6,17 @@ category: others
 description: 2026年に買ってよかったものを6点紹介します。マウスやキーボード、iPadとスタンド、ヘアケアまで、毎日使うものの小さな不満を潰した買い物をまとめます。
 cover: /images/bestbuy-2026/cover.jpg
 tags: [gadgets]
+faq:
+  - q: "2026年に買ってよかったものは、どんな基準で選ばれていますか？"
+    a: "テーマは「毎日使うものの、小さな不満を1つずつ潰す」ことです。自費で購入して実際に使い続けている6点に、キーボードの付属アイテム1点をあわせて紹介しています。"
+  - q: "Logicool M575Sは、トラックボールマウス初心者でも使いやすいですか？"
+    a: "私にとって初めてのトラックボールマウスで、最初は親指だけで操作する感覚に違和感がありましたが、2〜3日で慣れました。長時間のデスクワークでも腕が疲れにくくなった一方、ボールの下の溝にほこりやごみがたまるため、定期的な掃除が必要です。"
+  - q: "紹介されている2台のキーボードは、どう使い分けていますか？"
+    a: "Lofree Flow Lite 84は軽いため持ち運び用にUS配列を使い、Keychron K2 Maxスペシャルエディションは重量があって安定する日本語配列モデルを在宅のデスク専用に使っています。LofreeにはJIS配列専用モデルの「Flow Lite JIS」もあります。"
+  - q: "iPad 11インチ（A16）とタブレットスタンドは、どんな使い方に向いていますか？"
+    a: "iPadは動画視聴・メモ・調べもの用に選び、画面サイズと重さがちょうどよいと感じています。重たいゲームや動画編集には上位モデルがおすすめです。Mumayのタブレットスタンドはねじで角度や高さを固定でき、ベッドで動画を見るのに便利ですが、見た目がごつく、固定部品も大きめです。"
+  - q: "plus eau（プリュスオー）シリーズは、どのように使っていますか？"
+    a: "シャンプー（メロウ）、トリートメント（スムース）、ハイドロミルク、メロウオイルの4点を併用しています。パーマと癖のある髪でも、うるおいや指どおりのなめらかさを感じられたため、そうした点を重視する人には試す価値があると紹介しています。"
 ---
 
 この記事は、noteで公開した記事のブログ正本版です。
@@ -42,7 +53,7 @@ tags: [gadgets]
 
 ### 1. Logicool M575S トラックボールマウス
 
-![Logicool M575S トラックボールマウス](/images/bestbuy-2026/fig_m575_square.jpg)
+![Logicool M575S トラックボールマウス](/images/bestbuy-2026/fig_m575_square_v2.jpg)
 
 **腕を動かさないって、こんなに楽だったのか**
 
@@ -71,7 +82,7 @@ tags: [gadgets]
 
 ### 2. Lofree Flow Lite 84 キーボード
 
-![Lofree Flow Lite 84 キーボード](/images/bestbuy-2026/fig_flowlite.jpg)
+![Lofree Flow Lite 84 キーボード](/images/bestbuy-2026/fig_flowlite_v2.jpg)
 
 **軽くて静かで、打っていて気持ちいい**
 
@@ -100,9 +111,9 @@ tags: [gadgets]
 
 ### 3. Keychron K2 Max スペシャルエディション
 
-![Keychron K2 Max（上面）](/images/bestbuy-2026/fig_k2max_top.jpg)
+![Keychron K2 Max（上面）](/images/bestbuy-2026/fig_k2max_top_v2.jpg)
 
-![Keychron K2 Max（側面）](/images/bestbuy-2026/fig_k2max_angle_clean.jpg)
+![Keychron K2 Max（側面）](/images/bestbuy-2026/fig_k2max_angle_clean_v2.jpg)
 
 **木目調のサイドと、コトコトという打鍵感**
 
@@ -203,7 +214,7 @@ Keychronは洗練されたキーボードを多く出しているメーカーで
 
 ### 6. plus eau（プリュスオー）シリーズ
 
-![プリュスオーシリーズのイラスト](/images/bestbuy-2026/fig_shampoo_illust_v2_copilot.jpg)
+![プリュスオーシリーズのイラスト](/images/bestbuy-2026/fig_shampoo_illust_v2_copilot_v2.jpg)
 
 ※イラストはイメージです（記事用に制作した画像です）
 

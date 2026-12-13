@@ -4,7 +4,7 @@ title: 暮らしを守る情報セキュリティ解説まとめ｜状況別に�
 date: 2026-12-10
 category: security
 description: フィッシング、偽通販、アカウント乗っ取り、ニセ警察詐欺など全8回のセキュリティ解説を、状況別の逆引きと読む順番、「基本のキ」5つでまとめます。
-cover: /images/security-guide/cover.jpg
+cover: /images/security-guide/cover_v2.jpg
 tags: [scam, account-security, checklist, beginner]
 hub: true
 faq:

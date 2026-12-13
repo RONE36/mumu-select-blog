@@ -5,7 +5,7 @@ date: 2026-12-10
 updated: 2026-12-11
 category: muse-tips
 description: AI秘書「Muse」に毎朝のタスク整理、資格勉強、転職活動、画像づくりを任せてきた実例6本を、困りごと別と読む順番でまとめます。任せ方の共通ルールも紹介します。
-cover: /images/muse-guide/cover.jpg
+cover: /images/muse-guide/cover_v2.jpg
 tags: [muse, ai-secretary, automation, beginner]
 hub: true
 faq:

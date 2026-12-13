@@ -116,7 +116,7 @@ export function tagName(slug) {
 // 一覧カード用サムネイル（640px版）。カバーは /images/<slug>/cover.jpg 形式が前提で、
 // 同じフォルダの cover-640.jpg を指す。記事ページのカバーとOGPは原寸のまま使う
 export function coverThumb(cover) {
-  return cover ? cover.replace(/cover\.jpg$/, 'cover-640.jpg') : cover;
+  return cover ? cover.replace(/cover(_v\d+)?\.jpg$/, 'cover-640.jpg') : cover;
 }
 export function coverSrcset(cover) {
   return cover ? `${coverThumb(cover)} 640w, ${cover} 1280w` : undefined;

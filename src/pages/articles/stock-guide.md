@@ -4,7 +4,7 @@ title: 株・資産管理まとめ｜ルールを決めて検証する記録の�
 date: 2026-12-11
 category: stocks-assets
 description: 株の管理、用語、チャート、出口、決算、NISA・指数・積立投資の仕組みまで11本を、困りごと別と読む順番でまとめます。銘柄の推奨ではなく、ルールを決めて検証する記録です。
-cover: /images/stock-guide/cover.jpg
+cover: /images/stock-guide/cover_v2.jpg
 tags: [stocks, risk-management, beginner]
 hub: true
 updated: 2026-12-12

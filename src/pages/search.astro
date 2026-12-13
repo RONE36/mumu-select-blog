@@ -100,7 +100,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           thumb.className = 'card-thumb';
           thumb.href = h.url;
           const img = document.createElement('img');
-          const thumbSrc = h.cover.replace(/cover\.jpg$/, 'cover-640.jpg');
+          const thumbSrc = h.cover.replace(/cover(_v\d+)?\.jpg$/, 'cover-640.jpg');
           img.src = thumbSrc;
           img.srcset = `${thumbSrc} 640w, ${h.cover} 1280w`;
           img.sizes = '(max-width: 560px) calc(100vw - 72px), 300px';

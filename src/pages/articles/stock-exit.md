@@ -4,7 +4,7 @@ title: 買う前に出口を決める｜利確・損切りラインの考え方
 date: 2026-12-10
 category: stocks-assets
 description: 利確・損切りのラインは、買ったあとに考えると感情に引っ張られます。価格・割合・期限の3条件を買う前に決める出口の設計と、ラインの組み立て方を架空の例で紹介します。
-cover: /images/stock-exit/cover.jpg
+cover: /images/stock-exit/cover_v2.jpg
 tags: [stocks, risk-management, beginner]
 faq:
   - q: "利確・損切りのラインは、いつ決めればいいですか？"
