@@ -69,7 +69,7 @@ export const CATEGORIES = [
 
 // ピックアップ: noteマネー掲載実績のある株記事3本（株管理・チャート・決算。2026-12-12更新）
 // 自己紹介はトップ「初めての方へ」と重複するため外した
-export const PICKUP_SLUGS = ['stock-management-ai', 'stock-chart', 'stock-earnings'];
+export const PICKUP_SLUGS = ['stock-management-ai', 'stock-chart', 'ai-2026'];
 
 export function formatDate(value) {
   const d = value instanceof Date ? value : new Date(value);
