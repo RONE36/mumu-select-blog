@@ -119,8 +119,9 @@ const shareUrl = encodeURIComponent(pageUrl);
     {frontmatter.pr && (
       <p class="pr-banner"><span class="pr-label">PR</span>{typeof frontmatter.pr === 'string' ? frontmatter.pr : 'この記事には広告・アフィリエイトリンクが含まれています。リンク先で購入されると、運営者に報酬が入ることがあります。'}</p>
     )}
+    {/* カバーは直上のH1と同じ内容のためaltは空（読み上げの重複防止）。スマホでは640px版を使う */}
     {frontmatter.cover && (
-      <img class="article-cover" src={frontmatter.cover} alt={frontmatter.title} width="1280" height="670" />
+      <img class="article-cover" src={frontmatter.cover} srcset={coverSrcset(frontmatter.cover)} sizes="(max-width: 880px) calc(100vw - 40px), 840px" alt="" width="1280" height="670" loading="eager" fetchpriority="high" decoding="async" />
     )}
     <div class="article-body">
       <slot />

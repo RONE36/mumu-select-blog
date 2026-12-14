@@ -23,6 +23,8 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 .site-header {
+  /* viewport-fit=coverでノッチ下まで広がる分、内容が被らないよう上余白を足す（PCでは0） */
+  padding-top: env(safe-area-inset-top, 0px);
   background: #4d3e37;
   color: #f4efeb;
   border-bottom: 1px solid #4d3e37;
@@ -36,7 +38,7 @@ a:hover { text-decoration: underline; }
 .menu-btn { display: none; }
 .search-toggle { display: none; }
 .search-close { display: none; }
-.drawer-left { position: fixed; top: 0; left: 0; height: 100dvh; width: min(300px, 85vw); background: var(--surface); z-index: 80; transform: translateX(-100%); visibility: hidden; transition: transform 0.25s, visibility 0s linear 0.25s; padding: 28px 24px; box-shadow: 4px 0 16px rgba(0, 0, 0, 0.15); overflow-y: auto; overscroll-behavior: contain; }
+.drawer-left { position: fixed; top: 0; left: 0; height: 100dvh; width: min(300px, 85vw); background: var(--surface); z-index: 80; transform: translateX(-100%); visibility: hidden; transition: transform 0.25s, visibility 0s linear 0.25s; padding: calc(28px + env(safe-area-inset-top, 0px)) calc(24px + env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) calc(24px + env(safe-area-inset-left, 0px)); box-shadow: 4px 0 16px rgba(0, 0, 0, 0.15); overflow-y: auto; overscroll-behavior: contain; }
 .drawer-left.open { transform: none; visibility: visible; transition: transform 0.25s; }
 .drawer-left .drawer-name { margin-top: 20px; }
 .drawer-left .drawer-name:first-of-type { margin-top: 0; }
@@ -44,11 +46,11 @@ a:hover { text-decoration: underline; }
 .profile-btn img { width: 54px; height: 54px; object-fit: cover; display: block; border: 2px solid #f4efeb; border-radius: 8px; }
 .drawer-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 70; opacity: 0; pointer-events: none; transition: opacity 0.25s; }
 .drawer-overlay.open { opacity: 1; pointer-events: auto; }
-.drawer { position: fixed; top: 0; right: 0; height: 100dvh; width: min(320px, 85vw); background: var(--surface); z-index: 80; transform: translateX(100%); visibility: hidden; transition: transform 0.25s, visibility 0s linear 0.25s; padding: 28px 24px; box-shadow: -4px 0 16px rgba(0, 0, 0, 0.15); overflow-y: auto; overscroll-behavior: contain; }
+.drawer { position: fixed; top: 0; right: 0; height: 100dvh; width: min(320px, 85vw); background: var(--surface); z-index: 80; transform: translateX(100%); visibility: hidden; transition: transform 0.25s, visibility 0s linear 0.25s; padding: calc(28px + env(safe-area-inset-top, 0px)) calc(24px + env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) calc(24px + env(safe-area-inset-left, 0px)); box-shadow: -4px 0 16px rgba(0, 0, 0, 0.15); overflow-y: auto; overscroll-behavior: contain; }
 .drawer.open { transform: none; visibility: visible; transition: transform 0.25s; }
 /* 閉じるボタン: 判定44×44px。stickyで上部に固定し、ドロワー内をスクロールしても消えないようにする
    （負マージンで従来の見出し位置はそのまま。下に流れる文字と重なっても読めるよう背景付き） */
-.drawer-close { position: sticky; top: 10px; z-index: 2; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -18px -12px -26px auto; padding: 0; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; font-size: 1.5rem; cursor: pointer; color: var(--muted); line-height: 1; }
+.drawer-close { position: sticky; top: calc(10px + env(safe-area-inset-top, 0px)); z-index: 2; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -18px -12px -26px auto; padding: 0; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; font-size: 1.5rem; cursor: pointer; color: var(--muted); line-height: 1; }
 .drawer-icon { width: 84px; height: 84px; object-fit: cover; border-radius: 8px; border: 2px solid var(--border); }
 .drawer-name { font-weight: 700; font-size: 1.15rem; margin: 12px 0 2px; }
 .drawer-desc { color: var(--muted); font-size: 0.9rem; margin: 0; }
@@ -57,7 +59,7 @@ a:hover { text-decoration: underline; }
 .drawer-links a:hover { background: var(--accent-soft); text-decoration: none; }
 #to-top {
   position: fixed;
-  right: 20px;
+  right: calc(20px + env(safe-area-inset-right, 0px));
   bottom: 20px;
   z-index: 60;
   background: var(--accent);
@@ -90,7 +92,8 @@ h2.section { scroll-margin-top: 104px; }
 main, .site-footer .inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 20px;
+  /* 横向きノッチに本文が被らないよう左右にsafe-area分を足す（PCでは0） */
+  padding: 0 calc(20px + env(safe-area-inset-right, 0px)) 0 calc(20px + env(safe-area-inset-left, 0px));
 }
 main:has(.with-sidebar) { max-width: 1412px; }
 .site-header .inner {
@@ -98,7 +101,7 @@ main:has(.with-sidebar) { max-width: 1412px; }
   flex-wrap: nowrap;
   align-items: center;
   gap: 8px 18px;
-  padding: 10px 24px;
+  padding: 10px calc(24px + env(safe-area-inset-right, 0px)) 10px calc(24px + env(safe-area-inset-left, 0px));
 }
 .site-title { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.14em; color: var(--text); white-space: nowrap; }
 .site-tagline { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
@@ -303,7 +306,7 @@ img { max-width: 100%; height: auto; }
   .site-tagline { display: none; }
 }
 @media (max-width: 980px) {
-  .site-header .inner { flex-wrap: wrap; gap: 6px 10px; padding: 10px 12px 12px; }
+  .site-header .inner { flex-wrap: wrap; gap: 6px 10px; padding: 10px calc(12px + env(safe-area-inset-right, 0px)) 12px calc(12px + env(safe-area-inset-left, 0px)); }
   .menu-btn { display: block; background: none; border: none; color: #f4efeb; font-size: 1.35rem; line-height: 1; cursor: pointer; padding: 6px 8px; }
   .site-title { font-size: 1.08rem; }
   nav.main-nav { display: none; }
@@ -351,10 +354,10 @@ img { max-width: 100%; height: auto; }
 
 /* 画像タップ拡大（ライトボックス） */
 .zoomable { cursor: zoom-in; }
-.lightbox { position: fixed; inset: 0; z-index: 120; background: rgba(24, 18, 13, 0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; overflow: hidden; }
+.lightbox { position: fixed; inset: 0; z-index: 120; background: rgba(24, 18, 13, 0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: calc(20px + env(safe-area-inset-top, 0px)) calc(20px + env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) calc(20px + env(safe-area-inset-left, 0px)); overflow: hidden; }
 .lightbox[hidden] { display: none; }
 .lightbox-img { max-width: 96vw; max-height: 86dvh; object-fit: contain; border-radius: 8px; background: #fff; touch-action: none; user-select: none; -webkit-user-select: none; }
-.lightbox-close { position: absolute; top: 14px; right: 16px; width: 44px; height: 44px; border: none; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; z-index: 2; }
+.lightbox-close { position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); right: calc(16px + env(safe-area-inset-right, 0px)); width: 44px; height: 44px; border: none; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; z-index: 2; }
 .lightbox-close:hover { background: rgba(255, 255, 255, 0.28); }
 .lightbox-caption { color: #f4efeb; font-size: 0.9rem; margin: 0; text-align: center; max-width: 92vw; }
 
@@ -713,7 +716,7 @@ img { max-width: 100%; height: auto; }
 /* スクロール進捗バー（記事ページのみ。画面最上部に固定） */
 .reading-progress {
   position: fixed;
-  top: 0;
+  top: env(safe-area-inset-top, 0px);
   left: 0;
   right: 0;
   height: 4px;
@@ -956,7 +959,7 @@ img { max-width: 100%; height: auto; }
 /* スマホ専用ヘッダー（640px以下）: 1段に収める最終値。
    検索を開いたときだけ検索窓が2段目に全幅で回る */
 @media (max-width: 640px) {
-  .site-header .inner { flex-wrap: wrap; gap: 6px 3px; padding: 10px; }
+  .site-header .inner { flex-wrap: wrap; gap: 6px 3px; padding: 10px calc(10px + env(safe-area-inset-right, 0px)) 10px calc(10px + env(safe-area-inset-left, 0px)); }
   .site-title { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.8rem; letter-spacing: 0.02em; }
   .menu-btn, .news-btn, .search-toggle, .profile-btn { flex: 0 0 auto; }
   .menu-btn { padding: 6px 2px; }
