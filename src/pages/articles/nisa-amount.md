@@ -2,6 +2,7 @@
 layout: ../../layouts/ArticleLayout.astro
 title: 月いくら積み立てる？｜無理のない金額の決め方
 date: 2026-12-13
+updated: 2026-12-14
 category: stocks-assets
 description: 生活防衛資金の確保、手取り収入からの目安、目標額からの逆算、上限額で続けた場合の試算まで、無理のない積立金額の決め方を整理します。
 cover: /images/nisa-amount/cover.jpg
@@ -41,7 +42,7 @@ faq:
 
 ![収入から逆算する決め方](/images/nisa-amount/fig2_income.png)
 
-**手取り収入の10〜20%**を目安にする方法があります（あくまで参考例です）。例えば手取り25万円なら月2.5万〜5万円です。
+<strong>手取り収入の10〜20%</strong>を目安にする方法があります（あくまで参考例です）。例えば手取り25万円なら月2.5万〜5万円です。
 
 ただし家賃やローンなどの固定費次第で余力は変わります。割合はあくまで出発点で、<span class="hl-strong">家計簿で「毎月残る金額」を確認してから決める</span>のが確実です。
 
