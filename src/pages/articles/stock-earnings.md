@@ -5,7 +5,7 @@ date: 2026-12-11
 category: stocks-assets
 description: 決算発表で見るのは実績・予想との差・先行きの3つだけです。コンセンサスやガイダンスの意味、発表後の株価反応の見方を、ソニーグループの実例つきで紹介します。
 cover: /images/stock-earnings/cover.jpg
-tags: [stocks, risk-management, beginner]
+tags: [stocks, risk-management]
 faq:
   - q: "決算発表では、どこを見ればいいですか？"
     a: "実績、予想との差、先行きの3つを見ます。実績は前年同期と比べ、市場の予想であるコンセンサスとの差や、会社の今後の見通しの変化も確認します。この3つがそろって初めて、いい決算か悪い決算かを判断できます。"

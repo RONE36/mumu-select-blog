@@ -5,7 +5,7 @@ date: 2026-12-13
 category: stocks-assets
 description: 年齢で変わる運用期間と資産の大きさ、20代・30代と40代・50代の考え方、月3万円を65歳まで積み立てた場合の年齢別試算まで整理します。
 cover: /images/nisa-age/cover.jpg
-tags: [nisa, beginner]
+tags: [nisa]
 faq:
   - q: "年齢によってNISAの運用方法はどう変わりますか？"
     a: "運用できる期間と、貯蓄・運用に回せる資産の大きさのバランスで変わります。若い世代は期間を、年齢が高い世代は資産を活かすのが基本です。"

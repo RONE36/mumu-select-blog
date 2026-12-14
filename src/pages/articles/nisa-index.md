@@ -5,7 +5,7 @@ date: 2026-12-12
 category: stocks-assets
 description: オルカン、S&P500、日経平均、TOPIXという4つの指数の中身と重なりを整理します。配分の考え方と、年末に比率を確認する手順も紹介します。
 cover: /images/nisa-index/cover.jpg
-tags: [nisa, stocks, beginner]
+tags: [nisa, stocks]
 faq:
   - q: "オルカンとS&P500の違いは何ですか？"
     a: "オルカンは全世界の株式に投資するファンドの通称で、先進国と新興国を合わせて約2,700銘柄が対象です。S&P500はアメリカの大型企業500社の指数です。オルカンの中でもアメリカが6割前後を占めるため、S&P500を足すとアメリカの比率がさらに上がります。"

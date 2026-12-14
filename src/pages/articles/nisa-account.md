@@ -5,7 +5,7 @@ date: 2026-12-12
 category: stocks-assets
 description: NISA口座は1人1口座で、金融機関によって買える商品や積立条件が違います。選び方の観点、大手ネット証券4社の比較、開設に必要なものと流れを紹介します。
 cover: /images/nisa-account/cover.jpg
-tags: [stocks, nisa, beginner]
+tags: [stocks, nisa]
 faq:
   - q: "NISA口座は複数の金融機関で開けますか？"
     a: "いいえ。NISA口座を開設できるのは1人につき1つの金融機関だけです。つみたて投資枠と成長投資枠を別々の金融機関で使うこともできません。複数の金融機関へ同時に申し込むのは避けましょう。"

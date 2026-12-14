@@ -6,7 +6,7 @@ updated: 2026-12-14
 category: stocks-assets
 description: 成長投資枠でよく選ばれるFANG+・NASDAQ100・日本高配当株を、組入銘柄・業種構成・信託報酬・過去の騰落率まで数字で比べ、性格の違いを整理します。
 cover: /images/nisa-growth/cover.jpg
-tags: [nisa, beginner]
+tags: [nisa]
 faq:
   - q: "成長投資枠はいくらまで使えますか？"
     a: "年間240万円まで投資でき、つみたて投資枠の年間120万円と併用すると年間360万円まで使えます。非課税で保有できる上限は合計1,800万円で、そのうち成長投資枠で使えるのは1,200万円までです。"

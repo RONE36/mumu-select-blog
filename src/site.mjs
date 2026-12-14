@@ -90,9 +90,6 @@ export const TAGS = [
   { slug: 'muse', name: 'Muse' },
   { slug: 'ai-secretary', name: 'AI秘書' },
   { slug: 'automation', name: '定期実行' },
-  { slug: 'study', name: '資格勉強' },
-  { slug: 'job-change', name: '転職' },
-  { slug: 'image-generation', name: '画像生成' },
   { slug: 'scam', name: '詐欺対策' },
   { slug: 'account-security', name: 'アカウントを守る' },
   { slug: 'password', name: 'パスワードと認証' },
@@ -103,8 +100,6 @@ export const TAGS = [
   { slug: 'nisa', name: 'NISA・積立' },
   { slug: 'odd-lot', name: '単元未満株' },
   { slug: 'risk-management', name: 'リスク管理' },
-  { slug: 'gadgets', name: '買ってよかったもの' },
-  { slug: 'mugi', name: '愛犬むぎ' },
   { slug: 'blog', name: 'ブログのこと' },
   { slug: 'extra', name: '番外編' },
 ];

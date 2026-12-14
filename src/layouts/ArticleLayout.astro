@@ -5,7 +5,7 @@ import { SITE, CATEGORIES, categoryName, formatDate, tagName, authorPersonLd, co
 const { frontmatter } = Astro.props;
 const allArticles = await Astro.glob('../pages/articles/*.md');
 // 関連記事: タグの重なりを優先し、同カテゴリも加点して選ぶ。
-// 「初心者向け」(beginner)は15記事に付く汎用タグで採点を薄めるため、重なり判定から外す
+// 「初心者向け」(beginner)は11記事に付く汎用タグで採点を薄めるため、重なり判定から外す
 const myTags = frontmatter.tags ?? [];
 const myScoreTags = myTags.filter((t) => t !== 'beginner');
 const related = allArticles

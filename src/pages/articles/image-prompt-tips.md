@@ -5,7 +5,7 @@ date: 2026-12-07
 category: muse-tips
 description: 生成AIに画像を頼んでもイメージと違う、そんな悩みへのコツをまとめます。Muse単体での使い分けと、どのAIでも効く指示のコツ5つを紹介します。
 cover: /images/image-prompt-tips/cover.jpg
-tags: [muse, image-generation, beginner]
+tags: [muse, ai-secretary]
 faq:
   - q: "Museで画像を作る2つの方法は、どう使い分けますか？"
     a: "イラストやイメージ画像のように雰囲気を伝える絵は生成を使い、グラフや数値入りの図のように数字を正確に示したい絵は、Museにプログラムを書かせて描くプログラム描画を使います。生成では数字や文字が崩れることがあるためです。"

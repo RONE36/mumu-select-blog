@@ -5,7 +5,7 @@ date: 2026-11-30
 category: muse-tips
 description: 内定通知書と求人票の突き合わせ、複数オファーの確度別比較、入社前タスクの期限管理など、転職活動の「整理と確認」をAI秘書Museに任せた実例6件を紹介します。
 cover: /images/job-change-ai/cover_v2.jpg
-tags: [muse, ai-secretary, job-change]
+tags: [muse, ai-secretary]
 faq:
   - q: "転職活動でAI秘書に任せたのは、どのような作業ですか？"
     a: "内定通知書の読み合わせ、複数オファーの比較、入社前タスクの期限管理、提出書類の下書きと印刷前チェック、面談前の確認事項リスト、選考中の予定の一元管理の6件です。応募や承諾、辞退の連絡と条件の最終判断は、すべて自分で行いました。"

@@ -6,7 +6,7 @@ updated: 2026-12-12
 category: others
 description: 文系出身のITインフラエンジニアと、愛犬のジャックラッセルテリア「むぎ」の自己紹介です。AI活用・セキュリティ・株と資産管理という発信の3つの柱を紹介します。
 cover: /images/self-intro/cover_v2.jpg
-tags: [mugi, blog, muse, stocks]
+tags: [blog, muse, stocks]
 faq:
   - q: "ムームーセレクトは、どのような人ですか？"
     a: "文系（経済学部）出身のITインフラエンジニアで、社会人3年目、現在は関東で暮らしています。サーバーやネットワークといった基盤まわりの仕事をし、転職を経験し、働きながらIT関連の資格も取得して勉強を続けています。"

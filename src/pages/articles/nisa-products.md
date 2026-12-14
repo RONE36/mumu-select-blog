@@ -5,7 +5,7 @@ date: 2026-12-14
 category: stocks-assets
 description: 投資信託・ETF・債券の仕組みと価格の決まり方の違い、NISAでの扱い、自動積立の土台・自由度・値動きを抑える役割という使い分けまで整理します。
 cover: /images/nisa-products/cover.jpg
-tags: [nisa, beginner]
+tags: [nisa]
 faq:
   - q: "投資信託とETFは何が違いますか？"
     a: "ETFは上場している投資信託の一種です。投資信託は価格が1日1回決まりますが、ETFは株式のように市場で売買でき、価格はリアルタイムで動きます。"

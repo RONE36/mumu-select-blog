@@ -6,7 +6,7 @@ updated: 2026-12-14
 category: stocks-assets
 description: NISAとiDeCoは、どちらが得かではなく「いつ使うお金か」で向き不向きが分かれます。企業型DCも含め、目的・上限・税制優遇・引き出し可否の違いと使い分けを紹介します。
 cover: /images/nisa-ideco/cover.jpg
-tags: [stocks, nisa, beginner]
+tags: [stocks, nisa]
 faq:
   - q: "NISAとiDeCoは、どちらが得なのですか？"
     a: "どちらが一方的に得という話ではなく、お金をいつ使う予定かで向き不向きが分かれます。NISAは使う時期を自分で決められ、iDeCoは老後のための年金制度で受け取りは原則60歳以降です。"

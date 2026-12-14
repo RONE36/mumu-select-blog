@@ -5,7 +5,7 @@ date: 2026-11-30
 category: muse-tips
 description: 働きながらのCCNA勉強で、毎朝7時に確認問題が届く仕組みや弱点リスト、進捗ダッシュボードなど、勉強の段取りをAI秘書に任せる方法を紹介します。
 cover: /images/ccna-study/cover.jpg
-tags: [muse, ai-secretary, automation, study]
+tags: [muse, ai-secretary, automation]
 faq:
   - q: "資格勉強の何をAI秘書に任せていますか？"
     a: "勉強の中身ではなく、段取りを任せています。手書きノートを正本にして学習範囲を共有すると、翌朝に確認問題が届き、間違えた問題はリストに残り、進捗もダッシュボードで確認できます。この考え方はCCNA以外の章や単元に分かれた資格試験にも応用できます。"
