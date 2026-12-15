@@ -473,7 +473,7 @@ const latestNewsDate = latestNews?.date ?? '';
         if (sBox.classList.contains('open')) { closeSearch(); return; }
         sBox.classList.add('open');
         sToggle.setAttribute('aria-expanded', 'true');
-        sInput.focus();
+        sInput.focus({ preventScroll: true });
       });
       document.getElementById('search-close')?.addEventListener('click', () => {
         closeSearch();

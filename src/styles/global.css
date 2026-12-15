@@ -968,6 +968,9 @@ img { max-width: 100%; height: auto; }
   .profile-btn { margin-left: 0; }
   .profile-btn img { width: 30px; height: 30px; }
   .site-search.open { flex: 1 0 100%; order: 4; }
+  /* 検索を開いたら1段目のロゴ・アイコン類を隠し、検索バーだけの1段にする。
+     2段に広がるとiOSのキーボード表示時のスクロールで1段目が半分切れて崩れて見えるため */
+  .site-header .inner:has(.site-search.open) > :not(.site-search) { display: none; }
 }
 
 /* ドロワー・検索のアクセシビリティ（中優先）:
