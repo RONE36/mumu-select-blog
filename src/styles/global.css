@@ -969,3 +969,39 @@ img { max-width: 100%; height: auto; }
   .profile-btn img { width: 30px; height: 30px; }
   .site-search.open { flex: 1 0 100%; order: 4; }
 }
+
+/* ドロワー・検索のアクセシビリティ（中優先）:
+   検索候補は矢印キー選択中（aria-selected="true"）をホバーより強く見せる。
+   フォーカス自体は入力欄に残るため、見た目の選択表示が唯一の手がかりになる */
+.search-item[aria-selected="true"] {
+  background: #f3e4cf;
+  box-shadow: inset 3px 0 0 var(--accent);
+  text-decoration: none;
+}
+.search-all[aria-selected="true"] {
+  background: #f3e4cf;
+  box-shadow: inset 3px 0 0 var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.search-chip[aria-selected="true"] {
+  background: #ecd9ba;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+  text-decoration: none;
+}
+
+/* スマホ（640px以下）のヘッダーボタン判定:
+   見た目（30〜34px）と1段レイアウトは変えず、疑似要素で判定だけ広げる。
+   縦は全ボタン44px以上（ヘッダー上下padding 10pxの範囲内）にできるが、
+   横はボタン同士の間隔が3pxしかなく、全ボタンを44px幅にすると隣と重なって
+   誤タップを招くため、重ならない範囲で最大化する（間隔3pxは小さい検索ボタン側へ
+   寄せ、空いている外側＝ベル左の自動マージン・プロフィール右のpadding・
+   メニュー左のpaddingを使う）。結果の判定はおおむね:
+   メニュー約39×46px／ベル39×44px／検索36×44px／プロフィール37×44px */
+@media (max-width: 640px) {
+  .menu-btn::after { inset: -6px -3px -6px -10px; }
+  .news-btn::after { inset: -5px 0 -5px -5px; }
+  .search-toggle::after { inset: -5px -3px; }
+  .profile-btn::after { inset: -7px -7px -7px 0; }
+}

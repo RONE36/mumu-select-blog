@@ -102,9 +102,9 @@ const latestNewsDate = latestNews?.date ?? '';
         <img class="header-animals" src="/images/header-animals.png" alt="" aria-hidden="true" width="768" height="96" />
         <div class="site-search">
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 L21 21" /></svg>
-          <input id="site-search-input" type="search" placeholder="記事を検索" autocomplete="off" aria-label="記事を検索" />
+          <input id="site-search-input" type="search" placeholder="記事を検索" autocomplete="off" aria-label="記事を検索" role="combobox" aria-haspopup="listbox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" />
           <button class="search-close" id="search-close" type="button">閉じる</button>
-          <div class="search-results" id="search-results" hidden></div>
+          <div class="search-results" id="search-results" role="listbox" aria-label="検索候補" hidden></div>
         </div>
         <nav class="main-nav">
           <a href="/">ホーム</a>
@@ -128,7 +128,7 @@ const latestNewsDate = latestNews?.date ?? '';
       <slot />
     </main>
     <div class="drawer-overlay" id="menu-overlay"></div>
-    <aside class="drawer-left" id="menu-drawer" aria-hidden="true" inert>
+    <aside class="drawer-left" id="menu-drawer" role="dialog" aria-modal="true" aria-label="メニュー" aria-hidden="true" inert>
       <button class="drawer-close" id="menu-close" type="button" aria-label="閉じる">×</button>
       <p class="drawer-name">メニュー</p>
       <nav class="drawer-links">
@@ -161,7 +161,8 @@ const latestNewsDate = latestNews?.date ?? '';
         document.documentElement.style.overflow = anyOpen ? 'hidden' : '';
         document.body.style.overflow = anyOpen ? 'hidden' : '';
       };
-      const setMenu = (open) => {
+      const menuCloseBtn = document.getElementById('menu-close');
+      const setMenu = (open, restoreFocus = true) => {
         const wasOpen = menuDrawer.classList.contains('open');
         menuDrawer.classList.toggle('open', open);
         menuOverlay.classList.toggle('open', open);
@@ -169,17 +170,42 @@ const latestNewsDate = latestNews?.date ?? '';
         menuDrawer.toggleAttribute('inert', !open);
         menuOpenBtn.setAttribute('aria-expanded', String(open));
         lockScroll();
-        // 閉じたら開くボタンへフォーカスを戻す（ドロワー内に置き去りにしない）
-        if (!open && wasOpen && menuDrawer.contains(document.activeElement)) menuOpenBtn.focus();
+        if (open) {
+          // 開いたらドロワー内の閉じるボタンへフォーカスを移す
+          // （inert解除後でないとフォーカスできないため、上の切替の後に行う）
+          menuCloseBtn.focus();
+        } else if (wasOpen && restoreFocus) {
+          // 開いていたドロワーを閉じたら、フォーカスの現在位置によらず
+          // 開くボタンへ確実に戻す（閉じたドロワー内やbodyに置き去りにしない）。
+          // 閉じている状態でのEscape等（wasOpen=false）ではフォーカスを奪わない。
+          // リンククリックで閉じる場合は遷移・アンカー移動を邪魔しないよう戻さない
+          menuOpenBtn.focus();
+        }
       };
       menuOpenBtn.addEventListener('click', () => setMenu(true));
-      document.getElementById('menu-close').addEventListener('click', () => setMenu(false));
+      menuCloseBtn.addEventListener('click', () => setMenu(false));
       menuOverlay.addEventListener('click', () => setMenu(false));
-      menuDrawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+      menuDrawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false, false)));
       window.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+      // フォーカストラップ: 開いている間はTabでドロワー内を循環させる
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab' || !menuDrawer.classList.contains('open')) return;
+        const focusables = [...menuDrawer.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+          .filter((el) => el.getClientRects().length > 0);
+        if (focusables.length === 0) { e.preventDefault(); return; }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !menuDrawer.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !menuDrawer.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
     </script>
     <div class="drawer-overlay" id="drawer-overlay"></div>
-    <aside class="drawer" id="drawer" aria-hidden="true" inert>
+    <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="プロフィール" aria-hidden="true" inert>
       <button class="drawer-close" id="drawer-close" type="button" aria-label="閉じる">×</button>
       <img class="drawer-icon" src={SITE.icon} alt="ムームーセレクトのアイコン" width="384" height="384" />
       <p class="drawer-name">{SITE.name}</p>
@@ -203,6 +229,7 @@ const latestNewsDate = latestNews?.date ?? '';
         document.documentElement.style.overflow = anyOpen ? 'hidden' : '';
         document.body.style.overflow = anyOpen ? 'hidden' : '';
       };
+      const drawerCloseBtn = document.getElementById('drawer-close');
       const setDrawer = (open) => {
         const wasOpen = drawer.classList.contains('open');
         drawer.classList.toggle('open', open);
@@ -211,16 +238,92 @@ const latestNewsDate = latestNews?.date ?? '';
         drawer.toggleAttribute('inert', !open);
         drawerOpenBtn.setAttribute('aria-expanded', String(open));
         lockScroll();
-        if (!open && wasOpen && drawer.contains(document.activeElement)) drawerOpenBtn.focus();
+        if (open) {
+          // 開いたらドロワー内の閉じるボタンへフォーカスを移す
+          // （inert解除後でないとフォーカスできないため、上の切替の後に行う）
+          drawerCloseBtn.focus();
+        } else if (wasOpen) {
+          // 開いていたドロワーを閉じたら、フォーカスの現在位置によらず
+          // 開くボタンへ確実に戻す（閉じたドロワー内やbodyに置き去りにしない）。
+          // 閉じている状態でのEscape等（wasOpen=false）ではフォーカスを奪わない
+          drawerOpenBtn.focus();
+        }
       };
       drawerOpenBtn.addEventListener('click', () => setDrawer(true));
-      document.getElementById('drawer-close').addEventListener('click', () => setDrawer(false));
+      drawerCloseBtn.addEventListener('click', () => setDrawer(false));
       overlay.addEventListener('click', () => setDrawer(false));
       window.addEventListener('keydown', (e) => { if (e.key === 'Escape') setDrawer(false); });
+      // フォーカストラップ: 開いている間はTabでドロワー内を循環させる
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab' || !drawer.classList.contains('open')) return;
+        const focusables = [...drawer.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+          .filter((el) => el.getClientRects().length > 0);
+        if (focusables.length === 0) { e.preventDefault(); return; }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !drawer.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (document.activeElement === last || !drawer.contains(document.activeElement))) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
     </script>
     <script>
       const sInput = document.getElementById('site-search-input');
       const sPanel = document.getElementById('search-results');
+      const sToggle = document.getElementById('search-toggle');
+      const sBox = document.querySelector('.site-search');
+      // comboboxパターン: フォーカスは常に入力欄に置き、候補の選択状態は
+      // aria-activedescendant（選択中候補のid）とaria-selectedで表す。
+      // 候補リンク自体はTab順に入れない（tabIndex=-1）ので、Tabはパネルを素通りする
+      let sActiveIndex = -1;
+      // パネルが閉じていて候補も無い状態で矢印キーを押したとき、
+      // 候補が描画された直後に先頭／末尾を選ぶための予約
+      let sPendingSelect = null;
+      const getSearchOptions = () => [...sPanel.querySelectorAll('[role="option"]:not([aria-disabled="true"])')];
+      const clearActiveOption = () => {
+        sActiveIndex = -1;
+        sPanel.querySelectorAll('[role="option"]').forEach((el) => el.setAttribute('aria-selected', 'false'));
+        sInput?.removeAttribute('aria-activedescendant');
+      };
+      const setActiveOption = (index) => {
+        const options = getSearchOptions();
+        if (options.length === 0) { clearActiveOption(); return; }
+        // 端まで来たら反対側へ循環する（-1は末尾を指す）
+        sActiveIndex = ((index % options.length) + options.length) % options.length;
+        options.forEach((el, i) => el.setAttribute('aria-selected', String(i === sActiveIndex)));
+        const active = options[sActiveIndex];
+        sInput?.setAttribute('aria-activedescendant', active.id);
+        active.scrollIntoView({ block: 'nearest' });
+      };
+      const showSearchPanel = () => {
+        sPanel.hidden = false;
+        sInput?.setAttribute('aria-expanded', 'true');
+        // 新しい候補一覧では選択をリセットする（矢印キーで開いた場合だけ予約分を選ぶ）
+        clearActiveOption();
+        if (sPendingSelect) {
+          const dir = sPendingSelect;
+          sPendingSelect = null;
+          setActiveOption(dir === 'last' ? -1 : 0);
+        }
+      };
+      // パネルを閉じる経路（Escape・外クリック・closeSearch）はすべてここを通し、
+      // aria-expandedと選択状態を必ずリセットする
+      const hideSearchPanel = () => {
+        sPanel.hidden = true;
+        sInput?.setAttribute('aria-expanded', 'false');
+        sPendingSelect = null;
+        clearActiveOption();
+      };
+      const makeSearchOption = (el, index) => {
+        el.id = `search-option-${index}`;
+        el.setAttribute('role', 'option');
+        el.setAttribute('aria-selected', 'false');
+        el.tabIndex = -1;
+        return el;
+      };
       // 検索インデックス（約360KB）は初期表示では取得せず、
       // 検索窓にフォーカスしたとき（スマホでは検索を開いたとき）に初めて読み込む。
       // 入力のたびに重複取得しないよう、取得中のPromiseも共有する
@@ -246,18 +349,23 @@ const latestNewsDate = latestNews?.date ?? '';
         const label = document.createElement('p');
         label.className = 'search-chips-label';
         label.textContent = 'よくあるキーワード';
+        // listbox直下に置けるのはoption/groupだけなので、見出しは読み上げ対象から外し、
+        // 同じ文言をチップ群（group）のaria-labelで伝える
+        label.setAttribute('aria-hidden', 'true');
         sPanel.appendChild(label);
         const wrap = document.createElement('div');
         wrap.className = 'search-chips';
-        SEARCH_KEYWORDS.forEach((kw) => {
+        wrap.setAttribute('role', 'group');
+        wrap.setAttribute('aria-label', 'よくあるキーワード');
+        SEARCH_KEYWORDS.forEach((kw, i) => {
           const a = document.createElement('a');
           a.className = 'search-chip';
           a.href = `/search/?q=${encodeURIComponent(kw)}`;
           a.textContent = kw;
-          wrap.appendChild(a);
+          wrap.appendChild(makeSearchOption(a, i));
         });
         sPanel.appendChild(wrap);
-        sPanel.hidden = false;
+        showSearchPanel();
       };
       sInput?.addEventListener('focus', () => {
         // 検索を開いた時点で先読みしておき、入力時の候補表示を待たせない
@@ -277,12 +385,18 @@ const latestNewsDate = latestNews?.date ?? '';
         }).slice(0, 8);
         sPanel.innerHTML = '';
         if (hits.length === 0) {
+          // 候補なし表示もlistbox内のoptionとして置く（aria-disabledで選択対象からは外す）。
+          // 直後の「すべて見る」は通常どおり矢印キーで選べる
           const p = document.createElement('p');
           p.className = 'search-empty';
           p.textContent = '見つかりませんでした';
+          p.id = 'search-option-empty';
+          p.setAttribute('role', 'option');
+          p.setAttribute('aria-selected', 'false');
+          p.setAttribute('aria-disabled', 'true');
           sPanel.appendChild(p);
         } else {
-          hits.forEach((h) => {
+          hits.forEach((h, i) => {
             const a = document.createElement('a');
             a.className = 'search-item';
             a.href = h.url;
@@ -294,43 +408,78 @@ const latestNewsDate = latestNews?.date ?? '';
             mm.textContent = h.kind === 'category' ? 'カテゴリ' : `${h.category}・${fmtSearchDate(h.date)}掲載`;
             a.appendChild(tt);
             a.appendChild(mm);
-            sPanel.appendChild(a);
+            sPanel.appendChild(makeSearchOption(a, i));
           });
         }
         const all = document.createElement('a');
         all.className = 'search-all';
         all.href = `/search/?q=${encodeURIComponent(sInput.value.trim())}`;
         all.textContent = `「${sInput.value.trim()}」の検索結果をすべて見る`;
-        sPanel.appendChild(all);
-        sPanel.hidden = false;
+        sPanel.appendChild(makeSearchOption(all, hits.length));
+        showSearchPanel();
       });
-      sInput?.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          const v = sInput.value.trim();
-          if (v) { e.preventDefault(); location.href = `/search/?q=${encodeURIComponent(v)}`; }
-        }
-        if (e.key === 'Escape') { sPanel.hidden = true; }
-      });
-      document.addEventListener('click', (e) => {
-        if (!e.target.closest('.site-search')) sPanel.hidden = true;
-      });
-      const sToggle = document.getElementById('search-toggle');
-      const sBox = document.querySelector('.site-search');
       const closeSearch = () => {
         sBox.classList.remove('open');
         sToggle?.setAttribute('aria-expanded', 'false');
-        sPanel.hidden = true;
+        hideSearchPanel();
         sPanel.innerHTML = '';
         sInput.value = '';
         sInput.blur();
       };
+      sInput?.addEventListener('keydown', (e) => {
+        // IME変換中のEnter（確定）・矢印（候補選択）・Escape（変換取消）は横取りしない
+        if (e.isComposing) return;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const down = e.key === 'ArrowDown';
+          if (sPanel.hidden) {
+            // 閉じているパネルは矢印キーで開き直し、先頭（上矢印なら末尾）を選ぶ
+            sPendingSelect = down ? 'first' : 'last';
+            if (getSearchOptions().length > 0) showSearchPanel();
+            else if (!sInput.value.trim()) showSearchChips();
+            else sInput.dispatchEvent(new Event('input', { bubbles: true }));
+          } else if (sActiveIndex === -1) {
+            setActiveOption(down ? 0 : -1);
+          } else {
+            setActiveOption(sActiveIndex + (down ? 1 : -1));
+          }
+          return;
+        }
+        if (e.key === 'Enter') {
+          // 候補を選択中ならその候補へ、選択がなければ従来どおり検索結果ページへ
+          const active = !sPanel.hidden && sActiveIndex >= 0 ? getSearchOptions()[sActiveIndex] : null;
+          const href = active?.getAttribute('href');
+          if (href) { e.preventDefault(); location.href = href; return; }
+          const v = sInput.value.trim();
+          if (v) { e.preventDefault(); location.href = `/search/?q=${encodeURIComponent(v)}`; }
+          return;
+        }
+        if (e.key === 'Escape') {
+          if (!sPanel.hidden) {
+            // 1回目は候補パネルだけを閉じる（入力内容とフォーカスはそのまま）
+            hideSearchPanel();
+          } else if (sBox.classList.contains('open')) {
+            // スマホで検索窓が開いていてパネルが閉じている場合は、
+            // 検索窓自体を閉じて検索トグルへフォーカスを戻す
+            closeSearch();
+            sToggle?.focus();
+          }
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.site-search')) hideSearchPanel();
+      });
       sToggle?.addEventListener('click', () => {
         if (sBox.classList.contains('open')) { closeSearch(); return; }
         sBox.classList.add('open');
         sToggle.setAttribute('aria-expanded', 'true');
         sInput.focus();
       });
-      document.getElementById('search-close')?.addEventListener('click', closeSearch);
+      document.getElementById('search-close')?.addEventListener('click', () => {
+        closeSearch();
+        // 閉じるボタン自体が非表示になるため、フォーカスを検索トグルへ戻す
+        sToggle?.focus();
+      });
       document.querySelectorAll('.sort-select').forEach((sel) => {
         const wrap = sel.closest('.sort-wrap');
         const list = wrap?.querySelector('.card-list');
