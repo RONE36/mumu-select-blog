@@ -3,7 +3,7 @@ layout: ../../layouts/ArticleLayout.astro
 title: 株・資産管理まとめ｜ルールを決めて検証する記録の入口
 date: 2026-12-11
 category: stocks-assets
-description: 株の管理、用語、チャート、出口、決算、NISA・指数・積立投資の仕組み・金額の決め方、年齢別の運用方法、2つの枠の使い分け、投資信託・ETF・債券の違い、成長投資枠の人気テーマ比較、配当と株主優待の違い、暴落時の積立の考え方、ボーナスの増額とスポット購入まで19本を、困りごと別と読む順番でまとめます。銘柄の推奨ではなく、ルールを決めて検証する記録です。
+description: 株の管理・用語・チャート・出口・決算から、NISA・指数・積立・配当・暴落・ボーナスまで19本を、困りごと別と読む順番でまとめます。
 cover: /images/stock-guide/cover_v2.jpg
 tags: [stocks, risk-management, beginner]
 hub: true
