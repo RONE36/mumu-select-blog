@@ -158,7 +158,7 @@ faq:
 
 確認日：2026年12月19日
 
-- 総務省「ふるさと納税ポータルサイト」（仕組み・控除上限額・ワンストップ特例制度） https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/deduction/
+- 総務省「ふるさと納税ポータルサイト」（仕組み・控除上限額・ワンストップ特例制度） https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/deduction.html
 - 総務省「ふるさと納税に係る指定制度の運用についてのQ&A」（ポイント付与の扱いを含む） https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/policy/
 - 国税庁 タックスアンサー No.1155「ふるさと納税（寄附金控除）」 https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1155.htm
 
