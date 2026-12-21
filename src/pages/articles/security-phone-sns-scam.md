@@ -83,7 +83,7 @@ SNS型投資詐欺に加えて、恋愛感情や親近感を利用するロマ�
 
 電話の詐欺も、SNSの詐欺も、相手の狙いは同じです。<span class="hl-strong">「考える時間を与えないこと」</span>。焦らせて、信じ込ませて、その場で行動させる。だからこそ、対策も共通します。
 
-![詐欺から身を守るチェックリスト](/images/security-phone-sns-scam/fig5_checklist.png)
+![詐欺から身を守るチェックリスト](/images/security-phone-sns-scam/fig5_checklist.jpg)
 
 ・電話は、一度切る。かけ直すのは自分で調べた番号へ
 ・SNSの儲け話は、その場で返信しない、送金しない

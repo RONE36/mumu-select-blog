@@ -4,7 +4,7 @@ title: 特定口座とNISAの使い分け｜違いと判断基準を解説
 date: 2026-12-17
 category: stocks-assets
 description: NISA口座と特定口座の税金・枠・損益通算・確定申告の違い、源泉徴収あり／なし、どちらで買うかの判断基準4つ、同じ商品を両方で持てるか・移せるかを順に整理します。
-cover: /images/nisa-tokutei/cover.jpg
+cover: /images/nisa-tokutei/cover_v2.jpg
 tags: [nisa, stocks]
 faq:
   - q: "特定口座の源泉徴収あり／なしは、年の途中で変更できますか？"

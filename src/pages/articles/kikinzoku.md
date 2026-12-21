@@ -4,7 +4,7 @@ title: 金・銀・プラチナ投資の違い｜初心者はどれから？
 date: 2026-12-17
 category: stocks-assets
 description: 金・銀・プラチナの需要の出どころと値動きの違い、配当・利息がない共通点、投資信託・ETF・現物・純金積立の買い方、NISAで買えるかどうかと税金の違いを順に整理します。
-cover: /images/kikinzoku/cover.jpg
+cover: /images/kikinzoku/cover_v2.jpg
 tags: [stocks, nisa, beginner]
 faq:
   - q: "金は安全資産と呼ばれるなら、価格は下がらないのですか？"

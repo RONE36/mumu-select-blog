@@ -86,7 +86,7 @@ faq:
 
 ## 漏れた項目で、やることは変わります
 
-![漏れた項目別の行動](/images/security-leak-news/fig2_actions.png)
+![漏れた項目別の行動](/images/security-leak-news/fig2_actions.jpg)
 
 **パスワードが漏れた（可能性がある）場合**
 

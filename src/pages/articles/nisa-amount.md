@@ -5,7 +5,7 @@ date: 2026-12-13
 updated: 2026-12-14
 category: stocks-assets
 description: 生活防衛資金の確保、手取り収入からの目安、目標額からの逆算、上限額で続けた場合の試算まで、無理のない積立金額の決め方を整理します。
-cover: /images/nisa-amount/cover.jpg
+cover: /images/nisa-amount/cover_v2.jpg
 tags: [nisa]
 faq:
   - q: "積立金額に正解はありますか？"

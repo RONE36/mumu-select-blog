@@ -72,7 +72,7 @@ Museは、利用者一人ひとりに専用のAIエージェントが用意さ�
 
 ## 最初に覚える5つのこと
 
-![図2：最初に覚える5つのこと](/images/muse-beginner-guide/fig2_five.png)
+![図2：最初に覚える5つのこと](/images/muse-beginner-guide/fig2_five.jpg)
 
 ### 1. 頼み方は「目的＋条件」で具体的に
 

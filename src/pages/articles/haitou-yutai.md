@@ -4,7 +4,7 @@ title: 配当と株主優待、どう違う？｜もらえる条件と権利確�
 date: 2026-12-15
 category: stocks-assets
 description: 配当と株主優待の違いを、もらえる条件・権利確定日と買う期限・税金の扱い・注意点まで順に整理します。NISAで配当を受け取る条件も解説します。
-cover: /images/haitou-yutai/cover.jpg
+cover: /images/haitou-yutai/cover_v2.jpg
 tags: [stocks]
 faq:
   - q: "配当と株主優待はどう違いますか？"

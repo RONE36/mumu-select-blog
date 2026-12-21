@@ -4,7 +4,7 @@ title: テンバガーの兆候と探し方｜キオクシア、エヌビディ�
 date: 2026-12-21
 category: stocks-assets
 description: 株価が10倍以上になった銘柄「テンバガー」について、キオクシア・サンディスク・エヌビディアの3事例から、値上がり前に共通していた兆候と候補を探す手順、大きく下げる注意点までを整理します。
-cover: /images/tenbagger/cover.jpg
+cover: /images/tenbagger/cover_v2.jpg
 tags: [stocks, beginner]
 faq:
   - q: "テンバガーとは何ですか？"
@@ -116,7 +116,7 @@ faq:
 
 ここまでの3社を並べると、共通点が見えてきます。
 
-![図4](/images/tenbagger/fig4_compare.png)
+![図4](/images/tenbagger/fig4_compare.jpg)
 
 出典：各社の株価データ（Finnhub）をもとに作成。倍率は本文に書いた基準で計算しています。
 
