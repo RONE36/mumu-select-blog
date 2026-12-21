@@ -960,7 +960,7 @@ img { max-width: 100%; height: auto; }
    検索を開いたときだけ検索窓が2段目に全幅で回る */
 @media (max-width: 640px) {
   .site-header .inner { flex-wrap: wrap; gap: 6px 3px; padding: 10px calc(10px + env(safe-area-inset-right, 0px)) 10px calc(10px + env(safe-area-inset-left, 0px)); }
-  .site-title { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.8rem; letter-spacing: 0.02em; }
+  .site-title { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.8rem; letter-spacing: 0.02em; margin-left: 50px; }
   .menu-btn, .news-btn, .search-toggle, .profile-btn { flex: 0 0 auto; }
   .menu-btn { padding: 6px 2px; }
   .news-btn { margin-right: 0; width: 34px; height: 34px; }
