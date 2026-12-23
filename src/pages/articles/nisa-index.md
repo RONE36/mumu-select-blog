@@ -2,7 +2,7 @@
 layout: ../../layouts/ArticleLayout.astro
 title: オルカンとS&P500、日経平均・TOPIXの違い｜指数の中身と配分の考え方
 date: 2026-12-12
-category: stocks-assets
+category: nisa-ideco
 description: オルカン、S&P500、日経平均、TOPIXという4つの指数の中身と重なりを整理します。配分の考え方と、年末に比率を確認する手順も紹介します。
 cover: /images/nisa-index/cover.jpg
 tags: [nisa, stocks]

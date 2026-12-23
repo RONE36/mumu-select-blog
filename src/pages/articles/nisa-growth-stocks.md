@@ -2,7 +2,7 @@
 layout: ../../layouts/ArticleLayout.astro
 title: 成長投資枠で個別株・ETFを買う｜条件と注意点
 date: 2026-12-16
-category: stocks-assets
+category: nisa-ideco
 description: 成長投資枠で個別株やETFを買うときの対象商品の線引き、損失の扱い、年間240万円・生涯1,200万円の枠、配当の受け取り設定、集中リスクを順に整理します。
 cover: /images/nisa-growth-stocks/cover_v2.jpg
 tags: [nisa, stocks]

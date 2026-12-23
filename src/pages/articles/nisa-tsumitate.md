@@ -2,7 +2,7 @@
 layout: ../../layouts/ArticleLayout.astro
 title: 積立投資の仕組み｜ドルコスト平均法と「続ける」ための考え方
 date: 2026-12-12
-category: stocks-assets
+category: nisa-ideco
 description: 積立投資とドルコスト平均法の仕組み、賞与をまとめて入れる場合との比較、積立の頻度、価格が下がっても続けるための考え方を整理します。
 cover: /images/nisa-tsumitate/cover.jpg
 tags: [nisa, stocks, beginner]

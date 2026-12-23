@@ -2,7 +2,7 @@
 layout: ../../layouts/ArticleLayout.astro
 title: NISAのよくある誤解Q&A｜枠・税金・配当の思い込みを正す
 date: 2026-12-21
-category: stocks-assets
+category: nisa-ideco
 description: NISAの枠のリセットや売却後の枠の戻り、損益通算、配当金の受取方式、旧NISAの扱い、非課税期間、口座変更まで、よくある誤解8つをQ&A形式で正します。
 cover: /images/nisa-qa/cover_v2.jpg
 tags: [nisa, stocks]

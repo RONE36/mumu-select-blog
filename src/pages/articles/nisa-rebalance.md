@@ -2,7 +2,7 @@
 layout: ../../layouts/ArticleLayout.astro
 title: 積み立てNISAのリバランス｜配分・枠を確認して見直す実践編
 date: 2026-12-21
-category: stocks-assets
+category: nisa-ideco
 description: 積立を続けると値動きで配分がずれていきます。現状確認のチェックリスト、リバランスが必要かどうかの判断目安、売らずに直す方法と売却を伴う方法の使い分け、年末の受渡日の注意点までを整理しました。
 cover: /images/nisa-rebalance/cover.jpg
 tags: [nisa, stocks]

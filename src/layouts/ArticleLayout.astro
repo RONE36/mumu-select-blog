@@ -85,6 +85,7 @@ const ctaText = {
   'muse-tips': 'AI秘書に任せる仕組みの作り方は、noteのメンバー限定記事で手順まで詳しく書いています。定期実行やチャットの分担など、実際に毎日動かしている形をそのまま紹介しています。',
   security: 'セキュリティ解説は、noteでも連載しています。新しい手口やニュースの読み方を、今日からできる対策とセットでお届けします。AI活用の仕組みづくりに興味があれば、メンバー限定記事ものぞいてみてください。',
   'stocks-assets': '株のチェックをAI秘書と分担する仕組みは、noteのメンバー限定記事で作り方まで書いています。銘柄の推奨ではなく、ルールを決めて検証する記録として読んでいただけたらうれしいです。',
+  'nisa-ideco': 'NISA・iDeCoの解説は、noteでもシリーズで連載しています。制度の仕組みと判断の軸を順番に整理しているので、気になる回の全文はブログで、読み物として追いたい方はnoteでどうぞ。',
 }[frontmatter.category] ?? 'AI秘書との仕組みづくりや、暮らしの記録をnoteでも書いています。メンバー限定記事では、仕組みの作り方を手順まで紹介しています。';
 const shareText = encodeURIComponent(`${frontmatter.title} | ${SITE.name}`);
 const shareUrl = encodeURIComponent(pageUrl);
@@ -137,7 +138,7 @@ const shareUrl = encodeURIComponent(pageUrl);
         ))}
       </section>
     )}
-    {frontmatter.category === 'stocks-assets' && (
+    {(frontmatter.category === 'stocks-assets' || frontmatter.category === 'nisa-ideco') && (
       <aside class="invest-disclaimer" aria-label="投資に関する免責事項">
         <p>※この記事は投資助言ではなく、個人の検証記録・考え方の整理です。特定の銘柄や商品の購入を勧めるものではありません。投資の最終判断は自己責任でお願いします。</p>
       </aside>

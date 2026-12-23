@@ -2,7 +2,7 @@
 layout: ../../layouts/ArticleLayout.astro
 title: ボーナスが入ったら積立は増やす？｜増額とスポット購入の使い分け
 date: 2026-12-16
-category: stocks-assets
+category: nisa-ideco
 description: ボーナスのようなまとまったお金の入れ方を、つみたて投資枠と成長投資枠のルール、一括と分割の研究結果、具体例の振り分けから整理します。
 cover: /images/nisa-bonus/cover.jpg
 tags: [nisa]

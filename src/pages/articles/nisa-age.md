@@ -2,7 +2,7 @@
 layout: ../../layouts/ArticleLayout.astro
 title: 20代・30代・40代・50代、NISAの始め方｜年齢別の運用方法
 date: 2026-12-13
-category: stocks-assets
+category: nisa-ideco
 description: 年齢で変わる運用期間と資産の大きさ、20代・30代と40代・50代の考え方、月3万円を65歳まで積み立てた場合の年齢別試算まで整理します。
 cover: /images/nisa-age/cover_v2.jpg
 tags: [nisa]

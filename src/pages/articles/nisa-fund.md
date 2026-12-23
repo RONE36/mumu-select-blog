@@ -3,7 +3,7 @@ layout: ../../layouts/ArticleLayout.astro
 title: 投資信託の選び方｜見るべき4つのポイント
 date: 2026-12-12
 updated: 2026-12-21
-category: stocks-assets
+category: nisa-ideco
 description: 投資信託の選び方を、つみたて投資枠の対象商品から選ぶときの4つのポイントで紹介します。インデックスとアクティブの違い、信託報酬、純資産総額、分配金のコースを整理します。
 cover: /images/nisa-fund/cover.jpg
 tags: [stocks, nisa]

@@ -2,7 +2,7 @@
 layout: ../../layouts/ArticleLayout.astro
 title: 暴落が来たらどうする？｜積立を止めないための考え方
 date: 2026-12-15
-category: stocks-assets
+category: nisa-ideco
 description: 積立の途中で暴落が来たときの行動ルールを、過去の下落幅と回復期間、積立を止めた場合のシミュレーション、生活防衛資金との関係から整理します。
 cover: /images/nisa-crash/cover_v2.jpg
 tags: [nisa, risk-management]

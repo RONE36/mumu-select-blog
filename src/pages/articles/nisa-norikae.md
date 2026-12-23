@@ -2,7 +2,7 @@
 layout: ../../layouts/ArticleLayout.astro
 title: NISA口座の金融機関は変えられる｜変更の手続きと期限、旧口座の資産の扱い
 date: 2026-12-23
-category: stocks-assets
+category: nisa-ideco
 description: NISA口座の金融機関は年単位で変更できます。手続きの期間と流れ、変更できないケース、変更前に確認するチェックリスト、変更前の口座に残る資産と非課税枠の扱いまでを整理しました。
 cover: /images/nisa-norikae/cover.jpg
 tags: [nisa, stocks]

@@ -3,7 +3,7 @@ layout: ../../layouts/ArticleLayout.astro
 title: 成長投資枠で人気のテーマは？｜FANG+・NASDAQ100・日本高配当株の比較
 date: 2026-12-14
 updated: 2026-12-14
-category: stocks-assets
+category: nisa-ideco
 description: 成長投資枠でよく選ばれるFANG+・NASDAQ100・日本高配当株を、組入銘柄・業種構成・信託報酬・過去の騰落率まで数字で比べ、性格の違いを整理します。
 cover: /images/nisa-growth/cover.jpg
 tags: [nisa]

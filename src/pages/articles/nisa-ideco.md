@@ -3,7 +3,7 @@ layout: ../../layouts/ArticleLayout.astro
 title: NISAとiDeCo、どっちから始める？｜企業型DCも含めた違いと使い分け
 date: 2026-12-11
 updated: 2026-12-14
-category: stocks-assets
+category: nisa-ideco
 description: NISAとiDeCoは、どちらが得かではなく「いつ使うお金か」で向き不向きが分かれます。企業型DCも含め、目的・上限・税制優遇・引き出し可否の違いと使い分けを紹介します。
 cover: /images/nisa-ideco/cover.jpg
 tags: [stocks, nisa]

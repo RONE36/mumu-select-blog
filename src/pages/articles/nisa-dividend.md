@@ -2,7 +2,7 @@
 layout: ../../layouts/ArticleLayout.astro
 title: NISAの配当は非課税？｜受け取り方式の確認と変更手順
 date: 2026-12-22
-category: stocks-assets
+category: nisa-ideco
 description: NISA口座の配当金が非課税になるのは、受け取り方式が株式数比例配分方式のときだけです。4つの方式の違い、選ぶときの注意点3つ、自分の設定の確認と変更の手順、配当基準日に間に合わせる段取りまでを整理しました。
 cover: /images/nisa-dividend/cover.jpg
 tags: [nisa, stocks]

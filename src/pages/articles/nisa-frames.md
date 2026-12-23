@@ -2,7 +2,7 @@
 layout: ../../layouts/ArticleLayout.astro
 title: つみたて投資枠と成長投資枠、どう使い分ける？｜2つの枠の役割と配分の考え方
 date: 2026-12-13
-category: stocks-assets
+category: nisa-ideco
 description: つみたて投資枠と成長投資枠の対象商品・年間上限の違い、土台と選択肢という役割、配分の考え方とよくある誤解まで整理します。
 cover: /images/nisa-frames/cover.jpg
 tags: [nisa]

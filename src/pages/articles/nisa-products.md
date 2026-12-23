@@ -2,7 +2,7 @@
 layout: ../../layouts/ArticleLayout.astro
 title: 投資信託とETFと債券、どう違う？｜3つの商品の仕組みと使い分け
 date: 2026-12-14
-category: stocks-assets
+category: nisa-ideco
 description: 投資信託・ETF・債券の仕組みと価格の決まり方の違い、NISAでの扱い、自動積立の土台・自由度・値動きを抑える役割という使い分けまで整理します。
 cover: /images/nisa-products/cover.jpg
 tags: [nisa]
