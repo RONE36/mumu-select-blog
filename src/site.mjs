@@ -48,6 +48,12 @@ export const CATEGORIES = [
     intro: 'AIエージェント「Muse」への頼み方、記憶や定期実行の活かし方、資格勉強や転職、ブログ運営への応用まで、実際に毎日使っている形をそのまま記録しています。初めての方は、まとめ記事から読むのがおすすめです。',
   },
   {
+    slug: 'ai-guides',
+    name: 'AI活用',
+    description: '話題のAIの新機能やプラン、似たAI同士の違いを、使う人の視点で整理。',
+    intro: 'ChatGPTやGemini、Flowなど、話題のAIサービスの新機能・仕様変更・アップデートの内容やプランの違い、似た機能を持つAI同士の比較を整理しています。実際に契約して使っているサービスについては、実画面と自分の作業への影響もあわせて書いています。',
+  },
+  {
     slug: 'security',
     name: '情報セキュリティ解説',
     description: 'ニュースで見かけるセキュリティの話題を、仕組みから分かりやすく。',
@@ -107,6 +113,7 @@ export const TAGS = [
   { slug: 'odd-lot', name: '単元未満株' },
   { slug: 'risk-management', name: 'リスク管理' },
   { slug: 'blog', name: 'ブログのこと' },
+  { slug: 'troubleshooting', name: '解決メモ' },
   { slug: 'extra', name: '番外編' },
 ];
 
