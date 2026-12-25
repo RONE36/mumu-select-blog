@@ -170,4 +170,4 @@ faq:
 - SBI証券「こどもNISA」https://www.sbisec.co.jp/ETGate/WPLETmgR001Control?OutSide=on&burl=search_nisa&cat1=nisa&cat2=none&dir=underage&file=underagenisa.html&getFlg=on
 - 楽天証券「『こどもNISA』10月1日（木）より口座開設受付開始！」https://www.rakuten-sec.co.jp/web/info/info20260911-02.html
 （いずれも2026年12月24日確認）
-note版はこちら: https://note.com/moomoo_select/n/ne7ae3a398197 （要約版とメンバー限定記事はnoteで公開しています）
+note版はこちら: https://note.com/moomoo_select/n/nd970d0fb0348 （要約版とメンバー限定記事はnoteで公開しています）
