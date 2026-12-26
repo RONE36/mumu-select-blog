@@ -33,7 +33,7 @@ faq:
 
 前回の記事では、2027年から始まる「こどもNISA」について整理しました。私自身、子どもの教育費とあわせて、親自身の老後資金をどう積み上げるかを整理しておく必要があると感じています。
 
-前回の記事はこちらです。[2027年こどもNISA、親が先に知るべき注意点｜枠・払出しの落とし穴](/articles/kodomo-nisa/)（note版: https://note.com/moomoo_select/n/nd970d0fb0348）
+前回の記事はこちらです。[2027年こどもNISA、親が先に知るべき注意点｜枠・払出しの落とし穴](/articles/kodomo-nisa/)（note版: https://note.com/moomoo_select/n/nd970d0fb0348 ）
 
 この記事では、NISAとiDeCoを毎月いくらずつ回すべきか、制度の確定事実をもとに優先順位の考え方をまとめます。
 
@@ -127,6 +127,6 @@ NISAとiDeCoは優遇されるタイミングが異なるため、どちらか�
 
 確認日：2026-12-25
 
-記事の全文版はブログ（https://mumu-select.com）でも公開しています。
+記事の全文版はブログ（https://mumu-select.com ）でも公開しています。
 
 note版はこちら: https://note.com/moomoo_select/n/n1314336887e1 （要約版とメンバー限定記事はnoteで公開しています）

@@ -157,7 +157,7 @@ Google Flow で AI Plus プランを開いた際に Nano Banana Pro が選べな
 
 ## 出典
 
-- Google One・Google AI のプラン（クラウド ストレージ付き）・https://one.google.com/intl/ja_jp/about/google-ai-plans/・確認日：2026年12月25日
-- Google Flow ヘルプ・Create & edit images in Google Flow・https://support.google.com/flow/answer/16729550・確認日：2026年12月25日
-- Google AI for Developers・Gemini Developer API pricing・https://ai.google.dev/gemini-api/docs/pricing・確認日：2026年12月25日
-- Google 公式ブログ・Nano Banana 3 で、画像制作に緻密なクリエイティブ コントロールを・https://blog.google/intl/ja-jp/company-news/technology/nano-banana-3/・確認日：2026年12月25日
+- Google One・Google AI のプラン（クラウド ストレージ付き）・https://one.google.com/intl/ja_jp/about/google-ai-plans/ （2026年12月25日確認）
+- Google Flow ヘルプ・Create & edit images in Google Flow・https://support.google.com/flow/answer/16729550 （2026年12月25日確認）
+- Google AI for Developers・Gemini Developer API pricing・https://ai.google.dev/gemini-api/docs/pricing （2026年12月25日確認）
+- Google 公式ブログ・Nano Banana 3 で、画像制作に緻密なクリエイティブ コントロールを・https://blog.google/intl/ja-jp/company-news/technology/nano-banana-3/ （2026年12月25日確認）
