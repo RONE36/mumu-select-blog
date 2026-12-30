@@ -5,6 +5,7 @@ date: 2026-12-09
 category: info
 description: noteで連載している「Muse活用術」「情報セキュリティ解説」「株・資産管理」の正本置き場として、ブログを始めました。
 tags: [blog]
+cover: /images/hello-mumu-select/cover.jpg
 ---
 
 ## ブログを始めた理由
