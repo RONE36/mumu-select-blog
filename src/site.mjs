@@ -11,6 +11,7 @@ export const SITE = {
   ogImage: '/images/og-default.jpg',
   themeColor: '#4d3e37',
   blueskyUrl: 'https://bsky.app/profile/mumu-select.com',
+  xUrl: 'https://x.com/mumu_selectblog',
   lineStampsUrl: 'https://store.line.me/stickershop/author/6860372/ja',
   disclaimer: '当ブログは個人が運営するもので、特定の企業・団体とは関係ありません',
 };
@@ -21,7 +22,7 @@ export const AUTHOR = {
   description: '文系（経済学部）出身のITインフラエンジニア。サーバー・ネットワークの仕事をしながらCCNAを勉強し、AI秘書との仕組みづくり、情報セキュリティ、株・資産管理の実践を記録しています。',
   jobTitle: 'ITインフラエンジニア',
   knowsAbout: ['AI活用', '情報セキュリティ', '株・資産管理', 'ネットワーク'],
-  sameAs: [SITE.noteUrl, SITE.membershipUrl, SITE.blueskyUrl, SITE.lineStampsUrl],
+  sameAs: [SITE.noteUrl, SITE.membershipUrl, SITE.blueskyUrl, SITE.xUrl, SITE.lineStampsUrl],
 };
 
 // Person のJSON-LD。base は Astro.site の href（末尾スラッシュあり想定）
