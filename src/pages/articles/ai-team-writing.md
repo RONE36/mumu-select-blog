@@ -171,8 +171,8 @@ AIにすべてを丸投げしたい人には向かないかもしれない。一
 
 ## 出典
 
-Google「Gemini」https://gemini.google.com/（2026年12月30日確認）
+Google「Gemini」 https://gemini.google.com/ （2026年12月30日確認）
 
-OpenAI「ChatGPT」https://chatgpt.com/（2026年12月30日確認）
+OpenAI「ChatGPT」 https://chatgpt.com/ （2026年12月30日確認）
 
-記事の全文版はブログ（https://mumu-select.com）でも公開しています。
+記事の全文版はブログ（[ムームーセレクト](https://mumu-select.com)）でも公開しています。
